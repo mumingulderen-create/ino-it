@@ -1,0 +1,571 @@
+// Bouwt de INO IT-site in twee talen (NL op /, EN op /en/) naar ../docs (die map toont GitHub Pages).
+// Gebruik: node site/build.js                   (werkt ook door index.html te dubbelklikken)
+//          node site/build.js --live            (nette URL's, voor GitHub Pages)
+//          node site/build.js --zonder-concept  (zonder conceptbalk en noindex: pas bij livegang)
+//
+// Teksten staan in inhoud.nl.js en inhoud.en.js. [[tekst]] wordt een geel vak (nog invullen of bevestigen).
+// Elke pagina heeft een vaste sleutel ('home' of 'dienst:<key>'); daarmee worden NL en EN aan elkaar
+// gekoppeld (taalknop, hreflang, sitemap). De map docs wordt bij elke build opnieuw gemaakt.
+const fs = require('fs');
+const path = require('path');
+
+const LIVE = process.argv.includes('--live');
+const CONCEPT = !process.argv.includes('--zonder-concept');
+const DOMEIN = 'https://ino-it.nl';
+const TALEN = { nl: require('./inhoud.nl'), en: require('./inhoud.en') };
+const out = path.resolve(__dirname, '..', 'docs');
+
+const TEL = '+31628763775';
+const TEL_TEKST = '[[06 28 76 37 75]]';
+const WA = 'https://wa.me/31628763775';
+const MAIL = 'info@ino-it.nl';
+
+// Lijn-iconen per dienst (24x24, stroke)
+const ICOON = {
+  netwerk: '<path d="M4 7h16v6H4zM7 10h.01M10 10h.01M13 10h.01M8 13v4M16 13v4M5 17h14"/>',
+  camera: '<path d="M3 8h12l4-2v8l-4-2H3zM7 14v3M4 17h6"/>',
+  slim: '<path d="M3 11l9-7 9 7M5 10v10h14V10M13 11l-3 4h4l-3 4"/>',
+  pc: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  ai: '<path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7zM19 16c.3 1.6 1 2.3 2.5 2.5-1.5.2-2.2 1-2.5 2.5-.3-1.5-1-2.3-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5z"/>',
+  web: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/>',
+  beheer: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+};
+const icoon = (key) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICOON[key]}</svg>`;
+
+// Logo als inline SVG: de kleuren volgen het thema via CSS (.logo-ink, .logo-blue)
+const LOGO = '<svg viewBox="0 3 224 76" width="224" height="76" aria-hidden="true" focusable="false">'
+  + '<path d="M11.57 20.93 A11 11 0 0 1 28.43 20.93 M5.45 15.79 A19 19 0 0 1 34.55 15.79" fill="none" stroke="#72cf39" stroke-width="5.5" stroke-linecap="round"/>'
+  + '<circle cx="20" cy="28" r="5" fill="#72cf39"/>'
+  + '<path class="logo-ink" d="M20 42 V70 M44 70 V46 A15 15 0 0 1 74 46 V70" fill="none" stroke="#0e1726" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'
+  + '<circle class="logo-blue" cx="114" cy="50" r="20" fill="none" stroke="#1d6fe0" stroke-width="10"/>'
+  + '<circle class="logo-blue-fill" cx="106.5" cy="50" r="3.6" fill="#1d6fe0"/>'
+  + '<circle class="logo-blue-fill" cx="121.5" cy="50" r="3.6" fill="#1d6fe0"/>'
+  + '<path class="logo-ink" d="M172 30V70M184 30H216M200 30V70" fill="none" stroke="#0e1726" stroke-width="10" stroke-linecap="round"/>'
+  + '</svg>';
+
+const MAAN = '<svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const ZON = '<svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const PIJL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+// Zet het thema vóór de eerste weergave, zodat de pagina niet eerst wit flitst
+const THEMA_SCRIPT = "<script>(function(){var t;try{t=localStorage.getItem('ino-thema')}catch(e){}"
+  + "if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';"
+  + "document.documentElement.setAttribute('data-theme',t)})()</script>";
+
+// ---- hulpjes ----
+const geel = (s) => String(s).replace(/\[\[(.+?)\]\]/g, '<span class="fill-in">$1</span>');
+const kaal = (s) => String(s).replace(/\[\[(.+?)\]\]/g, '$1').replace(/<[^>]+>/g, '');
+const attr = (s) => kaal(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const lijst = (arr, fn) => arr.map(fn).join('');
+// Eerste letter klein, behalve bij afkortingen (AI, PC, IT)
+const klein = (s) => (/^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+
+// ---- adressen ----
+const startUrl = (lang) => (lang === 'nl' ? '/' : '/en/');
+const dienstUrl = (lang, d) => `${startUrl(lang)}${TALEN[lang].ui.dienstenPad}/${d.slug}/`;
+const dienst = (lang, key) => {
+  const d = TALEN[lang].diensten.find((x) => x.key === key);
+  if (!d) throw new Error(`Dienst "${key}" ontbreekt in inhoud.${lang}.js`);
+  return d;
+};
+
+const URLS = { home: { nl: '/', en: '/en/' } };
+for (const lang of Object.keys(TALEN)) {
+  for (const d of TALEN[lang].diensten) (URLS[`dienst:${d.key}`] ||= {})[lang] = dienstUrl(lang, d);
+}
+for (const [key, u] of Object.entries(URLS)) {
+  for (const lang of Object.keys(TALEN)) if (!u[lang]) throw new Error(`Pagina ${key} heeft geen ${lang}-versie`);
+}
+
+// Root-relatieve links (/diensten/x/) omzetten naar relatieve links met index.html,
+// zodat de site ook werkt door index.html te openen. Met --live blijven de nette URL's staan.
+function relatief(html, url) {
+  if (LIVE) return html;
+  const mappen = url.split('/').filter(Boolean).length - (url.endsWith('/') ? 0 : 1);
+  const terug = '../'.repeat(mappen) || './';
+  return html.replace(/(href|src|action)="\/(?!\/)([^"]*)"/g, (m, a, p) => {
+    const [pad, ...rest] = p.split('#');
+    const hash = rest.length ? `#${rest.join('#')}` : '';
+    const doel = pad === '' || pad.endsWith('/') ? `${pad}index.html` : pad;
+    return `${a}="${terug}${doel}${hash}"`;
+  });
+}
+
+// ---------------------------------------------------------------- onderdelen
+function header(lang, key) {
+  const T = TALEN[lang]; const u = T.ui; const start = startUrl(lang);
+  const ander = lang === 'nl' ? 'en' : 'nl';
+  const anderUrl = key === '404' ? startUrl(ander) : URLS[key][ander];
+  const dienstLinks = lijst(T.diensten, (d) => `<a href="${dienstUrl(lang, d)}"><span class="mini-icon">${icoon(d.key)}</span><span><b>${d.naam}</b><small>${d.kort}</small></span></a>`);
+  return `
+<a class="skip" href="#inhoud">${u.skip}</a>
+${CONCEPT ? `<div class="concept-bar">${u.concept}</div>` : ''}
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="${start}" aria-label="${u.brandAria}">${LOGO}</a>
+    <nav id="menu" aria-label="${u.hoofdmenu}">
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="dienstmenu">${u.nav.diensten}${PIJL}</button>
+        <div class="nav-drop-panel" id="dienstmenu">${dienstLinks}</div>
+      </div>
+      <a href="${start}#thuis">${u.nav.thuis}</a>
+      <a href="${start}#zakelijk">${u.nav.zakelijk}</a>
+      <a href="${start}#werkwijze">${u.nav.werkwijze}</a>
+      <a href="${start}#werk">${u.nav.werk}</a>
+      <a href="${start}#faq">${u.nav.faq}</a>
+      <a class="nav-cta" href="#contact">${u.nav.contact}</a>
+    </nav>
+    <div class="header-tools">
+      <a class="lang-link" href="${anderUrl}" hreflang="${ander}" lang="${ander}" title="${u.taalAria}">${u.taalLink}</a>
+      <button class="theme-btn" type="button" aria-pressed="false" aria-label="${u.thema}" title="${u.thema}">${MAAN}${ZON}</button>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="${u.menu}">☰</button>
+  </div>
+</header>`;
+}
+
+function footer(lang, key) {
+  const T = TALEN[lang]; const u = T.ui; const f = u.footer;
+  const ander = lang === 'nl' ? 'en' : 'nl';
+  const anderUrl = key === '404' ? startUrl(ander) : URLS[key][ander];
+  return `
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-logo" role="img" aria-label="INO IT">${LOGO}</div>
+      <p>${f.over}</p>
+    </div>
+    <div>
+      <h4>${f.diensten}</h4>
+      ${lijst(T.diensten, (d) => `<a href="${dienstUrl(lang, d)}">${d.naam}</a>`)}
+    </div>
+    <div>
+      <h4>${f.ook}</h4>
+      <a href="https://ino-elektra.nl">${f.elektra}</a>
+      <a href="https://ino-lamp.nl">${f.lamp}</a>
+      <a href="${anderUrl}" hreflang="${ander}" lang="${ander}">${f.taal}</a>
+    </div>
+    <div>
+      <h4>${f.gegevens}</h4>
+      <p>${f.plaats}<br>${MAIL}<br>${f.kvk} [[________]]<br>${f.btw} [[________]]</p>
+    </div>
+  </div>
+  <p class="copyright">© <span id="jaar">2026</span> INO Techniek en Installatie</p>
+</footer>
+<nav class="mobile-bar" aria-label="${u.mobiel.aria}">
+  <a href="tel:${TEL}">${u.mobiel.bel}</a>
+  <a href="${WA}">${u.mobiel.whatsapp}</a>
+  <a href="#contact">${u.mobiel.contact}</a>
+</nav>`;
+}
+
+function faq(vragen) {
+  return `<div class="faq">${lijst(vragen, ([v, a]) => `
+      <button class="faq-q" type="button" aria-expanded="false">${v}<span aria-hidden="true">+</span></button>
+      <div class="faq-a"><p>${a}</p></div>`)}
+    </div>`;
+}
+
+function contact(lang, onderwerp) {
+  const c = TALEN[lang].ui.contact;
+  return `
+<section class="section soft" id="contact">
+  <div class="container form-layout">
+    <div>
+      <p class="eyebrow">${c.eyebrow}</p>
+      <h2>${c.titel}</h2>
+      <p class="lead">${c.lead}</p>
+      <div class="contact-list">
+        <a href="tel:${TEL}"><strong>${c.bel}</strong><span>${TEL_TEKST}</span></a>
+        <a href="${WA}"><strong>${c.whatsapp}</strong><span>${c.whatsappSub}</span></a>
+        <a href="mailto:${MAIL}"><strong>${c.mail}</strong><span>${MAIL}</span></a>
+      </div>
+    </div>
+    <form class="quote-form" id="contact-form" data-melding="${attr(c.melding)}">
+      <div class="two-col">
+        <label>${c.naam}<input name="naam" autocomplete="name" required></label>
+        <label>${c.telefoon}<input name="telefoon" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>${c.email}<input name="email" type="email" autocomplete="email" required></label>
+      <div class="two-col">
+        <label>${c.voor}
+          <select name="klant">${lijst(c.voorOpties, (o) => `<option>${o}</option>`)}</select>
+        </label>
+        <label>${c.onderwerp}
+          <select name="onderwerp">${lijst(c.onderwerpen, ([k, o]) => `<option${k === onderwerp ? ' selected' : ''}>${o}</option>`)}</select>
+        </label>
+      </div>
+      <label>${c.vraag}<textarea name="bericht" rows="5" required></textarea></label>
+      <label class="check"><input type="checkbox" required> ${c.akkoord} <a href="#" class="fill-in">${c.privacy}</a>.</label>
+      <button class="btn btn-primary full" type="submit">${c.verstuur}</button>
+      <p class="form-note" id="form-status" role="status"></p>
+    </form>
+  </div>
+</section>`;
+}
+
+function dienstKaart(lang, key, metPunten) {
+  const d = dienst(lang, key); const u = TALEN[lang].ui;
+  return `
+      <a class="service-card" href="${dienstUrl(lang, d)}">
+        <div class="service-icon">${icoon(d.key)}</div>
+        <h3>${d.naam}</h3>
+        <p>${d.kort}</p>
+        ${metPunten ? `<ul>${lijst(d.punten, (p) => `<li>${p}</li>`)}</ul>` : ''}
+        <span class="more">${u.meerOver} ${klein(d.naam)} →</span>
+      </a>`;
+}
+
+function pagina(lang, key, url, titel, meta, body) {
+  const alternatief = key === '404' ? '' : `
+<link rel="canonical" href="${DOMEIN}${url}">
+${lijst(Object.keys(TALEN), (l) => `<link rel="alternate" hreflang="${l}" href="${DOMEIN}${URLS[key][l]}">\n`)}<link rel="alternate" hreflang="x-default" href="${DOMEIN}${URLS[key].nl}">`;
+  const html = `<!DOCTYPE html>
+<html lang="${lang}" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${kaal(titel)}</title>
+<meta name="description" content="${attr(meta)}">
+${CONCEPT || key === '404' ? '<meta name="robots" content="noindex">' : ''}${alternatief}
+${THEMA_SCRIPT}
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+${header(lang, key)}
+<main id="inhoud">
+${body}
+</main>
+${footer(lang, key)}
+<script src="/assets/script.js"></script>
+</body>
+</html>
+`;
+  return relatief(geel(html), url);
+}
+
+// ---------------------------------------------------------------- homepage
+function homePagina(lang) {
+  const T = TALEN[lang]; const H = T.home; const start = startUrl(lang);
+  const knooppunten = [
+    '<path d="M-8 -12v-8M8 -12v-8M-15 -12h30v8a15 15 0 0 1-30 0zM0 11v9" class="hv-ico"/>',
+    '<path d="M-16 -6h32v14h-32zM-10 1h2M-4 1h2M2 1h2M8 1h2M-8 -6l-6 -10M8 -6l6 -10" class="hv-ico"/>',
+    '<path d="M-18 -4a26 26 0 0 1 36 0M-11 3a16 16 0 0 1 22 0M-4 10a6 6 0 0 1 8 0" class="hv-ico"/>',
+    '<path d="M-15 5a9 9 0 0 1 2-17 12 12 0 0 1 23 2 8 8 0 0 1 0 15z" class="hv-ico"/>',
+  ];
+  const visual = lijst(H.visual.items, ([label, sub], i) => {
+    const y = 60 + i * 90;
+    return `
+        <g class="hv-node${i === 3 ? ' hv-node-blue' : ''}" transform="translate(60 ${y})"><circle r="34"/>${knooppunten[i]}</g>
+        <text x="112" y="${y - 4}" class="hv-label">${label}</text>
+        <text x="112" y="${y + 16}" class="hv-sub">${sub}</text>`;
+  });
+  const pakket = (p) => {
+    const inhoud = `<h3>${p.naam}</h3><p>${p.tekst}</p><p class="package-price"><span>${p.prijs}</span>${p.dienst ? '<small>→</small>' : ''}</p>`;
+    return p.dienst
+      ? `<a class="package" href="${dienstUrl(lang, dienst(lang, p.dienst))}">${inhoud}</a>`
+      : `<a class="package" href="#contact">${inhoud}</a>`;
+  };
+  const prijskaart = (k) => `
+      <a class="price-card${k.uitgelicht ? ' highlight' : ''}" href="${dienstUrl(lang, dienst(lang, k.dienst))}">
+        <h3>${k.naam}</h3>
+        <p class="price">${k.prijs}</p>
+        <p>${k.tekst}</p>
+      </a>`;
+  const project = (p) => p.url
+    ? `<a class="project-card" href="${p.url}" rel="noopener"><span class="tag">${p.tag}</span><h3>${p.naam}</h3><p>${p.tekst}</p><span class="mini-link">${p.link}</span></a>`
+    : `<div class="project-card fill-in"><span class="tag">${p.tag}</span><h3>${p.naam}</h3><p>${p.tekst}</p></div>`;
+
+  const body = `
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">${H.hero.eyebrow}</p>
+      <h1>${H.hero.h1} <span>${H.hero.h1span}</span></h1>
+      <p class="lead">${H.hero.lead}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">${H.hero.knop1}</a>
+        <a class="btn btn-ghost" href="${WA}">${H.hero.knop2}</a>
+      </div>
+      <ul class="trust-row">${lijst(H.hero.trust, (t) => `<li>${t}</li>`)}</ul>
+    </div>
+    <figure class="hero-visual" aria-label="${H.visual.aria}">
+      <svg viewBox="0 0 360 380" role="img" aria-labelledby="hv-title">
+        <title id="hv-title">${H.visual.titel}</title>
+        <path class="hv-line" d="M60 60 V 330"/>${visual}
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="usp">
+  <div class="container usp-grid"><p>${H.usp}</p></div>
+</section>
+
+<section class="section" id="diensten">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">${H.diensten.eyebrow}</p>
+      <h2>${H.diensten.h2}</h2>
+      <p>${H.diensten.p}</p>
+    </div>
+    <div class="service-grid">${lijst(T.diensten, (d) => dienstKaart(lang, d.key, true))}
+    </div>
+  </div>
+</section>
+
+<section class="section soft" id="thuis">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">${H.thuis.eyebrow}</p>
+      <h2>${H.thuis.h2}</h2>
+      <p>${H.thuis.p}</p>
+    </div>
+    <div class="package-grid">${lijst(H.thuis.pakketten, pakket)}</div>
+    <div class="helper-banner">
+      <div>
+        <p class="eyebrow">${H.thuis.helper.eyebrow}</p>
+        <h3>${H.thuis.helper.h3}</h3>
+        <p>${H.thuis.helper.p} <a href="${dienstUrl(lang, dienst(lang, 'beheer'))}">→</a></p>
+      </div>
+      <div class="helper-price">
+        <span>${H.thuis.helper.prijs}</span>
+        <small>${H.thuis.helper.per}</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="zakelijk">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">${H.zakelijk.eyebrow}</p>
+      <h2>${H.zakelijk.h2}</h2>
+      <p>${H.zakelijk.p}</p>
+    </div>
+    <div class="price-grid">${lijst(H.zakelijk.kaarten, prijskaart)}
+    </div>
+    <p class="form-note">${H.zakelijk.noot}</p>
+  </div>
+</section>
+
+<section class="dark-section" id="werkwijze">
+  <div class="container">
+    <div class="section-heading light">
+      <p class="eyebrow">${H.werkwijze.eyebrow}</p>
+      <h2>${H.werkwijze.h2}</h2>
+    </div>
+    <ol class="steps">${lijst(H.werkwijze.stappen, ([t, p], i) => `<li class="step"><b>0${i + 1}</b><h3>${t}</h3><p>${p}</p></li>`)}</ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">${H.afspraken.eyebrow}</p>
+      <h2>${H.afspraken.h2}</h2>
+    </div>
+    <div class="promise-grid">${lijst(H.afspraken.items, ([t, p]) => `<div class="promise"><h3>${t}</h3><p>${p}</p></div>`)}</div>
+  </div>
+</section>
+
+<section class="section soft" id="werk">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">${H.werk.eyebrow}</p>
+      <h2>${H.werk.h2}</h2>
+    </div>
+    <div class="project-grid">${lijst(H.werk.projecten, project)}</div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container narrow">
+    <div class="section-heading">
+      <p class="eyebrow">${H.faq.eyebrow}</p>
+      <h2>${H.faq.h2}</h2>
+    </div>
+    ${faq(H.faq.vragen)}
+  </div>
+</section>
+${contact(lang, null)}`;
+  return pagina(lang, 'home', start, H.titel, H.meta, body);
+}
+
+// ---------------------------------------------------------------- dienstpagina
+function dienstPagina(lang, d) {
+  const T = TALEN[lang]; const u = T.ui; const D = u.dienst; const start = startUrl(lang);
+  const url = dienstUrl(lang, d);
+  const body = `
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="${u.kruimelpad}">
+      <a href="${start}">${u.home}</a><span aria-hidden="true">/</span>
+      <a href="${start}#diensten">${u.nav.diensten}</a><span aria-hidden="true">/</span>
+      <span aria-current="page">${d.naam}</span>
+    </nav>
+    <div class="page-hero-grid">
+      <div>
+        <p class="eyebrow eyebrow-icon"><span class="service-icon">${icoon(d.key)}</span>${D.eyebrow} · ${d.naam}</p>
+        <h1>${d.h1} <span>${d.h1span}</span></h1>
+        <p class="lead">${d.intro}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">${D.knop1}</a>
+          <a class="btn btn-ghost" href="${WA}">${D.knop2}</a>
+        </div>
+      </div>
+      <aside class="facts-card" aria-labelledby="kort-titel">
+        <h2 id="kort-titel">${D.kort}</h2>
+        ${lijst(d.kortRijen, ([l, p]) => `<div class="fact-row"><span>${l}</span><b>${p}</b></div>`)}
+        <ul>${lijst(d.kortChecks, (c) => `<li>${c}</li>`)}</ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">${D.wat}</p>
+      <h2>${d.watH2}</h2>
+    </div>
+    <div class="block-grid">${lijst(d.wat, ([t, p]) => `
+      <article class="block"><h3>${t}</h3><p>${p}</p></article>`)}
+    </div>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">${D.aanbod}</p>
+      <h2>${D.aanbodH2}</h2>
+      <p>${D.aanbodP}</p>
+    </div>
+    <div class="offer-grid">${lijst(d.aanbod, (k) => `
+      <div class="offer">
+        <h3>${k.titel}</h3>
+        <p>${k.noot}</p>${lijst(k.items, ([n, pr, t]) => `
+        <div class="offer-item"><b>${n}</b><span class="op">${pr}</span><p>${t}</p></div>`)}
+      </div>`)}
+    </div>
+  </div>
+</section>
+
+<section class="dark-section">
+  <div class="container">
+    <div class="section-heading light">
+      <p class="eyebrow">${D.goed}</p>
+      <h2>${d.goedH2}</h2>
+    </div>
+    <div class="fact-list">${lijst(d.goed, ([k, t]) => `
+      <div class="fact"><b>${k}</b><p>${t}</p></div>`)}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">${D.aanpak}</p>
+      <h2>${D.aanpakH2}</h2>
+    </div>
+    <ol class="steps">${lijst(d.aanpak, ([t, p], i) => `<li class="step"><b>0${i + 1}</b><h3>${t}</h3><p>${p}</p></li>`)}</ol>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container narrow">
+    <div class="section-heading">
+      <p class="eyebrow">${D.faq}</p>
+      <h2>${D.faqH2}</h2>
+    </div>
+    ${faq(d.faq)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">${D.verwant}</p>
+      <h2>${D.verwantH2}</h2>
+    </div>
+    <div class="related-grid">${lijst(d.verwant, (k) => dienstKaart(lang, k, false))}
+    </div>
+  </div>
+</section>
+${contact(lang, d.key)}`;
+  return pagina(lang, `dienst:${d.key}`, url, `${d.titel} | INO IT`, d.meta, body);
+}
+
+// ---------------------------------------------------------------- 404 (GitHub Pages toont /404.html)
+function nietGevondenPagina() {
+  const n = TALEN.nl.ui.nietGevonden; const e = TALEN.en.ui.nietGevonden;
+  const body = `
+<section class="notfound">
+  <div class="container narrow">
+    <p class="eyebrow">404</p>
+    <h1>${n.h1}</h1>
+    <p class="lead" style="margin:0 auto">${n.p}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/">${n.knop1}</a>
+      <a class="btn btn-ghost" href="/#diensten">${n.knop2}</a>
+    </div>
+    <p lang="en">${n.en} <a class="mini-link" href="/en/">${e.knop1} →</a></p>
+  </div>
+</section>`;
+  return pagina('nl', '404', '/404.html', n.titel, n.p, body);
+}
+
+// ---------------------------------------------------------------- bouwen
+function schrijf(url, html) {
+  const bestand = url.endsWith('/') ? path.join(out, url, 'index.html') : path.join(out, url);
+  fs.mkdirSync(path.dirname(bestand), { recursive: true });
+  fs.writeFileSync(bestand, html);
+}
+
+if (path.basename(out) !== 'docs') throw new Error(`Onverwachte uitvoermap: ${out}`);
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+
+let aantal = 0;
+for (const lang of Object.keys(TALEN)) {
+  schrijf(startUrl(lang), homePagina(lang)); aantal++;
+  for (const d of TALEN[lang].diensten) { schrijf(dienstUrl(lang, d), dienstPagina(lang, d)); aantal++; }
+}
+schrijf('/404.html', nietGevondenPagina()); aantal++;
+
+fs.cpSync(path.join(__dirname, 'assets'), path.join(out, 'assets'), { recursive: true });
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${Object.values(URLS).flatMap((u) => Object.values(u).map((loc) => `  <url><loc>${DOMEIN}${loc}</loc>${lijst(Object.entries(u), ([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${DOMEIN}${h}"/>`)}</url>`)).join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(out, 'sitemap.xml'), sitemap);
+fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${DOMEIN}/sitemap.xml\n`);
+if (LIVE) fs.writeFileSync(path.join(out, 'CNAME'), 'ino-it.nl\n');
+
+// Controle: geen kapotte interne links
+let fouten = 0;
+const alle = [];
+(function loop(dir) {
+  for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, f.name);
+    if (f.isDirectory()) loop(p); else if (f.name.endsWith('.html')) alle.push(p);
+  }
+})(out);
+if (!LIVE) {
+  for (const bestand of alle) {
+    const html = fs.readFileSync(bestand, 'utf8');
+    for (const [, , doel] of html.matchAll(/(href|src)="([^"#:]+)(#[^"]*)?"/g)) {
+      if (doel.startsWith('mailto') || doel.startsWith('tel')) continue;
+      const pad = path.resolve(path.dirname(bestand), doel);
+      if (!fs.existsSync(pad)) { fouten++; console.log(`Kapotte link in ${path.relative(out, bestand)}: ${doel}`); }
+    }
+  }
+}
+console.log(`${aantal} pagina's gebouwd in ${path.relative(process.cwd(), out) || out}${LIVE ? ' (live)' : ''}${CONCEPT ? '' : ' (zonder concept)'}. Kapotte links: ${fouten}.`);
+if (fouten) process.exitCode = 1;

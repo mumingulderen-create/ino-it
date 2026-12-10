@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ino-it.nl/sitemap.xml
