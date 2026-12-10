@@ -15,9 +15,9 @@ const DOMEIN = 'https://ino-it.nl';
 const TALEN = { nl: require('./inhoud.nl'), en: require('./inhoud.en') };
 const out = path.resolve(__dirname, '..', 'docs');
 
-const TEL = '+31628763775';
-const TEL_TEKST = '[[06 28 76 37 75]]';
-const WA = 'https://wa.me/31628763775';
+const TEL = '+31684465638';
+const TEL_TEKST = '06 84 46 56 38';
+const WA = 'https://wa.me/31684465638';
 const MAIL = 'info@ino-it.nl';
 
 // Lijn-iconen per dienst (24x24, stroke)
