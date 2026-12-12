@@ -25,6 +25,10 @@ const BTW = 'NL004290158B83';
 const ADRES = 'Kaap Hoorndreef 12 B, 3563 AS Utrecht';
 // Werkgebied voor Google (gestructureerde gegevens): eerst regio Harderwijk, dan Utrecht
 const WERKGEBIED = ['Harderwijk', 'Ermelo', 'Putten', 'Nunspeet', 'Elburg', 'Zeewolde', 'Utrecht'];
+// IndexNow (Bing, Yandex, Seznam, Naver): sleutel staat als <sleutel>.txt in de root; melden met node site/indexnow.js
+const INDEXNOW_KEY = '6b760e997372f568d89e0f4067afd837';
+// Taalcode voor Facebook, WhatsApp en LinkedIn (og:locale)
+const OG_LOCALE = { nl: 'nl_NL', en: 'en_GB', tr: 'tr_TR' };
 
 // Lijn-iconen per dienst (24x24, stroke)
 const ICOON = {
@@ -125,8 +129,8 @@ function bedrijf(lang) {
     name: 'INO IT',
     legalName: 'INO Techniek en Installatie',
     url: `${DOMEIN}${startUrl(lang)}`,
-    logo: `${DOMEIN}/assets/logo.svg`,
-    image: `${DOMEIN}/assets/logo.svg`,
+    logo: { '@type': 'ImageObject', url: `${DOMEIN}/assets/logo.png`, width: 512, height: 512 },
+    image: [`${DOMEIN}/assets/logo.png`, `${DOMEIN}/assets/og-image.png`],
     description: kaal(TALEN[lang].home.meta),
     telephone: TEL,
     email: MAIL,
@@ -310,6 +314,19 @@ function pagina(lang, key, url, titel, meta, body) {
   const alternatief = key === '404' ? '' : `
 <link rel="canonical" href="${DOMEIN}${url}">
 ${lijst(Object.keys(TALEN), (l) => `<link rel="alternate" hreflang="${l}" href="${DOMEIN}${URLS[key][l]}">\n`)}<link rel="alternate" hreflang="x-default" href="${DOMEIN}${URLS[key].nl}">`;
+  // Voorbeeld bij delen via WhatsApp, Facebook, LinkedIn en X
+  const delen = key === '404' ? '' : `
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="INO IT">
+<meta property="og:title" content="${attr(titel)}">
+<meta property="og:description" content="${attr(meta)}">
+<meta property="og:url" content="${DOMEIN}${url}">
+<meta property="og:image" content="${DOMEIN}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="INO IT">
+<meta property="og:locale" content="${OG_LOCALE[lang]}">
+${lijst(andereTalen(lang), (l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">\n`)}<meta name="twitter:card" content="summary_large_image">`;
   const html = `<!DOCTYPE html>
 <html lang="${lang}" data-theme="light">
 <head>
@@ -317,9 +334,11 @@ ${lijst(Object.keys(TALEN), (l) => `<link rel="alternate" hreflang="${l}" href="
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${kaal(titel)}</title>
 <meta name="description" content="${attr(meta)}">
-${CONCEPT || key === '404' ? '<meta name="robots" content="noindex">' : ''}${alternatief}${jsonLd(lang, key)}
+${CONCEPT || key === '404' ? '<meta name="robots" content="noindex">' : ''}${alternatief}${delen}${jsonLd(lang, key)}
 ${THEMA_SCRIPT}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -666,6 +685,10 @@ ${Object.values(URLS).flatMap((u) => Object.values(u).map((loc) => `  <url><loc>
 fs.writeFileSync(path.join(out, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${DOMEIN}/sitemap.xml\n`);
 if (LIVE) fs.writeFileSync(path.join(out, 'CNAME'), 'ino-it.nl\n');
+// favicon.ico in de root: Bing en oudere browsers vragen daar altijd naar
+fs.copyFileSync(path.join(__dirname, 'assets', 'favicon.ico'), path.join(out, 'favicon.ico'));
+// IndexNow: sleutelbestand bewijst dat de meldingen van deze site komen
+if (LIVE) fs.writeFileSync(path.join(out, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 // Google Search Console: verificatiebestand moet blijven staan, anders vervalt de verificatie
 if (LIVE) fs.writeFileSync(path.join(out, 'google2ec1eb6d6aa79d6b.html'), 'google-site-verification: google2ec1eb6d6aa79d6b.html');
 fs.writeFileSync(path.join(out, '.nojekyll'), ''); // GitHub Pages: bestanden zo tonen, zonder Jekyll
