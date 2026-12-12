@@ -23,6 +23,8 @@ const MAIL = 'info@ino-it.nl';
 const KVK = '86669346';
 const BTW = 'NL004290158B83';
 const ADRES = 'Kaap Hoorndreef 12 B, 3563 AS Utrecht';
+// Werkgebied voor Google (gestructureerde gegevens): eerst regio Harderwijk, dan Utrecht
+const WERKGEBIED = ['Harderwijk', 'Ermelo', 'Putten', 'Nunspeet', 'Elburg', 'Zeewolde', 'Utrecht'];
 
 // Lijn-iconen per dienst (24x24, stroke)
 const ICOON = {
@@ -110,6 +112,71 @@ function relatief(html, url) {
     const doel = pad === '' || pad.endsWith('/') ? `${pad}index.html` : pad;
     return `${a}="${terug}${doel}${hash}"`;
   });
+}
+
+// ---------------------------------------------------------------- gestructureerde gegevens (schema.org)
+// Vertelt Google wie INO IT is, waar we werken en welke diensten er zijn (lokale zoekresultaten).
+// Home: het bedrijf. Dienstpagina's: bedrijf + dienst + kruimelpad. Privacy en 404: niets.
+const BEDRIJF_ID = `${DOMEIN}/#bedrijf`;
+function bedrijf(lang) {
+  return {
+    '@type': 'LocalBusiness',
+    '@id': BEDRIJF_ID,
+    name: 'INO IT',
+    legalName: 'INO Techniek en Installatie',
+    url: `${DOMEIN}${startUrl(lang)}`,
+    logo: `${DOMEIN}/assets/logo.svg`,
+    image: `${DOMEIN}/assets/logo.svg`,
+    description: kaal(TALEN[lang].home.meta),
+    telephone: TEL,
+    email: MAIL,
+    vatID: BTW,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Kaap Hoorndreef 12 B',
+      postalCode: '3563 AS',
+      addressLocality: 'Utrecht',
+      addressCountry: 'NL',
+    },
+    areaServed: WERKGEBIED.map((plaats) => ({ '@type': 'City', name: plaats })),
+    knowsLanguage: Object.keys(TALEN),
+  };
+}
+
+function jsonLd(lang, key) {
+  let data;
+  if (key === 'home') {
+    data = { '@context': 'https://schema.org', ...bedrijf(lang) };
+  } else if (key.startsWith('dienst:')) {
+    const d = dienst(lang, key.slice('dienst:'.length));
+    const url = `${DOMEIN}${dienstUrl(lang, d)}`;
+    data = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        bedrijf(lang),
+        {
+          '@type': 'Service',
+          '@id': `${url}#dienst`,
+          name: kaal(d.naam),
+          description: kaal(d.meta),
+          url,
+          provider: { '@id': BEDRIJF_ID },
+          areaServed: WERKGEBIED.map((plaats) => ({ '@type': 'City', name: plaats })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: kaal(TALEN[lang].ui.home), item: `${DOMEIN}${startUrl(lang)}` },
+            { '@type': 'ListItem', position: 2, name: kaal(d.naam), item: url },
+          ],
+        },
+      ],
+    };
+  } else {
+    return '';
+  }
+  // < als \u003c, zodat tekst nooit de script-tag kan afsluiten
+  return `\n<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
 // ---------------------------------------------------------------- onderdelen
@@ -250,7 +317,7 @@ ${lijst(Object.keys(TALEN), (l) => `<link rel="alternate" hreflang="${l}" href="
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${kaal(titel)}</title>
 <meta name="description" content="${attr(meta)}">
-${CONCEPT || key === '404' ? '<meta name="robots" content="noindex">' : ''}${alternatief}
+${CONCEPT || key === '404' ? '<meta name="robots" content="noindex">' : ''}${alternatief}${jsonLd(lang, key)}
 ${THEMA_SCRIPT}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
