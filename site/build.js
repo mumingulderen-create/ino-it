@@ -1,16 +1,16 @@
 // Bouwt de INO IT-site in twee talen (NL op /, EN op /en/) naar ../docs (die map toont GitHub Pages).
-// Gebruik: node site/build.js                   (werkt ook door index.html te dubbelklikken)
-//          node site/build.js --live            (nette URL's, voor GitHub Pages)
-//          node site/build.js --zonder-concept  (zonder conceptbalk en noindex: pas bij livegang)
+// Gebruik: node site/build.js            (de echte site voor ino-it.nl: nette URL's, CNAME, zonder conceptbalk)
+//          node site/build.js --concept  (met gele conceptbalk en noindex)
+//          node site/build.js --lokaal   (relatieve links, werkt ook door index.html te dubbelklikken)
 //
 // Teksten staan in inhoud.nl.js en inhoud.en.js. [[tekst]] wordt een geel vak (nog invullen of bevestigen).
-// Elke pagina heeft een vaste sleutel ('home' of 'dienst:<key>'); daarmee worden NL en EN aan elkaar
-// gekoppeld (taalknop, hreflang, sitemap). De map docs wordt bij elke build opnieuw gemaakt.
+// Elke pagina heeft een vaste sleutel ('home', 'privacy' of 'dienst:<key>'); daarmee worden NL en EN aan
+// elkaar gekoppeld (taalknop, hreflang, sitemap). De map docs wordt bij elke build opnieuw gemaakt.
 const fs = require('fs');
 const path = require('path');
 
-const LIVE = process.argv.includes('--live');
-const CONCEPT = !process.argv.includes('--zonder-concept');
+const LIVE = !process.argv.includes('--lokaal');
+const CONCEPT = process.argv.includes('--concept');
 const DOMEIN = 'https://ino-it.nl';
 const TALEN = { nl: require('./inhoud.nl'), en: require('./inhoud.en') };
 const out = path.resolve(__dirname, '..', 'docs');
@@ -191,7 +191,10 @@ function contact(lang, onderwerp) {
         <a href="mailto:${MAIL}"><strong>${c.mail}</strong><span>${MAIL}</span></a>
       </div>
     </div>
-    <form class="quote-form" id="contact-form" data-melding="${attr(c.melding)}">
+    <form class="quote-form" id="contact-form" action="https://formsubmit.co/${MAIL}" method="POST" data-ajax="https://formsubmit.co/ajax/${MAIL}" data-melding="${attr(c.melding)}" data-bezig="${attr(c.bezig)}" data-fout="${attr(c.fout)}">
+      <input type="hidden" name="_subject" value="Aanvraag via ino-it.nl${lang === 'nl' ? '' : ' (Engelstalig)'}">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="two-col">
         <label>${c.naam}<input name="naam" autocomplete="name" required></label>
         <label>${c.telefoon}<input name="telefoon" type="tel" autocomplete="tel"></label>
@@ -286,6 +289,8 @@ function homePagina(lang) {
   const project = (p) => p.url
     ? `<a class="project-card" href="${p.url}" rel="noopener"><span class="tag">${p.tag}</span><h3>${p.naam}</h3><p>${p.tekst}</p><span class="mini-link">${p.link}</span></a>`
     : `<div class="project-card fill-in"><span class="tag">${p.tag}</span><h3>${p.naam}</h3><p>${p.tekst}</p></div>`;
+  // Een project zonder link is nog een invulvak: alleen tonen in de conceptversie
+  const projecten = H.werk.projecten.filter((p) => p.url || CONCEPT);
 
   const body = `
 <section class="hero">
@@ -386,7 +391,7 @@ function homePagina(lang) {
       <p class="eyebrow">${H.werk.eyebrow}</p>
       <h2>${H.werk.h2}</h2>
     </div>
-    <div class="project-grid">${lijst(H.werk.projecten, project)}</div>
+    <div class="project-grid${projecten.length === 2 ? ' twee' : ''}">${lijst(projecten, project)}</div>
   </div>
 </section>
 
@@ -584,6 +589,7 @@ ${Object.values(URLS).flatMap((u) => Object.values(u).map((loc) => `  <url><loc>
 fs.writeFileSync(path.join(out, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${DOMEIN}/sitemap.xml\n`);
 if (LIVE) fs.writeFileSync(path.join(out, 'CNAME'), 'ino-it.nl\n');
+fs.writeFileSync(path.join(out, '.nojekyll'), ''); // GitHub Pages: bestanden zo tonen, zonder Jekyll
 
 // Controle: geen kapotte interne links
 let fouten = 0;
@@ -594,15 +600,14 @@ const alle = [];
     if (f.isDirectory()) loop(p); else if (f.name.endsWith('.html')) alle.push(p);
   }
 })(out);
-if (!LIVE) {
-  for (const bestand of alle) {
-    const html = fs.readFileSync(bestand, 'utf8');
-    for (const [, , doel] of html.matchAll(/(href|src)="([^"#:]+)(#[^"]*)?"/g)) {
-      if (doel.startsWith('mailto') || doel.startsWith('tel')) continue;
-      const pad = path.resolve(path.dirname(bestand), doel);
-      if (!fs.existsSync(pad)) { fouten++; console.log(`Kapotte link in ${path.relative(out, bestand)}: ${doel}`); }
-    }
+for (const bestand of alle) {
+  const html = fs.readFileSync(bestand, 'utf8');
+  for (const [, , doel] of html.matchAll(/(href|src)="([^"#:]+)(#[^"]*)?"/g)) {
+    // Nette URL's (/diensten/x/) wijzen naar de map in docs, relatieve links naar het bestand
+    let pad = doel.startsWith('/') ? path.join(out, doel) : path.resolve(path.dirname(bestand), doel);
+    if (doel.endsWith('/')) pad = path.join(pad, 'index.html');
+    if (!fs.existsSync(pad)) { fouten++; console.log(`Kapotte link in ${path.relative(out, bestand)}: ${doel}`); }
   }
 }
-console.log(`${aantal} pagina's gebouwd in ${path.relative(process.cwd(), out) || out}${LIVE ? ' (live)' : ''}${CONCEPT ? '' : ' (zonder concept)'}. Kapotte links: ${fouten}.`);
+console.log(`${aantal} pagina's gebouwd in ${path.relative(process.cwd(), out) || out}${LIVE ? '' : ' (lokaal)'}${CONCEPT ? ' (concept)' : ''}. Kapotte links: ${fouten}.`);
 if (fouten) process.exitCode = 1;

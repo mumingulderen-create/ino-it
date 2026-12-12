@@ -50,11 +50,34 @@ document.querySelectorAll('.faq-q').forEach((q) => {
   });
 });
 
-// Formulier: in het concept nog niet gekoppeld aan een mailbox
+// Formulier: verstuurt via FormSubmit naar info@ino-it.nl en blijft op de pagina.
+// Zonder JavaScript gaat het gewoon via de action van het formulier.
 const form = document.getElementById('contact-form');
-if (form) form.addEventListener('submit', (e) => {
+if (form && form.dataset.ajax) form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  document.getElementById('form-status').textContent = form.dataset.melding;
+  const status = document.getElementById('form-status');
+  const knop = form.querySelector('button[type="submit"]');
+  const data = Object.fromEntries(new FormData(form));
+  if (data._honey) { status.textContent = form.dataset.melding; return; } // spam-robot
+  data.pagina = location.href;
+  knop.disabled = true;
+  status.textContent = form.dataset.bezig;
+  try {
+    const r = await fetch(form.dataset.ajax, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const antwoord = await r.json().catch(() => ({}));
+    if (!r.ok || String(antwoord.success) !== 'true') throw new Error(antwoord.message || r.status);
+    form.reset();
+    status.textContent = form.dataset.melding;
+  } catch (fout) {
+    console.warn('Formulier niet verstuurd:', fout.message);
+    status.textContent = form.dataset.fout;
+  } finally {
+    knop.disabled = false;
+  }
 });
 
 const jaar = document.getElementById('jaar');

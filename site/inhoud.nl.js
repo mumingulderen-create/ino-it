@@ -40,7 +40,7 @@ module.exports = {
     contact: {
       eyebrow: `Contact`,
       titel: `Vertel wat je nodig hebt`,
-      lead: `Je hoort binnen [[__ werkdag(en)]] van ons.`,
+      lead: `Je hoort binnen 1 werkdag van ons.`,
       bel: `Bel`,
       whatsapp: `WhatsApp`,
       whatsappSub: `Stuur een bericht`,
@@ -67,7 +67,9 @@ module.exports = {
       akkoord: `Ik ga akkoord met de`,
       privacy: `privacyverklaring`,
       verstuur: `Verstuur`,
-      melding: `Concept: het formulier wordt bij livegang gekoppeld aan info@ino-it.nl.`,
+      melding: `Bedankt! Je bericht is verstuurd. Je hoort binnen 1 werkdag van ons.`,
+      bezig: `Versturen…`,
+      fout: `Versturen lukte niet. Bel, app of mail ons gerust, de gegevens staan hiernaast.`,
     },
     footer: {
       over: `INO IT is onderdeel van INO Techniek en Installatie.`,
@@ -697,7 +699,7 @@ module.exports = {
       [`Met wie delen we gegevens?`, `<p>Alleen met diensten die we nodig hebben voor ons werk:</p>
       <ul>
         <li><strong>Mijndomein:</strong> daar staat onze mail (info@ino-it.nl).</li>
-        <li><strong>[[FormSubmit]]:</strong> stuurt het contactformulier door naar onze mailbox.</li>
+        <li><strong>FormSubmit:</strong> stuurt het contactformulier door naar onze mailbox.</li>
         <li><strong>GitHub (GitHub Pages):</strong> daar staat deze website. Zoals elke webserver ziet GitHub je IP-adres om de pagina te kunnen tonen, en bewaart het dat kort voor de beveiliging.</li>
         <li><strong>WhatsApp (Meta):</strong> alleen als je ons zelf via WhatsApp benadert.</li>
         <li><strong>Ons boekhoudprogramma:</strong> voor offertes en facturen.</li>

@@ -240,6 +240,8 @@ a.package:hover{border-color:var(--blue)}
 
 /* Ons werk */
 .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.project-grid.twee{grid-template-columns:repeat(2,1fr)}
+.honey{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .project-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;transition:transform .2s,box-shadow .2s}
 a.project-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .project-card p{color:var(--muted);font-size:15px}
@@ -328,7 +330,7 @@ textarea{resize:vertical}
   .hero-grid,.page-hero-grid,.form-layout{grid-template-columns:1fr;gap:40px}
   .hero-visual{max-width:420px}
   .steps,.price-grid,.package-grid,.block-grid,.related-grid{grid-template-columns:repeat(2,1fr)}
-  .project-grid,.promise-grid,.offer-grid{grid-template-columns:1fr}
+  .project-grid,.project-grid.twee,.promise-grid,.offer-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 
