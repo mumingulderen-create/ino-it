@@ -4,7 +4,7 @@
 
 module.exports = {
   ui: {
-    taal: `en`,
+    taal: { code: `EN`, naam: `English`, kies: `Choose language` },
     dienstenPad: `services`,
     concept: `Draft: not online yet. Yellow = still to fill in or confirm.`,
     skip: `Skip to content`,
@@ -12,8 +12,6 @@ module.exports = {
     hoofdmenu: `Main menu`,
     menu: `Menu`,
     nav: { diensten: `Services`, thuis: `At home`, zakelijk: `Business`, werkwijze: `How we work`, werk: `Our work`, faq: `FAQ`, contact: `Contact` },
-    taalLink: `NL`,
-    taalAria: `Nederlandse versie`,
     thema: `Dark theme`,
     kruimelpad: `Breadcrumb`,
     home: `Home`,
@@ -81,7 +79,6 @@ module.exports = {
       kvk: `Chamber of Commerce (KvK)`,
       btw: `VAT`,
       privacy: `Privacy statement`,
-      taal: `Nederlands`,
     },
     mobiel: { aria: `Quick contact`, bel: `Call`, whatsapp: `WhatsApp`, contact: `Contact` },
     nietGevonden: {
@@ -90,7 +87,7 @@ module.exports = {
       p: `The link may be old or contain a typo. Choose where you want to go below.`,
       knop1: `To the homepage`,
       knop2: `View our services`,
-      en: `Op zoek naar de Nederlandse site?`,
+      zoek: `Looking for the English site?`,
     },
   },
 

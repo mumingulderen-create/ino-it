@@ -29,18 +29,18 @@ menuBtn.addEventListener('click', () => {
 });
 menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', sluitMenu));
 
-// Dienstenmenu
-const drop = document.querySelector('.nav-drop');
-const dropBtn = drop && drop.querySelector('.nav-drop-btn');
-const sluitDrop = () => { drop.classList.remove('open'); dropBtn.setAttribute('aria-expanded', 'false'); };
-if (dropBtn) {
-  dropBtn.addEventListener('click', () => {
+// Uitklapmenu's: diensten en taalkeuze
+const drops = [...document.querySelectorAll('.nav-drop, .lang-drop')].map((drop) => {
+  const knop = drop.querySelector('button');
+  const sluit = () => { drop.classList.remove('open'); knop.setAttribute('aria-expanded', 'false'); };
+  knop.addEventListener('click', () => {
     const open = drop.classList.toggle('open');
-    dropBtn.setAttribute('aria-expanded', String(open));
+    knop.setAttribute('aria-expanded', String(open));
   });
-  document.addEventListener('click', (e) => { if (!drop.contains(e.target)) sluitDrop(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { sluitDrop(); sluitMenu(); } });
-}
+  return { drop, sluit };
+});
+document.addEventListener('click', (e) => drops.forEach((d) => { if (!d.drop.contains(e.target)) d.sluit(); }));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { drops.forEach((d) => d.sluit()); sluitMenu(); } });
 
 // Veelgestelde vragen
 document.querySelectorAll('.faq-q').forEach((q) => {

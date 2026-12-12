@@ -82,8 +82,6 @@ ul,ol{margin:0;padding:0}
 .nav-cta{background:var(--green);color:var(--on-green);padding:9px 16px;border-radius:9px}
 .site-header nav a.nav-cta:hover{background:var(--green-hover);color:var(--on-green)}
 .header-tools{display:flex;align-items:center;gap:8px}
-.lang-link{font-size:13px;font-weight:800;border:1px solid var(--line);border-radius:9px;height:38px;padding:0 11px;display:grid;place-items:center}
-.lang-link:hover{border-color:var(--blue);color:var(--blue)}
 .theme-btn{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
 .theme-btn:hover{border-color:var(--blue);color:var(--blue)}
 .theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -355,5 +353,21 @@ textarea{resize:vertical}
 }
 @media (max-width:400px){
   .brand svg{height:38px}
-  .lang-link{padding:0 8px}
+
 }
+
+/* Taalkeuze met vlaggen */
+.vlag{width:21px;height:14px;border-radius:3px;flex:none;display:inline-block;vertical-align:-2px;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.lang-drop{position:relative}
+.lang-btn{display:flex;align-items:center;gap:7px;height:38px;padding:0 9px 0 10px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.lang-btn:hover,.lang-drop.open .lang-btn{border-color:var(--blue);color:var(--blue)}
+.lang-btn>svg:last-child{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.lang-drop.open .lang-btn>svg:last-child{transform:rotate(180deg)}
+.lang-panel{display:none;position:absolute;right:0;top:calc(100% + 8px);min-width:178px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:6px;z-index:40}
+.lang-drop.open .lang-panel{display:block}
+.lang-panel a{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink)}
+.lang-panel a:hover{background:var(--soft)}
+.lang-panel a[aria-current]{font-weight:800}
+.lang-panel a[aria-current]::after{content:"✓";margin-left:auto;color:var(--green-dark,var(--blue));font-weight:800}
+.taal-link{display:flex!important;align-items:center;gap:8px}
+@media (max-width:400px){.lang-btn{padding:0 7px;gap:5px}.lang-btn>svg:last-child{display:none}}

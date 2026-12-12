@@ -3,7 +3,7 @@
 //          node site/build.js --concept  (met gele conceptbalk en noindex)
 //          node site/build.js --lokaal   (relatieve links, werkt ook door index.html te dubbelklikken)
 //
-// Teksten staan in inhoud.nl.js en inhoud.en.js. [[tekst]] wordt een geel vak (nog invullen of bevestigen).
+// Teksten staan in inhoud.nl.js, inhoud.en.js en inhoud.tr.js. [[tekst]] wordt een geel vak (nog invullen of bevestigen).
 // Elke pagina heeft een vaste sleutel ('home', 'privacy' of 'dienst:<key>'); daarmee worden NL en EN aan
 // elkaar gekoppeld (taalknop, hreflang, sitemap). De map docs wordt bij elke build opnieuw gemaakt.
 const fs = require('fs');
@@ -12,7 +12,7 @@ const path = require('path');
 const LIVE = !process.argv.includes('--lokaal');
 const CONCEPT = process.argv.includes('--concept');
 const DOMEIN = 'https://ino-it.nl';
-const TALEN = { nl: require('./inhoud.nl'), en: require('./inhoud.en') };
+const TALEN = { nl: require('./inhoud.nl'), en: require('./inhoud.en'), tr: require('./inhoud.tr') };
 const out = path.resolve(__dirname, '..', 'docs');
 
 const TEL = '+31684465638';
@@ -51,6 +51,12 @@ const LOGO = '<svg viewBox="0 3 224 76" width="224" height="76" aria-hidden="tru
 const MAAN = '<svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 const ZON = '<svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const PIJL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+// Vlaggen voor de taalkeuze (eigen SVG: Windows toont vlag-emoji niet)
+const VLAG = {
+  nl: '<svg class="vlag" viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><path fill="#AE1C28" d="M0 0h9v2H0z"/><path fill="#fff" d="M0 2h9v2H0z"/><path fill="#21468B" d="M0 4h9v2H0z"/></svg>',
+  en: '<svg class="vlag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>',
+  tr: '<svg class="vlag" viewBox="0 0 1200 800" aria-hidden="true"><path fill="#E30A17" d="M0 0h1200v800H0z"/><circle cx="425" cy="400" r="200" fill="#fff"/><circle cx="475" cy="400" r="160" fill="#E30A17"/><path fill="#fff" d="M583.3 400l180.9 58.8-111.8-153.9v190.2l111.8-153.9z"/></svg>',
+};
 
 // Zet het thema vóór de eerste weergave, zodat de pagina niet eerst wit flitst
 const THEMA_SCRIPT = "<script>(function(){var t;try{t=localStorage.getItem('ino-thema')}catch(e){}"
@@ -66,7 +72,7 @@ const lijst = (arr, fn) => arr.map(fn).join('');
 const klein = (s) => (/^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 
 // ---- adressen ----
-const startUrl = (lang) => (lang === 'nl' ? '/' : '/en/');
+const startUrl = (lang) => (lang === 'nl' ? '/' : `/${lang}/`);
 const dienstUrl = (lang, d) => `${startUrl(lang)}${TALEN[lang].ui.dienstenPad}/${d.slug}/`;
 const dienst = (lang, key) => {
   const d = TALEN[lang].diensten.find((x) => x.key === key);
@@ -78,14 +84,19 @@ const privacyUrl = (lang) => `${startUrl(lang)}${TALEN[lang].privacy.slug}/`;
 // Pagina's zonder eigen contactblok sturen "Contact" naar het formulier op de homepage
 const contactLink = (lang, key) => (key === 'home' || key.startsWith('dienst:') ? '#contact' : `${startUrl(lang)}#contact`);
 
-const URLS = { home: { nl: '/', en: '/en/' }, privacy: {} };
+const URLS = { home: {}, privacy: {} };
 for (const lang of Object.keys(TALEN)) {
   for (const d of TALEN[lang].diensten) (URLS[`dienst:${d.key}`] ||= {})[lang] = dienstUrl(lang, d);
+  URLS.home[lang] = startUrl(lang);
   URLS.privacy[lang] = privacyUrl(lang);
 }
 for (const [key, u] of Object.entries(URLS)) {
   for (const lang of Object.keys(TALEN)) if (!u[lang]) throw new Error(`Pagina ${key} heeft geen ${lang}-versie`);
 }
+
+const akkoordTekst = (c, link) => (c.akkoord.includes('{privacy}') ? c.akkoord.replace('{privacy}', link) : `${c.akkoord} ${link}`);
+const andereTalen = (lang) => Object.keys(TALEN).filter((l) => l !== lang);
+const taalUrl = (key, l) => (key === '404' ? startUrl(l) : URLS[key][l]);
 
 // Root-relatieve links (/diensten/x/) omzetten naar relatieve links met index.html,
 // zodat de site ook werkt door index.html te openen. Met --live blijven de nette URL's staan.
@@ -104,8 +115,6 @@ function relatief(html, url) {
 // ---------------------------------------------------------------- onderdelen
 function header(lang, key) {
   const T = TALEN[lang]; const u = T.ui; const start = startUrl(lang);
-  const ander = lang === 'nl' ? 'en' : 'nl';
-  const anderUrl = key === '404' ? startUrl(ander) : URLS[key][ander];
   const dienstLinks = lijst(T.diensten, (d) => `<a href="${dienstUrl(lang, d)}"><span class="mini-icon">${icoon(d.key)}</span><span><b>${d.naam}</b><small>${d.kort}</small></span></a>`);
   return `
 <a class="skip" href="#inhoud">${u.skip}</a>
@@ -126,7 +135,10 @@ ${CONCEPT ? `<div class="concept-bar">${u.concept}</div>` : ''}
       <a class="nav-cta" href="${contactLink(lang, key)}">${u.nav.contact}</a>
     </nav>
     <div class="header-tools">
-      <a class="lang-link" href="${anderUrl}" hreflang="${ander}" lang="${ander}" title="${u.taalAria}">${u.taalLink}</a>
+      <div class="lang-drop">
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="${u.taal.kies}: ${u.taal.naam}" title="${u.taal.kies}">${VLAG[lang]}<span>${u.taal.code}</span>${PIJL}</button>
+        <div class="lang-panel" id="taalmenu">${lijst(Object.keys(TALEN), (l) => `<a href="${taalUrl(key, l)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${VLAG[l]}<span>${TALEN[l].ui.taal.naam}</span></a>`)}</div>
+      </div>
       <button class="theme-btn" type="button" aria-pressed="false" aria-label="${u.thema}" title="${u.thema}">${MAAN}${ZON}</button>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="${u.menu}">☰</button>
@@ -136,8 +148,6 @@ ${CONCEPT ? `<div class="concept-bar">${u.concept}</div>` : ''}
 
 function footer(lang, key) {
   const T = TALEN[lang]; const u = T.ui; const f = u.footer;
-  const ander = lang === 'nl' ? 'en' : 'nl';
-  const anderUrl = key === '404' ? startUrl(ander) : URLS[key][ander];
   return `
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -153,7 +163,7 @@ function footer(lang, key) {
       <h4>${f.ook}</h4>
       <a href="https://ino-elektra.nl">${f.elektra}</a>
       <a href="https://ino-lamp.nl">${f.lamp}</a>
-      <a href="${anderUrl}" hreflang="${ander}" lang="${ander}">${f.taal}</a>
+      ${lijst(andereTalen(lang), (l) => `<a class="taal-link" href="${taalUrl(key, l)}" hreflang="${l}" lang="${l}">${VLAG[l]}${TALEN[l].ui.taal.naam}</a>`)}
     </div>
     <div>
       <h4>${f.gegevens}</h4>
@@ -192,7 +202,7 @@ function contact(lang, onderwerp) {
       </div>
     </div>
     <form class="quote-form" id="contact-form" action="https://formsubmit.co/${MAIL}" method="POST" data-ajax="https://formsubmit.co/ajax/${MAIL}" data-melding="${attr(c.melding)}" data-bezig="${attr(c.bezig)}" data-fout="${attr(c.fout)}">
-      <input type="hidden" name="_subject" value="Aanvraag via ino-it.nl${lang === 'nl' ? '' : ' (Engelstalig)'}">
+      <input type="hidden" name="_subject" value="Aanvraag via ino-it.nl${{ en: ' (Engelstalig)', tr: ' (Turkstalig)' }[lang] || ''}">
       <input type="hidden" name="_template" value="table">
       <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="two-col">
@@ -209,7 +219,7 @@ function contact(lang, onderwerp) {
         </label>
       </div>
       <label>${c.vraag}<textarea name="bericht" rows="5" required></textarea></label>
-      <label class="check"><input type="checkbox" required> ${c.akkoord} <a href="${privacyUrl(lang)}" target="_blank" rel="noopener">${c.privacy}</a>.</label>
+      <label class="check"><input type="checkbox" required> ${akkoordTekst(c, `<a href="${privacyUrl(lang)}" target="_blank" rel="noopener">${c.privacy}</a>`)}.</label>
       <button class="btn btn-primary full" type="submit">${c.verstuur}</button>
       <p class="form-note" id="form-status" role="status"></p>
     </form>
@@ -225,7 +235,7 @@ function dienstKaart(lang, key, metPunten) {
         <h3>${d.naam}</h3>
         <p>${d.kort}</p>
         ${metPunten ? `<ul>${lijst(d.punten, (p) => `<li>${p}</li>`)}</ul>` : ''}
-        <span class="more">${u.meerOver} ${klein(d.naam)} →</span>
+        <span class="more">${u.meerOver.includes('{dienst}') ? u.meerOver.replace('{dienst}', d.naam) : `${u.meerOver} ${klein(d.naam)}`} →</span>
       </a>`;
 }
 
@@ -516,7 +526,7 @@ ${contact(lang, d.key)}`;
 
 // ---------------------------------------------------------------- 404 (GitHub Pages toont /404.html)
 function nietGevondenPagina() {
-  const n = TALEN.nl.ui.nietGevonden; const e = TALEN.en.ui.nietGevonden;
+  const n = TALEN.nl.ui.nietGevonden;
   const body = `
 <section class="notfound">
   <div class="container narrow">
@@ -527,7 +537,7 @@ function nietGevondenPagina() {
       <a class="btn btn-primary" href="/">${n.knop1}</a>
       <a class="btn btn-ghost" href="/#diensten">${n.knop2}</a>
     </div>
-    <p lang="en">${n.en} <a class="mini-link" href="/en/">${e.knop1} →</a></p>
+    ${lijst(andereTalen('nl'), (l) => `<p lang="${l}">${VLAG[l]} ${TALEN[l].ui.nietGevonden.zoek} <a class="mini-link" href="${startUrl(l)}">${TALEN[l].ui.nietGevonden.knop1} →</a></p>`)}
   </div>
 </section>`;
   return pagina('nl', '404', '/404.html', n.titel, n.p, body);

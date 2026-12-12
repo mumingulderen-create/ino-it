@@ -5,7 +5,7 @@
 
 module.exports = {
   ui: {
-    taal: `nl`,
+    taal: { code: `NL`, naam: `Nederlands`, kies: `Taal kiezen` },
     dienstenPad: `diensten`,
     concept: `Concept: nog niet online. Geel = nog invullen of bevestigen.`,
     skip: `Naar de inhoud`,
@@ -13,8 +13,6 @@ module.exports = {
     hoofdmenu: `Hoofdmenu`,
     menu: `Menu`,
     nav: { diensten: `Diensten`, thuis: `Thuis`, zakelijk: `Zakelijk`, werkwijze: `Werkwijze`, werk: `Ons werk`, faq: `Vragen`, contact: `Contact` },
-    taalLink: `EN`,
-    taalAria: `English version`,
     thema: `Donker thema`,
     kruimelpad: `Kruimelpad`,
     home: `Home`,
@@ -82,7 +80,6 @@ module.exports = {
       kvk: `KvK`,
       btw: `Btw`,
       privacy: `Privacyverklaring`,
-      taal: `English`,
     },
     mobiel: { aria: `Snel contact`, bel: `Bel`, whatsapp: `WhatsApp`, contact: `Contact` },
     nietGevonden: {
@@ -91,7 +88,7 @@ module.exports = {
       p: `Misschien is de link oud of zit er een typfout in. Kies hieronder waar je heen wilt.`,
       knop1: `Naar de homepage`,
       knop2: `Bekijk onze diensten`,
-      en: `Looking for the English site?`,
+      zoek: `Op zoek naar de Nederlandse site?`,
     },
   },
 
