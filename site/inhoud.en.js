@@ -78,6 +78,7 @@ module.exports = {
       plaats: `Utrecht, the Netherlands`,
       kvk: `Chamber of Commerce (KvK)`,
       btw: `VAT`,
+      privacy: `Privacy statement`,
       taal: `Nederlands`,
     },
     mobiel: { aria: `Quick contact`, bel: `Call`, whatsapp: `WhatsApp`, contact: `Contact` },
@@ -671,4 +672,47 @@ module.exports = {
       verwant: [`mail`, `pc`, `netwerk`],
     },
   ],
+  privacy: {
+    slug: `privacy`,
+    titel: `Privacy statement | INO IT`,
+    meta: `How INO IT handles your data when you contact us, and the data on your devices and accounts when we work for you.`,
+    h1: `Privacy statement`,
+    intro: `Short and clear: which data we use, what for, who we share it with and how long we keep it.`,
+    bijgewerkt: `Last updated: 12 December 2026`,
+    secties: [
+      [`Who are we?`, `<p>INO IT is part of INO Techniek en Installatie, {adres}. Chamber of Commerce (KvK) {kvk}, VAT {btw}. We are responsible for the data you give us. Questions about privacy? Email {mail} or call {tel}.</p>`],
+      [`Which data do we use, and what for?`, `<ul>
+        <li><strong>When you contact us</strong> through the form, email, phone or WhatsApp: your name, phone number, email address, your question and anything you send along. We use it to answer your question and make a quote.</li>
+        <li><strong>When you become a client:</strong> also your address and, for businesses, your company details. We use these to carry out the job, plan appointments and send invoices.</li>
+        <li><strong>For IT management and maintenance:</strong> an overview of your devices, accounts and settings. This is how we keep track of updates, backups and faults.</li>
+      </ul>
+      <p>We never use your data for advertising and we never sell it.</p>`],
+      [`Data on your devices and accounts`, `<p>When we work on your PC, network, cameras, email, website or administration, we may see data stored there, such as emails, files or camera footage. We only look at what the job needs. We take nothing away and copy nothing without your permission.</p>
+      <ul>
+        <li><strong>Access:</strong> preferably through a separate admin account, so you don't have to share your password. Your domain and accounts stay in your name.</li>
+        <li><strong>For businesses:</strong> if we process personal data on your behalf, for example for IT management or an AI connection, we sign a data processing agreement first.</li>
+        <li><strong>AI:</strong> we only use AI for your email or administration in consultation with you. We choose business plans in which your data is not used to train the AI, preferably with storage in Europe.</li>
+      </ul>`],
+      [`Who do we share data with?`, `<p>Only with services we need for our work:</p>
+      <ul>
+        <li><strong>Mijndomein:</strong> hosts our email (info@ino-it.nl).</li>
+        <li><strong>[[FormSubmit]]:</strong> forwards the contact form to our mailbox.</li>
+        <li><strong>GitHub (GitHub Pages):</strong> hosts this website. Like any web server, GitHub sees your IP address to show the page, and keeps it briefly for security.</li>
+        <li><strong>WhatsApp (Meta):</strong> only if you contact us through WhatsApp yourself.</li>
+        <li><strong>Our accounting software:</strong> for quotes and invoices.</li>
+      </ul>
+      <p>Some of these services may also process data outside the European Union, for example in the United States. That is only allowed with the safeguards the GDPR requires. We share nothing else, unless the law requires us to.</p>`],
+      [`How long do we keep your data?`, `<ul>
+        <li><strong>Questions and quotes</strong> that don't lead to a job: 12 months at most.</li>
+        <li><strong>Data for IT management and maintenance:</strong> as long as the contract runs. After that you get your data and access back, and we delete our copy within 3 months. Sooner if you ask.</li>
+        <li><strong>Invoices</strong> and related records: 7 years, because Dutch law requires it.</li>
+      </ul>`],
+      [`Cookies`, `<p>This website uses no cookies and no statistics or advertising services. The font comes from your own device, not from Google.</p>
+      <p>If you choose a light or dark theme, your browser remembers that choice on your own device (<code>ino-thema</code>). It is not sent to us. You can remove it by clearing this website's data in your browser.</p>`],
+      [`Why are we allowed to do this?`, `<p>We use your data because it is needed for your question or for the job, because the law requires it (such as keeping invoices), or because we have a legitimate interest, such as keeping the website secure.</p>`],
+      [`Security`, `<p>We protect our own accounts with two-step verification and strong, unique passwords. If something does go wrong with your data, we will tell you and, where required, the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>`],
+      [`Your rights`, `<p>You can always ask which data we hold about you, and have it corrected, transferred or deleted. You can also object to how we use it. Email {mail} and we will sort it out within a month. Not happy with something? You can file a complaint with the <a href="https://autoriteitpersoonsgegevens.nl/en">Autoriteit Persoonsgegevens</a>.</p>`],
+      [`Changes`, `<p>If anything changes in how we handle data, we update this statement. The date at the top shows when that last happened.</p>`],
+    ],
+  },
 };

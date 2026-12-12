@@ -283,6 +283,14 @@ textarea{resize:vertical}
 /* 404 */
 .notfound{padding:110px 0;text-align:center}
 .notfound .hero-actions{justify-content:center}
+.updated{font-size:13px;color:var(--muted);margin:0}
+.prose h2{font-size:24px;letter-spacing:-.4px;margin:40px 0 10px}
+.prose h2:first-child{margin-top:0}
+.prose ul{padding-left:20px;margin:0 0 14px}
+.prose li{margin:8px 0}
+.prose a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.prose code{font-size:14px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.copyright a{text-decoration:underline;text-underline-offset:2px}
 
 /* Footer */
 .site-footer{border-top:1px solid var(--line);background:var(--bg)}

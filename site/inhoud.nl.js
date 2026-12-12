@@ -79,6 +79,7 @@ module.exports = {
       plaats: `Utrecht`,
       kvk: `KvK`,
       btw: `Btw`,
+      privacy: `Privacyverklaring`,
       taal: `English`,
     },
     mobiel: { aria: `Snel contact`, bel: `Bel`, whatsapp: `WhatsApp`, contact: `Contact` },
@@ -672,4 +673,47 @@ module.exports = {
       verwant: [`mail`, `pc`, `netwerk`],
     },
   ],
+  privacy: {
+    slug: `privacyverklaring`,
+    titel: `Privacyverklaring | INO IT`,
+    meta: `Hoe INO IT omgaat met je gegevens als je contact opneemt, en met de gegevens op je apparaten en accounts als we voor je werken.`,
+    h1: `Privacyverklaring`,
+    intro: `Kort en duidelijk: welke gegevens we gebruiken, waarvoor, met wie we ze delen en hoe lang we ze bewaren.`,
+    bijgewerkt: `Laatst bijgewerkt: 12 december 2026`,
+    secties: [
+      [`Wie zijn wij?`, `<p>INO IT is onderdeel van INO Techniek en Installatie, {adres}. KvK {kvk}, btw {btw}. Wij zijn verantwoordelijk voor de gegevens die je ons geeft. Vragen over privacy? Mail naar {mail} of bel {tel}.</p>`],
+      [`Welke gegevens gebruiken we, en waarvoor?`, `<ul>
+        <li><strong>Als je contact opneemt</strong> via het formulier, mail, telefoon of WhatsApp: je naam, telefoonnummer, e-mailadres, je vraag en wat je zelf meestuurt. Daarmee beantwoorden we je vraag en maken we een offerte.</li>
+        <li><strong>Als je klant wordt:</strong> ook je adres en, voor bedrijven, je bedrijfsgegevens. Daarmee voeren we de opdracht uit, plannen we afspraken en sturen we facturen.</li>
+        <li><strong>Bij beheer en onderhoud:</strong> een overzicht van je apparaten, accounts en instellingen. Zo houden we updates, back-ups en storingen bij.</li>
+      </ul>
+      <p>We gebruiken je gegevens niet voor reclame en verkopen ze nooit.</p>`],
+      [`Gegevens op je apparaten en accounts`, `<p>Als we aan je pc, netwerk, camera's, mail, website of administratie werken, kunnen we gegevens zien die daarop staan, zoals mails, bestanden of camerabeelden. We kijken alleen naar wat nodig is voor de klus. We nemen niets mee en kopiëren niets zonder jouw toestemming.</p>
+      <ul>
+        <li><strong>Toegang:</strong> het liefst via een eigen beheerdersaccount, zodat je je wachtwoord niet hoeft te delen. Je domein en accounts blijven op jouw naam.</li>
+        <li><strong>Voor bedrijven:</strong> als we persoonsgegevens in jouw opdracht verwerken, bijvoorbeeld bij beheer of een AI-koppeling, sluiten we vooraf een verwerkersovereenkomst.</li>
+        <li><strong>AI:</strong> zetten we AI in voor je mail of administratie, dan alleen in overleg. We kiezen zakelijke abonnementen waarbij je gegevens niet worden gebruikt om de AI te trainen, en bij voorkeur met opslag in Europa.</li>
+      </ul>`],
+      [`Met wie delen we gegevens?`, `<p>Alleen met diensten die we nodig hebben voor ons werk:</p>
+      <ul>
+        <li><strong>Mijndomein:</strong> daar staat onze mail (info@ino-it.nl).</li>
+        <li><strong>[[FormSubmit]]:</strong> stuurt het contactformulier door naar onze mailbox.</li>
+        <li><strong>GitHub (GitHub Pages):</strong> daar staat deze website. Zoals elke webserver ziet GitHub je IP-adres om de pagina te kunnen tonen, en bewaart het dat kort voor de beveiliging.</li>
+        <li><strong>WhatsApp (Meta):</strong> alleen als je ons zelf via WhatsApp benadert.</li>
+        <li><strong>Ons boekhoudprogramma:</strong> voor offertes en facturen.</li>
+      </ul>
+      <p>Sommige van deze diensten kunnen gegevens ook buiten de Europese Unie verwerken, bijvoorbeeld in de Verenigde Staten. Dat mag alleen met de waarborgen die de AVG vraagt. Verder delen we niets, tenzij de wet ons verplicht.</p>`],
+      [`Hoe lang bewaren we je gegevens?`, `<ul>
+        <li><strong>Vragen en offertes</strong> die niet tot een opdracht leiden: maximaal 12 maanden.</li>
+        <li><strong>Gegevens voor beheer en onderhoud:</strong> zolang het contract loopt. Daarna krijg je je gegevens en toegang terug, en verwijderen we onze kopie binnen 3 maanden. Eerder kan ook, als je dat vraagt.</li>
+        <li><strong>Facturen</strong> en wat erbij hoort: 7 jaar, omdat de wet dat verplicht.</li>
+      </ul>`],
+      [`Cookies`, `<p>Deze website gebruikt geen cookies en geen diensten voor statistieken of advertenties. Het lettertype komt van je eigen apparaat, niet van Google.</p>
+      <p>Kies je zelf een licht of donker thema, dan onthoudt je browser die keuze op je eigen apparaat (<code>ino-thema</code>). Die keuze wordt niet naar ons gestuurd. Je wist hem door de websitegegevens in je browser te verwijderen.</p>`],
+      [`Waarom mogen we dit?`, `<p>We gebruiken je gegevens omdat het nodig is voor je vraag of voor de opdracht, omdat de wet het verplicht (zoals de bewaarplicht voor facturen), of omdat we er een gerechtvaardigd belang bij hebben, zoals het veilig houden van de website.</p>`],
+      [`Beveiliging`, `<p>We beveiligen onze eigen accounts met tweestapsverificatie en sterke, unieke wachtwoorden. Gaat er toch iets mis met je gegevens, dan melden we dat aan jou en, als dat moet, aan de Autoriteit Persoonsgegevens.</p>`],
+      [`Jouw rechten`, `<p>Je mag altijd vragen welke gegevens we van je hebben, en die laten aanpassen, overdragen of verwijderen. Je mag ook bezwaar maken tegen het gebruik ervan. Mail naar {mail}, dan regelen we het binnen een maand. Ben je het ergens niet mee eens? Dan kun je een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl">Autoriteit Persoonsgegevens</a>.</p>`],
+      [`Wijzigingen`, `<p>Verandert er iets in hoe we met gegevens omgaan, dan passen we deze verklaring aan. Bovenaan staat wanneer dat voor het laatst gebeurde.</p>`],
+    ],
+  },
 };

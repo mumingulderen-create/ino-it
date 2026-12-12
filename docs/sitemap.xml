@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://ino-it.nl/</loc><xhtml:link rel="alternate" hreflang="nl" href="https://ino-it.nl/"/><xhtml:link rel="alternate" hreflang="en" href="https://ino-it.nl/en/"/></url>
   <url><loc>https://ino-it.nl/en/</loc><xhtml:link rel="alternate" hreflang="nl" href="https://ino-it.nl/"/><xhtml:link rel="alternate" hreflang="en" href="https://ino-it.nl/en/"/></url>
+  <url><loc>https://ino-it.nl/privacyverklaring/</loc><xhtml:link rel="alternate" hreflang="nl" href="https://ino-it.nl/privacyverklaring/"/><xhtml:link rel="alternate" hreflang="en" href="https://ino-it.nl/en/privacy/"/></url>
+  <url><loc>https://ino-it.nl/en/privacy/</loc><xhtml:link rel="alternate" hreflang="nl" href="https://ino-it.nl/privacyverklaring/"/><xhtml:link rel="alternate" hreflang="en" href="https://ino-it.nl/en/privacy/"/></url>
   <url><loc>https://ino-it.nl/diensten/netwerk-en-wifi/</loc><xhtml:link rel="alternate" hreflang="nl" href="https://ino-it.nl/diensten/netwerk-en-wifi/"/><xhtml:link rel="alternate" hreflang="en" href="https://ino-it.nl/en/services/network-and-wifi/"/></url>
   <url><loc>https://ino-it.nl/en/services/network-and-wifi/</loc><xhtml:link rel="alternate" hreflang="nl" href="https://ino-it.nl/diensten/netwerk-en-wifi/"/><xhtml:link rel="alternate" hreflang="en" href="https://ino-it.nl/en/services/network-and-wifi/"/></url>
   <url><loc>https://ino-it.nl/diensten/cameras-en-deurbellen/</loc><xhtml:link rel="alternate" hreflang="nl" href="https://ino-it.nl/diensten/cameras-en-deurbellen/"/><xhtml:link rel="alternate" hreflang="en" href="https://ino-it.nl/en/services/cameras-and-doorbells/"/></url>

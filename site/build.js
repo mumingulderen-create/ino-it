@@ -19,6 +19,10 @@ const TEL = '+31684465638';
 const TEL_TEKST = '06 84 46 56 38';
 const WA = 'https://wa.me/31684465638';
 const MAIL = 'info@ino-it.nl';
+// Zelfde bedrijf als ino-elektra.nl en ino-lamp.nl (INO Techniek en Installatie)
+const KVK = '86669346';
+const BTW = 'NL004290158B83';
+const ADRES = 'Kaap Hoorndreef 12 B, 3563 AS Utrecht';
 
 // Lijn-iconen per dienst (24x24, stroke)
 const ICOON = {
@@ -70,9 +74,14 @@ const dienst = (lang, key) => {
   return d;
 };
 
-const URLS = { home: { nl: '/', en: '/en/' } };
+const privacyUrl = (lang) => `${startUrl(lang)}${TALEN[lang].privacy.slug}/`;
+// Pagina's zonder eigen contactblok sturen "Contact" naar het formulier op de homepage
+const contactLink = (lang, key) => (key === 'home' || key.startsWith('dienst:') ? '#contact' : `${startUrl(lang)}#contact`);
+
+const URLS = { home: { nl: '/', en: '/en/' }, privacy: {} };
 for (const lang of Object.keys(TALEN)) {
   for (const d of TALEN[lang].diensten) (URLS[`dienst:${d.key}`] ||= {})[lang] = dienstUrl(lang, d);
+  URLS.privacy[lang] = privacyUrl(lang);
 }
 for (const [key, u] of Object.entries(URLS)) {
   for (const lang of Object.keys(TALEN)) if (!u[lang]) throw new Error(`Pagina ${key} heeft geen ${lang}-versie`);
@@ -114,7 +123,7 @@ ${CONCEPT ? `<div class="concept-bar">${u.concept}</div>` : ''}
       <a href="${start}#werkwijze">${u.nav.werkwijze}</a>
       <a href="${start}#werk">${u.nav.werk}</a>
       <a href="${start}#faq">${u.nav.faq}</a>
-      <a class="nav-cta" href="#contact">${u.nav.contact}</a>
+      <a class="nav-cta" href="${contactLink(lang, key)}">${u.nav.contact}</a>
     </nav>
     <div class="header-tools">
       <a class="lang-link" href="${anderUrl}" hreflang="${ander}" lang="${ander}" title="${u.taalAria}">${u.taalLink}</a>
@@ -148,15 +157,15 @@ function footer(lang, key) {
     </div>
     <div>
       <h4>${f.gegevens}</h4>
-      <p>${f.plaats}<br>${MAIL}<br>${f.kvk} [[________]]<br>${f.btw} [[________]]</p>
+      <p>Kaap Hoorndreef 12 B<br>3563 AS ${f.plaats}<br>${MAIL}<br>${f.kvk} ${KVK}<br>${f.btw} ${BTW}</p>
     </div>
   </div>
-  <p class="copyright">© <span id="jaar">2026</span> INO Techniek en Installatie</p>
+  <p class="copyright">© <span id="jaar">2026</span> INO Techniek en Installatie · <a href="${privacyUrl(lang)}">${f.privacy}</a></p>
 </footer>
 <nav class="mobile-bar" aria-label="${u.mobiel.aria}">
   <a href="tel:${TEL}">${u.mobiel.bel}</a>
   <a href="${WA}">${u.mobiel.whatsapp}</a>
-  <a href="#contact">${u.mobiel.contact}</a>
+  <a href="${contactLink(lang, key)}">${u.mobiel.contact}</a>
 </nav>`;
 }
 
@@ -197,7 +206,7 @@ function contact(lang, onderwerp) {
         </label>
       </div>
       <label>${c.vraag}<textarea name="bericht" rows="5" required></textarea></label>
-      <label class="check"><input type="checkbox" required> ${c.akkoord} <a href="#" class="fill-in">${c.privacy}</a>.</label>
+      <label class="check"><input type="checkbox" required> ${c.akkoord} <a href="${privacyUrl(lang)}" target="_blank" rel="noopener">${c.privacy}</a>.</label>
       <button class="btn btn-primary full" type="submit">${c.verstuur}</button>
       <p class="form-note" id="form-status" role="status"></p>
     </form>
@@ -519,6 +528,33 @@ function nietGevondenPagina() {
   return pagina('nl', '404', '/404.html', n.titel, n.p, body);
 }
 
+// ---------------------------------------------------------------- privacyverklaring
+function privacyPagina(lang) {
+  const u = TALEN[lang].ui; const P = TALEN[lang].privacy; const start = startUrl(lang);
+  const vul = (s) => s
+    .replace(/\{mail\}/g, `<a href="mailto:${MAIL}">${MAIL}</a>`)
+    .replace(/\{tel\}/g, `<a href="tel:${TEL}">${TEL_TEKST}</a>`)
+    .replace(/\{adres\}/g, ADRES).replace(/\{kvk\}/g, KVK).replace(/\{btw\}/g, BTW);
+  const body = `
+<section class="page-hero">
+  <div class="container narrow">
+    <nav class="crumbs" aria-label="${u.kruimelpad}">
+      <a href="${start}">${u.home}</a><span aria-hidden="true">/</span>
+      <span aria-current="page">${P.h1}</span>
+    </nav>
+    <h1>${P.h1}</h1>
+    <p class="lead">${P.intro}</p>
+    <p class="updated">${P.bijgewerkt}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container narrow prose">
+    ${lijst(P.secties, ([kop, tekst]) => `<h2>${kop}</h2>\n    ${vul(tekst)}\n    `)}
+  </div>
+</section>`;
+  return pagina(lang, 'privacy', privacyUrl(lang), P.titel, P.meta, body);
+}
+
 // ---------------------------------------------------------------- bouwen
 function schrijf(url, html) {
   const bestand = url.endsWith('/') ? path.join(out, url, 'index.html') : path.join(out, url);
@@ -534,6 +570,7 @@ let aantal = 0;
 for (const lang of Object.keys(TALEN)) {
   schrijf(startUrl(lang), homePagina(lang)); aantal++;
   for (const d of TALEN[lang].diensten) { schrijf(dienstUrl(lang, d), dienstPagina(lang, d)); aantal++; }
+  schrijf(privacyUrl(lang), privacyPagina(lang)); aantal++;
 }
 schrijf('/404.html', nietGevondenPagina()); aantal++;
 
