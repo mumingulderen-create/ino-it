@@ -1,8 +1,8 @@
 # ino-it.nl
 
-Website van INO IT, onderdeel van INO Techniek en Installatie (Utrecht). In het Nederlands en Engels, met een licht en donker thema.
+Website van INO IT, onderdeel van INO Techniek en Installatie (Utrecht). In het Nederlands, Engels en Turks, met een licht en donker thema.
 
-- `site/` is de bron: teksten en prijzen in `inhoud.nl.js` en `inhoud.en.js`, opmaak in `assets/`.
+- `site/` is de bron: teksten en prijzen in `inhoud.nl.js`, `inhoud.en.js` en `inhoud.tr.js`, opmaak in `assets/`.
 - `docs/` is de gebouwde site. GitHub Pages toont deze map. Niet met de hand aanpassen.
 
 ## Bouwen
