@@ -599,6 +599,8 @@ ${Object.values(URLS).flatMap((u) => Object.values(u).map((loc) => `  <url><loc>
 fs.writeFileSync(path.join(out, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${DOMEIN}/sitemap.xml\n`);
 if (LIVE) fs.writeFileSync(path.join(out, 'CNAME'), 'ino-it.nl\n');
+// Google Search Console: verificatiebestand moet blijven staan, anders vervalt de verificatie
+if (LIVE) fs.writeFileSync(path.join(out, 'google2ec1eb6d6aa79d6b.html'), 'google-site-verification: google2ec1eb6d6aa79d6b.html');
 fs.writeFileSync(path.join(out, '.nojekyll'), ''); // GitHub Pages: bestanden zo tonen, zonder Jekyll
 
 // Controle: geen kapotte interne links
