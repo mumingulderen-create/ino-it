@@ -132,7 +132,7 @@ module.exports = {
         { naam: `Thuiswerkplek`, tekst: `Stopcontact (ook met USB-C), netwerkpunt, bureaulamp, kabelgoot, dock en schermen. Zonder apparatuur.`, prijs: `vanaf € 250`, dienst: `pc` },
         { naam: `Tv-wand`, tekst: `Tv ophangen, kabels in de muur, extra stopcontact, netwerkpunt en soundbar koppelen. Zonder beugel.`, prijs: `vanaf € 199`, dienst: `pc` },
         { naam: `Slimme thermostaat`, tekst: `Plaatsen, koppelen en instellen. Ook als je oude Nest niet meer werkt.`, prijs: `vanaf € 95`, dienst: `slim` },
-        { naam: `Slimme verlichting`, tekst: `Inbouwschakelaars en dimmers, scènes en Matter waar het kan.`, prijs: `[[€ __ per ruimte]]`, dienst: `slim` },
+        { naam: `Slimme verlichting`, tekst: `Inbouwschakelaars en dimmers, scènes en Matter waar het kan.`, prijs: `Op offerte`, dienst: `slim` },
         { naam: `Videodeurbel, privacy-proof`, tekst: `Beltrafo controleren, ophangen, detectiezones, privacymaskers en een korte bewaartijd.`, prijs: `vanaf € 129`, dienst: `camera` },
         { naam: `Energiesturing`, tekst: `Slimme meter, laadpaal en thuisbatterij laten samenwerken na het einde van salderen. Apparatuur op offerte.`, prijs: `vanaf € 149`, dienst: `slim` },
         { naam: `Printer op wifi`, tekst: `Werkt op al je apparaten, met eerlijk advies over inkt: tank of abonnement.`, prijs: `vanaf € 49`, dienst: `pc` },
@@ -155,10 +155,10 @@ module.exports = {
         { naam: `Beheer Basis`, prijs: `€ 29 p/gebruiker p/m`, tekst: `Updates, virusbescherming, back-up van je mail en monitoring.`, dienst: `beheer` },
         { naam: `Beheer Plus`, prijs: `€ 55 p/gebruiker p/m`, tekst: `Basis plus servicedesk en een vast aantal uren hulp per maand.`, dienst: `beheer`, uitgelicht: true },
         { naam: `Beheer Zorgeloos`, prijs: `€ 75 p/gebruiker p/m`, tekst: `Plus licenties, geteste back-ups en een bewijsdossier voor je verzekeraar of opdrachtgever.`, dienst: `beheer` },
-        { naam: `Camerasysteem`, prijs: `4 camera's vanaf € 1.200`, tekst: `Inclusief installatie, apart netwerk en privacy-instellingen. Onderhoud vanaf € 10 p/m.`, dienst: `camera` },
+        { naam: `Camerasysteem`, prijs: `4 camera's vanaf € 1.200`, tekst: `Inclusief installatie, apart netwerk en privacy-instellingen. Onderhoud € 10–25 p/m.`, dienst: `camera` },
         { naam: `AI voor mail en administratie`, prijs: `start vanaf € 295`, tekst: `Volledige automatisering vanaf € 1.000 + € 100 p/m. Met een proef van vier weken: we meten de tijd vóór en na.`, dienst: `ai` },
-        { naam: `Mail en domein inrichten`, prijs: `[[€ __ eenmalig]]`, tekst: `Plus licentie, bijvoorbeeld Microsoft 365 vanaf € 6,07 per gebruiker per maand. Met DMARC en overstap.`, dienst: `mail` },
-        { naam: `Online basis`, prijs: `[[vanaf € ___]]`, tekst: `Domein, website, zakelijke mail en Google-profiel. Onderhoud [[€ __ p/m]].`, dienst: `web` },
+        { naam: `Mail en domein inrichten`, prijs: `Op offerte`, tekst: `Plus licentie, bijvoorbeeld Microsoft 365 vanaf € 6,07 per gebruiker per maand. Met DMARC en overstap.`, dienst: `mail` },
+        { naam: `Online basis`, prijs: `Op offerte`, tekst: `Domein, website, zakelijke mail en Google-profiel. Onderhoud per maand, op offerte.`, dienst: `web` },
         { naam: `Netwerk, wifi en laadpunten`, prijs: `Op offerte`, tekst: `Uren plus materiaal. Ook de laadpaalplicht voor bedrijfspanden vanaf 2027.`, dienst: `netwerk` },
       ],
       noot: `Werk buiten een beheerpakket rekenen we per uur. Licenties en apparatuur staan apart op de offerte.`,
@@ -202,7 +202,7 @@ module.exports = {
         [`Staan mijn domein en accounts op mijn naam?`, `Altijd. Jij bent eigenaar van je domein, mail en website. Wij krijgen alleen toegang om het werk te doen.`],
         [`Moet ik een abonnement nemen?`, `Nee. Beheer en de vaste helper zijn een keuze. Je kunt ons ook per klus inschakelen.`],
         [`Doen jullie ook de elektra?`, `Ja, via INO Techniek en Installatie (<a href="https://ino-elektra.nl">ino-elektra.nl</a>). Een extra groep voor je netwerkkast, een stopcontact achter de tv of een laadpaal regelen we in dezelfde afspraak.`],
-        [`Waar werken jullie?`, `Aan huis en op locatie in Utrecht en omgeving. Buiten de gemeente Utrecht rekenen we [[€ __]] voorrijkosten. Websites, mail, AI en domeinen regelen we op afstand, voor heel Nederland.`],
+        [`Waar werken jullie?`, `Aan huis en op locatie in Utrecht en omgeving. Buiten de gemeente Utrecht rekenen we voorrijkosten. Die staan vooraf in de offerte. Websites, mail, AI en domeinen regelen we op afstand, voor heel Nederland.`],
       ],
     },
   },
@@ -239,7 +239,7 @@ module.exports = {
         ] },
         { titel: `Zakelijk`, noot: `Exclusief btw`, items: [
           [`Netwerk en wifi voor je pand`, `Op offerte`, `Kabels, netwerkkast, switch en access points. Uren plus materiaal.`],
-          [`Beheerde wifi`, `[[€ __ per access point p/m]]`, `Wij houden de access points bij en lossen storingen op.`],
+          [`Beheerde wifi`, `Op offerte`, `Wij houden de access points bij en lossen storingen op.`],
           [`Lijnen-check`, `€ 75 per uur`, `Een overzicht van alles wat nog op koper of 2G draait, met een plan om over te stappen.`],
           [`Gastenwifi voor horeca en winkels`, `Op offerte`, `Gescheiden van je kassa, pin en camera's.`],
         ] },
@@ -336,7 +336,7 @@ module.exports = {
       h1: `Een slim huis dat gewoon werkt.`,
       h1span: `Ook na het einde van salderen.`,
       intro: `Slimme verlichting, een slimme thermostaat, een laadpaal en straks je eigen zonnestroom slim gebruiken. Het werk zit in de meterkast én in de instellingen. Wij doen allebei.`,
-      kortRijen: [[`Slimme thermostaat`, `vanaf € 95`], [`Energiesturing`, `vanaf € 149`], [`Slimme verlichting`, `[[€ __ per ruimte]]`]],
+      kortRijen: [[`Slimme thermostaat`, `vanaf € 95`], [`Energiesturing`, `vanaf € 149`], [`Slimme verlichting`, `Op offerte`]],
       kortChecks: [`Meterkast en instellingen door één partij`, `Matter en lokale bediening waar het kan`, `Eerlijk over terugverdientijd`],
       watH2: `Van schakelaar tot zonnestroom`,
       wat: [
@@ -350,7 +350,7 @@ module.exports = {
       aanbod: [
         { titel: `Thuis`, noot: `Inclusief btw en voorrijkosten in Utrecht`, items: [
           [`Slimme thermostaat`, `vanaf € 95`, `Plaatsen, koppelen aan je ketel of warmtepomp en instellen.`],
-          [`Slimme verlichting`, `[[€ __ per ruimte]]`, `Inbouwschakelaars, dimmers en scènes. Vaste prijs per ruimte.`],
+          [`Slimme verlichting`, `Op offerte`, `Inbouwschakelaars, dimmers en scènes. Vaste prijs per ruimte.`],
           [`Energiesturing`, `vanaf € 149`, `Sturing inrichten voor laadpaal, batterij en apparaten. Apparatuur op offerte.`],
           [`Laadpaal thuis`, `Op offerte`, `Via INO Techniek en Installatie, met slim laden en load balancing.`],
         ] },
@@ -454,7 +454,7 @@ module.exports = {
       h1: `Zakelijke mail die aankomt.`,
       h1span: `En niet na te maken is.`,
       intro: `Mail op je eigen domein, goed beveiligd en met een back-up. Wij richten Microsoft 365, Google Workspace of een Europese mailprovider in, en zorgen dat oplichters geen mail kunnen sturen namens jouw bedrijf.`,
-      kortRijen: [[`Mail en domein inrichten`, `[[€ __ eenmalig]]`], [`Licentie, bijv. Microsoft 365`, `vanaf € 6,07 p/m`], [`Domein en mail`, `Op jouw naam`]],
+      kortRijen: [[`Mail en domein inrichten`, `Op offerte`], [`Licentie, bijv. Microsoft 365`, `vanaf € 6,07 p/m`], [`Domein en mail`, `Op jouw naam`]],
       kortChecks: [`SPF, DKIM en DMARC standaard`, `Tweestapsverificatie voor iedereen`, `Overstappen zonder mail kwijt te raken`],
       watH2: `Mail die werkt en veilig is`,
       wat: [
@@ -467,9 +467,9 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Zakelijk`, noot: `Exclusief btw`, items: [
-          [`Mail en domein inrichten`, `[[€ __ eenmalig]]`, `Met tweestapsverificatie, DMARC en de overstap van je oude mail.`],
+          [`Mail en domein inrichten`, `Op offerte`, `Met tweestapsverificatie, DMARC en de overstap van je oude mail.`],
           [`Licenties`, `Apart`, `Microsoft 365 Business Basic vanaf € 6,07, Google Workspace vanaf € 6,80 per gebruiker per maand.`],
-          [`Mail-check`, `[[€ __]]`, `We testen je domein met de gratis test van Internet.nl en laten vóór en na zien wat er beter is.`],
+          [`Mail-check`, `Op offerte`, `We testen je domein met de gratis test van Internet.nl en laten vóór en na zien wat er beter is.`],
           [`Back-up van je mailboxen`, `In Beheer Basis`, `Onderdeel van elk beheerpakket.`],
         ] },
         { titel: `Thuis`, noot: `Inclusief btw en voorrijkosten in Utrecht`, items: [
@@ -526,7 +526,7 @@ module.exports = {
       aanbod: [
         { titel: `Starten`, noot: `Exclusief btw`, items: [
           [`AI-start`, `vanaf € 295`, `Eén toepassing ingericht, bijvoorbeeld facturen uit je mail naar je boekhouding.`],
-          [`AI-beleid en training`, `[[€ __]]`, `Een beleid van één pagina en een training voor je team.`],
+          [`AI-beleid en training`, `Op offerte`, `Een beleid van één pagina en een training voor je team.`],
           [`Proef van vier weken`, `Inbegrepen`, `We meten hoeveel tijd het werk kost, vóór en na.`],
         ] },
         { titel: `Automatiseren`, noot: `Exclusief btw`, items: [
@@ -569,7 +569,7 @@ module.exports = {
       h1: `Een website die klanten oplevert.`,
       h1span: `Zonder dat jij hem hoeft bij te houden.`,
       intro: `Van een eenvoudige site voor je eenmanszaak tot een webshop in Shopify of een kleine app om afspraken te boeken. Snel, goed vindbaar en met onderhoud per maand. Domein, mail en Google-profiel regelen we er meteen bij.`,
-      kortRijen: [[`Online basis`, `[[vanaf € ___]]`], [`Onderhoud`, `[[€ __ p/m]]`], [`Webshop in Shopify`, `Op offerte`]],
+      kortRijen: [[`Online basis`, `Op offerte`], [`Onderhoud`, `Op offerte`], [`Webshop in Shopify`, `Op offerte`]],
       kortChecks: [`Snel, zonder zware systemen`, `Domein en site op jouw naam`, `Gemaakt om gevonden te worden`],
       watH2: `Gevonden worden, zonder gedoe`,
       wat: [
@@ -582,8 +582,8 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Zzp'ers en kleine bedrijven`, noot: `Exclusief btw`, items: [
-          [`Online basis`, `[[vanaf € ___]]`, `Domein, site, zakelijke mail en Google-bedrijfsprofiel.`],
-          [`Onderhoud`, `[[€ __ p/m]]`, `Updates, back-ups en kleine wijzigingen.`],
+          [`Online basis`, `Op offerte`, `Domein, site, zakelijke mail en Google-bedrijfsprofiel.`],
+          [`Onderhoud`, `Op offerte`, `Updates, back-ups en kleine wijzigingen.`],
           [`Google-bedrijfsprofiel`, `€ 75 per uur`, `Inrichten met echte foto's, openingstijden en werkgebied.`],
         ] },
         { titel: `Webshops en apps`, noot: `Exclusief btw`, items: [

@@ -131,7 +131,7 @@ module.exports = {
         { naam: `Home office`, tekst: `Socket (also with USB-C), network point, desk lamp, cable duct, dock and screens. Equipment not included.`, prijs: `from €250`, dienst: `pc` },
         { naam: `TV wall`, tekst: `Mounting your TV, cables in the wall, an extra socket, a network point and connecting the soundbar. Bracket not included.`, prijs: `from €199`, dienst: `pc` },
         { naam: `Smart thermostat`, tekst: `Fitted, connected and set up. Also if your old Nest no longer works.`, prijs: `from €95`, dienst: `slim` },
-        { naam: `Smart lighting`, tekst: `Built-in switches and dimmers, scenes and Matter where possible.`, prijs: `[[€__ per room]]`, dienst: `slim` },
+        { naam: `Smart lighting`, tekst: `Built-in switches and dimmers, scenes and Matter where possible.`, prijs: `On quote`, dienst: `slim` },
         { naam: `Video doorbell, privacy-proof`, tekst: `Checking the bell transformer, mounting, motion zones, privacy masks and a short retention time.`, prijs: `from €129`, dienst: `camera` },
         { naam: `Energy control`, tekst: `Smart meter, EV charger and home battery working together after net metering ends. Equipment quoted separately.`, prijs: `from €149`, dienst: `slim` },
         { naam: `Printer on wifi`, tekst: `Works on all your devices, with honest advice on ink: ink tank or subscription.`, prijs: `from €49`, dienst: `pc` },
@@ -154,10 +154,10 @@ module.exports = {
         { naam: `Management Basic`, prijs: `€29 per user/month`, tekst: `Updates, antivirus, email backup and monitoring.`, dienst: `beheer` },
         { naam: `Management Plus`, prijs: `€55 per user/month`, tekst: `Basic plus a service desk and a fixed number of support hours each month.`, dienst: `beheer`, uitgelicht: true },
         { naam: `Management Worry-free`, prijs: `€75 per user/month`, tekst: `Plus licences, tested backups and a proof file for your insurer or client.`, dienst: `beheer` },
-        { naam: `Camera system`, prijs: `4 cameras from €1,200`, tekst: `Including installation, a separate network and privacy settings. Maintenance from €10/month.`, dienst: `camera` },
+        { naam: `Camera system`, prijs: `4 cameras from €1,200`, tekst: `Including installation, a separate network and privacy settings. Maintenance €10–25/month.`, dienst: `camera` },
         { naam: `AI for email and admin`, prijs: `start from €295`, tekst: `Full automation from €1,000 + €100/month. With a four-week trial: we measure the time before and after.`, dienst: `ai` },
-        { naam: `Email and domain setup`, prijs: `[[€__ one-off]]`, tekst: `Plus licence, for example Microsoft 365 from €6.07 per user per month. Including DMARC and migration.`, dienst: `mail` },
-        { naam: `Online basics`, prijs: `[[from €___]]`, tekst: `Domain, website, business email and Google profile. Maintenance [[€__/month]].`, dienst: `web` },
+        { naam: `Email and domain setup`, prijs: `On quote`, tekst: `Plus licence, for example Microsoft 365 from €6.07 per user per month. Including DMARC and migration.`, dienst: `mail` },
+        { naam: `Online basics`, prijs: `On quote`, tekst: `Domain, website, business email and Google profile. Monthly maintenance, on quote.`, dienst: `web` },
         { naam: `Network, wifi and charging points`, prijs: `On quote`, tekst: `Hours plus materials. Including the EV charging obligation for business premises from 2027.`, dienst: `netwerk` },
       ],
       noot: `Work outside a management plan is charged per hour. Licences and equipment are listed separately on the quote.`,
@@ -201,7 +201,7 @@ module.exports = {
         [`Are my domain and accounts in my name?`, `Always. You own your domain, email and website. We only get access to do the work.`],
         [`Do I need a subscription?`, `No. Management and the regular helper are optional. You can also hire us per job.`],
         [`Do you also do electrical work?`, `Yes, through INO Techniek en Installatie (<a href="https://ino-elektra.nl">ino-elektra.nl</a>). An extra circuit for your network cabinet, a socket behind the TV or an EV charger: we handle it in the same appointment.`],
-        [`Where do you work?`, `At home and on site in and around Utrecht. Outside the municipality of Utrecht we charge [[€__]] call-out costs. Websites, email, AI and domains we handle remotely, for all of the Netherlands.`],
+        [`Where do you work?`, `At home and on site in and around Utrecht. Outside the municipality of Utrecht we charge call-out costs. These are in the quote in advance. Websites, email, AI and domains we handle remotely, for all of the Netherlands.`],
       ],
     },
   },
@@ -238,7 +238,7 @@ module.exports = {
         ] },
         { titel: `Business`, noot: `Excluding VAT`, items: [
           [`Network and wifi for your building`, `On quote`, `Cables, network cabinet, switch and access points. Hours plus materials.`],
-          [`Managed wifi`, `[[€__ per access point/month]]`, `We maintain the access points and solve faults.`],
+          [`Managed wifi`, `On quote`, `We maintain the access points and solve faults.`],
           [`Line check`, `€75 per hour`, `An overview of everything still running on copper or 2G, with a plan to switch.`],
           [`Guest wifi for hospitality and shops`, `On quote`, `Kept separate from your till, payment terminal and cameras.`],
         ] },
@@ -335,7 +335,7 @@ module.exports = {
       h1: `A smart home that just works.`,
       h1span: `Also after net metering ends.`,
       intro: `Smart lighting, a smart thermostat, an EV charger and soon using your own solar power smartly. The work is in the meter cupboard and in the settings. We do both.`,
-      kortRijen: [[`Smart thermostat`, `from €95`], [`Energy control`, `from €149`], [`Smart lighting`, `[[€__ per room]]`]],
+      kortRijen: [[`Smart thermostat`, `from €95`], [`Energy control`, `from €149`], [`Smart lighting`, `On quote`]],
       kortChecks: [`Meter cupboard and settings by one company`, `Matter and local control where possible`, `Honest about payback time`],
       watH2: `From light switch to solar power`,
       wat: [
@@ -349,7 +349,7 @@ module.exports = {
       aanbod: [
         { titel: `At home`, noot: `Including VAT and call-out costs in Utrecht`, items: [
           [`Smart thermostat`, `from €95`, `Fitted, connected to your boiler or heat pump and set up.`],
-          [`Smart lighting`, `[[€__ per room]]`, `Built-in switches, dimmers and scenes. Fixed price per room.`],
+          [`Smart lighting`, `On quote`, `Built-in switches, dimmers and scenes. Fixed price per room.`],
           [`Energy control`, `from €149`, `Setting up control for charger, battery and appliances. Equipment quoted separately.`],
           [`EV charger at home`, `On quote`, `Through INO Techniek en Installatie, with smart charging and load balancing.`],
         ] },
@@ -453,7 +453,7 @@ module.exports = {
       h1: `Business email that arrives.`,
       h1span: `And can't be faked.`,
       intro: `Email on your own domain, well secured and backed up. We set up Microsoft 365, Google Workspace or a European email provider, and make sure scammers can't send email in your company's name.`,
-      kortRijen: [[`Email and domain setup`, `[[€__ one-off]]`], [`Licence, e.g. Microsoft 365`, `from €6.07/month`], [`Domain and email`, `In your name`]],
+      kortRijen: [[`Email and domain setup`, `On quote`], [`Licence, e.g. Microsoft 365`, `from €6.07/month`], [`Domain and email`, `In your name`]],
       kortChecks: [`SPF, DKIM and DMARC as standard`, `Two-step verification for everyone`, `Switch without losing email`],
       watH2: `Email that works and is secure`,
       wat: [
@@ -466,9 +466,9 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Business`, noot: `Excluding VAT`, items: [
-          [`Email and domain setup`, `[[€__ one-off]]`, `With two-step verification, DMARC and moving your old email.`],
+          [`Email and domain setup`, `On quote`, `With two-step verification, DMARC and moving your old email.`],
           [`Licences`, `Separate`, `Microsoft 365 Business Basic from €6.07, Google Workspace from €6.80 per user per month.`],
-          [`Email check`, `[[€__]]`, `We test your domain with the free Internet.nl test and show you the before and after.`],
+          [`Email check`, `On quote`, `We test your domain with the free Internet.nl test and show you the before and after.`],
           [`Mailbox backup`, `In Management Basic`, `Part of every management plan.`],
         ] },
         { titel: `At home`, noot: `Including VAT and call-out costs in Utrecht`, items: [
@@ -525,7 +525,7 @@ module.exports = {
       aanbod: [
         { titel: `Getting started`, noot: `Excluding VAT`, items: [
           [`AI start`, `from €295`, `One application set up, for example invoices from your email into your accounts.`],
-          [`AI policy and training`, `[[€__]]`, `A one-page policy and a training session for your team.`],
+          [`AI policy and training`, `On quote`, `A one-page policy and a training session for your team.`],
           [`Four-week trial`, `Included`, `We measure how much time the work takes, before and after.`],
         ] },
         { titel: `Automating`, noot: `Excluding VAT`, items: [
@@ -568,7 +568,7 @@ module.exports = {
       h1: `A website that brings in customers.`,
       h1span: `Without you having to maintain it.`,
       intro: `From a simple site for your one-person business to a Shopify webshop or a small app for booking appointments. Fast, easy to find and with monthly maintenance. We arrange the domain, email and Google profile at the same time.`,
-      kortRijen: [[`Online basics`, `[[from €___]]`], [`Maintenance`, `[[€__/month]]`], [`Shopify webshop`, `On quote`]],
+      kortRijen: [[`Online basics`, `On quote`], [`Maintenance`, `On quote`], [`Shopify webshop`, `On quote`]],
       kortChecks: [`Fast, without heavy systems`, `Domain and site in your name`, `Built to be found`],
       watH2: `Getting found, without the hassle`,
       wat: [
@@ -581,8 +581,8 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Freelancers and small businesses`, noot: `Excluding VAT`, items: [
-          [`Online basics`, `[[from €___]]`, `Domain, site, business email and Google Business Profile.`],
-          [`Maintenance`, `[[€__/month]]`, `Updates, backups and small changes.`],
+          [`Online basics`, `On quote`, `Domain, site, business email and Google Business Profile.`],
+          [`Maintenance`, `On quote`, `Updates, backups and small changes.`],
           [`Google Business Profile`, `€75 per hour`, `Set up with real photos, opening hours and service area.`],
         ] },
         { titel: `Webshops and apps`, noot: `Excluding VAT`, items: [
