@@ -58,6 +58,7 @@ module.exports = {
         [`ai`, `AI for email and admin`],
         [`web`, `Website, webshop or app`],
         [`beheer`, `IT management or subscription`],
+        [`reclame`, `Ad blocking`],
         [`anders`, `Something else`],
       ],
       vraag: `Your question`,
@@ -439,6 +440,64 @@ module.exports = {
         [`How is this different from the shop?`, `The shop sets up your laptop or mounts your TV. We also do the socket, the network cable and the settings at home, in one visit.`],
       ],
       verwant: [`netwerk`, `mail`, `slim`],
+    },
+
+    // ---------------------------------------------------------------- Ad blocking
+    {
+      key: `reclame`,
+      slug: `ad-blocking`,
+      naam: `Ad blocking`,
+      kort: `Fewer ads and trackers on all your devices.`,
+      punten: [`For your whole wifi: TV, phone, tablet and laptop`, `Raspberry Pi with Pi-hole or AdGuard Home`, `Trackers and known bad sites too`, `Parental filter and safe search if you want`, `Honest about what it doesn't stop`],
+      titel: `Block ads and trackers with Pi-hole in Harderwijk and Utrecht`,
+      meta: `A Raspberry Pi with Pi-hole or AdGuard Home stops ads and trackers on your TV, phone and laptop. Installed and set up in the Harderwijk and Utrecht regions.`,
+      h1: `Fewer ads on all your devices.`,
+      h1span: `One small box for your whole home.`,
+      intro: `A small Raspberry Pi in your network stops ads and trackers before they reach your screen. On your smart TV, phone, tablet and laptop, without installing anything on each device. We set it up, connect it to your router and explain what it does and doesn't do.`,
+      kortRijen: [[`Ad blocker with Raspberry Pi`, `from €129`], [`On your own device`, `from €59`], [`Business DNS filter`, `On quote`]],
+      kortChecks: [`Works on every device on your wifi`, `Open source, no subscription needed`, `Honest: YouTube ads stay`],
+      watH2: `What the ad blocker does`,
+      wat: [
+        [`Ads in apps and on websites`, `Banners and pop-ups from ad networks no longer load. Also in free apps and games, where a normal ad blocker can't reach.`],
+        [`Smart TVs that watch along`, `Many smart TVs send data about what you watch to the manufacturer and show ads in the menu. The Pi stops a large part of that.`],
+        [`Trackers and bad sites`, `Addresses of trackers, malware and phishing are on lists that are updated all the time. If someone at home clicks a known bad link, it won't open.`],
+        [`Parental filter and safe search`, `If you want: block adult and gambling sites, and turn on safe search in Google, Bing and YouTube. Set per device, for example only for the children's tablet.`],
+        [`Your own dashboard`, `See which devices request what and how much is blocked. If a site or app doesn't work properly, add it to the allow list with one click.`],
+        [`On the go too, if you want`, `With a secure VPN connection to your home, your phone uses your own filter when you're out. We set that up if your internet connection allows it.`],
+      ],
+      aanbod: [
+        { titel: `Home`, noot: `Including VAT`, items: [
+          [`Ad blocker for your whole home`, `from €129`, `Raspberry Pi with case, power supply and memory card, installation, connecting to your router and explanation.`],
+          [`On your own device`, `from €59`, `Already have a Raspberry Pi, NAS or home server? Then we install the software on it.`],
+          [`Parental filter or VPN on the go`, `€55 per hour`, `Extra settings per device, or your phone using your own filter when you're out.`],
+          [`Updates and help`, `from €9.95/month`, `We keep the software and filter lists up to date, as part of the regular helper.`],
+        ] },
+        { titel: `Business`, noot: `Excluding VAT`, items: [
+          [`DNS filter for your office`, `On quote`, `Stops phishing, malware and ads on the whole business network, with a guest network that stays separate.`],
+          [`Part of IT management`, `On quote`, `Filter, updates and overview in one management contract, per user.`],
+        ] },
+      ],
+      goedH2: `Good to know beforehand`,
+      goed: [
+        [`YouTube and social media`, `Ads in YouTube, Instagram, Facebook and TikTok come from the same servers as the videos and posts. No blocker in your network can stop them. Anyone who promises otherwise is exaggerating.`],
+        [`Your router has to cooperate`, `The Pi has to be set as the DNS server in your router. Some provider modems don't allow that. Then the Pi also hands out the addresses in your network, or we advise your own router.`],
+        [`Sometimes something stops working`, `The odd webshop, or a link in a promotional email, doesn't work without its tracker. You fix that with one click in the dashboard. We show you how.`],
+        [`If the Pi fails`, `Then it looks as if your internet is down. That's why we use a good power supply and memory card, and explain how to switch back to normal internet in one step.`],
+      ],
+      aanpak: [
+        [`Short conversation`, `Which devices do you have, who uses them, and do you want a parental filter too?`],
+        [`Check the router`, `Does your router allow its own DNS server? If not, we choose a solution together.`],
+        [`Install and test`, `Place the Pi, install the software, choose filter lists and test on your TV, phone and laptop.`],
+        [`Explanation`, `Your dashboard, the allow list and what to do if something doesn't work. On your phone and on paper.`],
+      ],
+      faq: [
+        [`Am I allowed to block ads?`, `Yes. You decide what loads in your own network. An ad blocker at home is perfectly legal in the Netherlands.`],
+        [`Will my internet get slower?`, `No. Pages often load faster, because ads and trackers drop out. The Pi itself answers within a few milliseconds.`],
+        [`How is this different from an ad blocker in my browser?`, `A browser ad blocker only works in that one browser. The Pi works for everything on your wifi, including the TV and apps. On your laptop you can use both; there the browser ad blocker often stops YouTube ads too.`],
+        [`Does it work on 4G and 5G?`, `Only if your phone is connected to your own network through a VPN. Without a VPN the filter only works at home on your wifi.`],
+        [`Do I need a subscription?`, `No. The software is free and open source. If you want us to keep the updates and filter lists up to date, that's possible with the regular helper.`],
+      ],
+      verwant: [`netwerk`, `pc`, `beheer`],
     },
 
     // ---------------------------------------------------------------- Email and domains

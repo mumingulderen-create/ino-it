@@ -59,6 +59,7 @@ module.exports = {
         [`ai`, `AI voor mail en administratie`],
         [`web`, `Website, webshop of app`],
         [`beheer`, `Beheer of abonnement`],
+        [`reclame`, `Reclame blokkeren`],
         [`anders`, `Iets anders`],
       ],
       vraag: `Je vraag`,
@@ -440,6 +441,64 @@ module.exports = {
         [`Wat is het verschil met de winkel?`, `De winkel zet je laptop klaar of hangt je tv op. Wij doen ook het stopcontact, de netwerkkabel en de instellingen thuis, in één bezoek.`],
       ],
       verwant: [`netwerk`, `mail`, `slim`],
+    },
+
+    // ---------------------------------------------------------------- Reclame blokkeren
+    {
+      key: `reclame`,
+      slug: `reclame-blokkeren`,
+      naam: `Reclame blokkeren`,
+      kort: `Minder reclame en trackers op al je apparaten.`,
+      punten: [`Voor je hele wifi: tv, telefoon, tablet en laptop`, `Raspberry Pi met Pi-hole of AdGuard Home`, `Ook trackers en bekende foute sites`, `Kinderfilter en veilig zoeken als je wilt`, `Eerlijk over wat het niet tegenhoudt`],
+      titel: `Reclame en trackers blokkeren met Pi-hole in Harderwijk en Utrecht`,
+      meta: `Een Raspberry Pi met Pi-hole of AdGuard Home houdt reclame en trackers tegen op je tv, telefoon en laptop. Geïnstalleerd en ingesteld in de regio Harderwijk en Utrecht.`,
+      h1: `Minder reclame op al je apparaten.`,
+      h1span: `Eén kastje voor je hele huis.`,
+      intro: `Een kleine Raspberry Pi in je netwerk houdt reclame en trackers tegen voordat ze je scherm bereiken. Op je smart-tv, telefoon, tablet en laptop, zonder per apparaat iets te installeren. Wij zetten hem op, koppelen hem aan je router en leggen uit wat hij wel en niet doet.`,
+      kortRijen: [[`Reclameblokker met Raspberry Pi`, `vanaf € 129`], [`Op je eigen apparaat`, `vanaf € 59`], [`Zakelijk DNS-filter`, `Op offerte`]],
+      kortChecks: [`Werkt op elk apparaat in je wifi`, `Open source, geen abonnement nodig`, `Eerlijk: YouTube-reclame blijft`],
+      watH2: `Wat de reclameblokker doet`,
+      wat: [
+        [`Reclame in apps en op websites`, `Banners en pop-ups van reclamenetwerken worden niet meer geladen. Ook in gratis apps en spelletjes, waar een gewone adblocker niet bij kan.`],
+        [`Smart-tv's die meekijken`, `Veel smart-tv's sturen gegevens over wat je kijkt naar de fabrikant en tonen reclame in het menu. Een groot deel daarvan houdt de Pi tegen.`],
+        [`Trackers en foute sites`, `Adressen van trackers, malware en phishing staan op lijsten die steeds worden bijgewerkt. Klikt iemand in huis op een bekende foute link, dan opent die niet.`],
+        [`Kinderfilter en veilig zoeken`, `Als je wilt: sites voor volwassenen en gokken blokkeren, en veilig zoeken aanzetten in Google, Bing en YouTube. Per apparaat in te stellen, bijvoorbeeld alleen voor de tablet van de kinderen.`],
+        [`Je eigen dashboard`, `Je ziet welke apparaten wat opvragen en hoeveel er wordt tegengehouden. Werkt een site of app niet goed, dan zet je hem met één klik op de witte lijst.`],
+        [`Ook onderweg, als je wilt`, `Met een beveiligde VPN-verbinding naar huis gaat je telefoon ook buiten de deur via je eigen filter. Dat richten we in als je internetaansluiting het toelaat.`],
+      ],
+      aanbod: [
+        { titel: `Thuis`, noot: `Inclusief btw`, items: [
+          [`Reclameblokker voor het hele huis`, `vanaf € 129`, `Raspberry Pi met behuizing, voeding en geheugenkaart, installatie, koppelen aan je router en uitleg.`],
+          [`Op je eigen apparaat`, `vanaf € 59`, `Heb je al een Raspberry Pi, NAS of thuisserver? Dan installeren we de software daarop.`],
+          [`Kinderfilter of VPN voor onderweg`, `€ 55 per uur`, `Extra instellingen per apparaat, of je telefoon ook buiten de deur via je eigen filter.`],
+          [`Updates en hulp`, `vanaf € 9,95 p/m`, `Wij houden de software en filterlijsten bij, als onderdeel van de vaste helper.`],
+        ] },
+        { titel: `Zakelijk`, noot: `Exclusief btw`, items: [
+          [`DNS-filter voor je kantoor`, `Op offerte`, `Houdt phishing, malware en reclame tegen op het hele bedrijfsnetwerk, met een gastnetwerk dat apart blijft.`],
+          [`Onderdeel van IT-beheer`, `Op offerte`, `Filter, updates en overzicht in één beheercontract, per gebruiker.`],
+        ] },
+      ],
+      goedH2: `Wat je vooraf moet weten`,
+      goed: [
+        [`YouTube en social media`, `Reclame in YouTube, Instagram, Facebook en TikTok komt van dezelfde servers als de video's en berichten. Die houdt geen enkele blokker in je netwerk tegen. Wie dat belooft, overdrijft.`],
+        [`Je router moet meewerken`, `De Pi moet in je router als DNS-server staan. Bij sommige providermodems kan dat niet. Dan laat de Pi ook de adressen in je netwerk uitdelen, of adviseren we een eigen router.`],
+        [`Soms werkt iets niet meer`, `Een enkele webwinkel of link in een reclamemail werkt niet zonder tracker. Dat los je op met één klik in het dashboard. Wij laten zien hoe.`],
+        [`Als de Pi uitvalt`, `Dan lijkt het alsof je internet het niet doet. Daarom gebruiken we een goede voeding en geheugenkaart, en leggen we uit hoe je in één stap terug kunt naar gewoon internet.`],
+      ],
+      aanpak: [
+        [`Kort gesprek`, `Welke apparaten heb je, wie gebruikt ze, en wil je ook een kinderfilter?`],
+        [`Router bekijken`, `Laat je router een eigen DNS-server toe? Zo niet, dan kiezen we samen een oplossing.`],
+        [`Installeren en testen`, `Pi plaatsen, software installeren, filterlijsten kiezen en testen op je tv, telefoon en laptop.`],
+        [`Uitleg`, `Je dashboard, de witte lijst en wat je doet als iets niet werkt. Op je telefoon en op papier.`],
+      ],
+      faq: [
+        [`Mag ik reclame blokkeren?`, `Ja. Je bepaalt zelf wat er in je eigen netwerk wordt geladen. Een reclameblokker thuis is in Nederland gewoon toegestaan.`],
+        [`Wordt mijn internet er langzamer van?`, `Nee. Pagina's laden vaak juist sneller, omdat reclame en trackers wegvallen. De Pi zelf antwoordt binnen een paar milliseconden.`],
+        [`Wat is het verschil met een adblocker in de browser?`, `Een browser-adblocker werkt alleen in die ene browser. De Pi werkt voor alles in je wifi, ook voor de tv en apps. Op je laptop kun je ze allebei gebruiken; de browser-adblocker houdt daar vaak ook YouTube-reclame tegen.`],
+        [`Werkt het ook op 4G en 5G?`, `Alleen als je telefoon via een VPN-verbinding met je eigen netwerk is verbonden. Zonder VPN werkt het filter alleen thuis op de wifi.`],
+        [`Heb ik een abonnement nodig?`, `Nee. De software is gratis en open source. Wil je dat wij updates en filterlijsten bijhouden, dan kan dat met de vaste helper.`],
+      ],
+      verwant: [`netwerk`, `pc`, `beheer`],
     },
 
     // ---------------------------------------------------------------- Mail en domeinen

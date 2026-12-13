@@ -59,6 +59,7 @@ module.exports = {
         [`ai`, `E-posta ve muhasebe için yapay zeka`],
         [`web`, `Web sitesi, e-ticaret veya uygulama`],
         [`beheer`, `BT yönetimi veya abonelik`],
+        [`reclame`, `Reklam engelleme`],
         [`anders`, `Başka bir konu`],
       ],
       vraag: `Sorunuz`,
@@ -440,6 +441,64 @@ module.exports = {
         [`Mağazadan farkınız ne?`, `Mağaza laptopunuzu kurar veya TV'nizi duvara asar. Biz evinizde priz, ağ kablosu ve ayarları da tek ziyarette yapıyoruz.`],
       ],
       verwant: [`netwerk`, `mail`, `slim`],
+    },
+
+    // ---------------------------------------------------------------- Reklam engelleme
+    {
+      key: `reclame`,
+      slug: `reklam-engelleme`,
+      naam: `Reklam engelleme`,
+      kort: `Tüm cihazlarınızda daha az reklam ve takipçi.`,
+      punten: [`Tüm wifi ağınız için: TV, telefon, tablet ve laptop`, `Pi-hole veya AdGuard Home ile Raspberry Pi`, `Takipçiler ve bilinen zararlı siteler de`, `İsterseniz çocuk filtresi ve güvenli arama`, `Neyi engellemediği konusunda dürüst`],
+      titel: `Harderwijk ve Utrecht'te Pi-hole ile reklam ve takipçi engelleme`,
+      meta: `Pi-hole veya AdGuard Home yüklü bir Raspberry Pi, TV'nizde, telefonunuzda ve laptopunuzda reklamları ve takipçileri engeller. Harderwijk ve Utrecht bölgesinde kurulum ve ayar.`,
+      h1: `Tüm cihazlarınızda daha az reklam.`,
+      h1span: `Bütün eviniz için tek bir küçük kutu.`,
+      intro: `Ağınızdaki küçük bir Raspberry Pi, reklamları ve takipçileri ekranınıza ulaşmadan engeller. Akıllı TV'nizde, telefonunuzda, tabletinizde ve laptopunuzda, her cihaza ayrı bir şey yüklemeden. Kurulumu yapıyor, modeminize bağlıyor ve neyi engelleyip neyi engellemediğini açıklıyoruz.`,
+      kortRijen: [[`Raspberry Pi ile reklam engelleyici`, `€129'dan itibaren`], [`Kendi cihazınızda`, `€59'dan itibaren`], [`Kurumsal DNS filtresi`, `Teklif üzerine`]],
+      kortChecks: [`Wifi ağınızdaki her cihazda çalışır`, `Açık kaynak, abonelik gerekmez`, `Dürüstçe: YouTube reklamları kalır`],
+      watH2: `Reklam engelleyici ne yapar`,
+      wat: [
+        [`Uygulamalarda ve sitelerde reklam`, `Reklam ağlarından gelen banner ve açılır pencereler artık yüklenmez. Normal bir reklam engelleyicinin ulaşamadığı ücretsiz uygulama ve oyunlarda da.`],
+        [`İzleyen akıllı TV'ler`, `Birçok akıllı TV, ne izlediğinize dair verileri üreticiye gönderir ve menüde reklam gösterir. Pi bunun büyük bir kısmını engeller.`],
+        [`Takipçiler ve zararlı siteler`, `Takipçi, kötü amaçlı yazılım ve oltalama (phishing) adresleri sürekli güncellenen listelerde yer alır. Evde biri bilinen zararlı bir bağlantıya tıklarsa, bağlantı açılmaz.`],
+        [`Çocuk filtresi ve güvenli arama`, `İsterseniz: yetişkin ve kumar sitelerini engelleyip Google, Bing ve YouTube'da güvenli aramayı açıyoruz. Cihaz bazında ayarlanır, örneğin yalnızca çocukların tableti için.`],
+        [`Kendi kontrol paneliniz`, `Hangi cihazın ne istediğini ve ne kadarının engellendiğini görürsünüz. Bir site veya uygulama düzgün çalışmazsa, tek tıkla izin listesine eklersiniz.`],
+        [`İsterseniz dışarıda da`, `Evinize güvenli bir VPN bağlantısıyla telefonunuz dışarıdayken de kendi filtrenizi kullanır. İnternet bağlantınız izin veriyorsa bunu kuruyoruz.`],
+      ],
+      aanbod: [
+        { titel: `Ev`, noot: `KDV dahil`, items: [
+          [`Bütün ev için reklam engelleyici`, `€129'dan itibaren`, `Kutu, adaptör ve hafıza kartıyla Raspberry Pi, kurulum, modeminize bağlama ve açıklama.`],
+          [`Kendi cihazınızda`, `€59'dan itibaren`, `Zaten bir Raspberry Pi, NAS veya ev sunucunuz var mı? O zaman yazılımı onun üzerine kuruyoruz.`],
+          [`Çocuk filtresi veya dışarıda VPN`, `Saatlik €55`, `Cihaz bazında ek ayarlar veya telefonunuzun dışarıdayken de kendi filtrenizi kullanması.`],
+          [`Güncellemeler ve yardım`, `aylık €9,95'ten itibaren`, `Yazılımı ve filtre listelerini düzenli destek aboneliğinin bir parçası olarak güncel tutuyoruz.`],
+        ] },
+        { titel: `Kurumsal`, noot: `KDV hariç`, items: [
+          [`Ofisiniz için DNS filtresi`, `Teklif üzerine`, `Tüm şirket ağında oltalama, kötü amaçlı yazılım ve reklamları engeller; misafir ağı ayrı kalır.`],
+          [`BT yönetiminin bir parçası`, `Teklif üzerine`, `Filtre, güncellemeler ve genel bakış tek bir yönetim sözleşmesinde, kullanıcı başına.`],
+        ] },
+      ],
+      goedH2: `Önceden bilmeniz gerekenler`,
+      goed: [
+        [`YouTube ve sosyal medya`, `YouTube, Instagram, Facebook ve TikTok'taki reklamlar, videolar ve gönderilerle aynı sunuculardan gelir. Ağınızdaki hiçbir engelleyici bunları durduramaz. Aksini vaat eden abartıyordur.`],
+        [`Modeminizin buna izin vermesi gerekir`, `Pi'nin modeminizde DNS sunucusu olarak ayarlanması gerekir. Bazı sağlayıcı modemleri buna izin vermez. O zaman Pi ağınızdaki adresleri de dağıtır ya da size kendi modeminizi/yönlendiricinizi öneririz.`],
+        [`Bazen bir şey çalışmayabilir`, `Nadiren bir e-ticaret sitesi veya reklam e-postasındaki bir bağlantı, takipçisi olmadan çalışmaz. Bunu kontrol panelinde tek tıkla çözersiniz. Nasıl yapılacağını gösteriyoruz.`],
+        [`Pi arızalanırsa`, `İnternetiniz çalışmıyormuş gibi görünür. Bu yüzden iyi bir adaptör ve hafıza kartı kullanıyor, tek adımda normal internete nasıl döneceğinizi açıklıyoruz.`],
+      ],
+      aanpak: [
+        [`Kısa görüşme`, `Hangi cihazlarınız var, kimler kullanıyor ve çocuk filtresi de istiyor musunuz?`],
+        [`Modemi kontrol`, `Modeminiz kendi DNS sunucusuna izin veriyor mu? Vermiyorsa birlikte bir çözüm seçiyoruz.`],
+        [`Kurulum ve test`, `Pi'yi yerleştirme, yazılımı kurma, filtre listelerini seçme ve TV, telefon ve laptopta test etme.`],
+        [`Açıklama`, `Kontrol paneliniz, izin listesi ve bir şey çalışmazsa ne yapacağınız. Telefonunuzda ve kâğıt üzerinde.`],
+      ],
+      faq: [
+        [`Reklam engellemek yasal mı?`, `Evet. Kendi ağınızda neyin yükleneceğine siz karar verirsiniz. Evde reklam engelleyici kullanmak Hollanda'da serbesttir.`],
+        [`İnternetim yavaşlar mı?`, `Hayır. Reklamlar ve takipçiler ortadan kalktığı için sayfalar çoğu zaman daha hızlı açılır. Pi'nin kendisi birkaç milisaniyede yanıt verir.`],
+        [`Tarayıcıdaki reklam engelleyiciden farkı ne?`, `Tarayıcı reklam engelleyicisi yalnızca o tarayıcıda çalışır. Pi ise wifi ağınızdaki her şey için çalışır, TV ve uygulamalar dahil. Laptopunuzda ikisini birlikte kullanabilirsiniz; orada tarayıcı reklam engelleyicisi çoğu zaman YouTube reklamlarını da engeller.`],
+        [`4G ve 5G'de de çalışır mı?`, `Yalnızca telefonunuz VPN ile kendi ağınıza bağlıysa. VPN olmadan filtre yalnızca evde wifi'de çalışır.`],
+        [`Abonelik gerekiyor mu?`, `Hayır. Yazılım ücretsiz ve açık kaynaktır. Güncellemeleri ve filtre listelerini bizim takip etmemizi isterseniz, bu düzenli destek aboneliğiyle mümkündür.`],
+      ],
+      verwant: [`netwerk`, `pc`, `beheer`],
     },
 
     // ---------------------------------------------------------------- E-posta ve alan adları
