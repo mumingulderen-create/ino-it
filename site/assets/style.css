@@ -191,7 +191,7 @@ h3{margin:8px 0;font-size:19px;line-height:1.3}
 .offer{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
 .offer h3{font-size:20px;margin:0 0 2px}
 .offer>p{color:var(--muted);font-size:13px;margin:0 0 8px}
-.offer-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.offer-item{display:grid;grid-template-columns:minmax(55%,1fr) auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line)}
 .offer-item b{font-size:15.5px}
 .offer-item .op{font-weight:800;text-align:right;max-width:220px}
 .offer-item p{grid-column:1/-1;margin:0;color:var(--muted);font-size:14px}
@@ -380,4 +380,15 @@ textarea{resize:vertical}
 @media (max-width:760px){
   .footer-grid a{margin:0;padding:9px 0}
   .copyright a{display:inline-block;padding:10px 4px}
+}
+/* Smalle telefoons: lange woorden netjes afbreken met een streepje in plaats van midden in het woord */
+@media (max-width:480px){
+  h1,h2,h3,.offer-item b{-webkit-hyphens:auto;hyphens:auto}
+}
+/* Heel smalle schermen (Galaxy Fold dicht, kleine Androids): kleinere koppen, prijs onder de naam */
+@media (max-width:360px){
+  h1,.page-hero h1{font-size:32px;letter-spacing:-1px}
+  h2{font-size:26px}
+  .offer-item{grid-template-columns:minmax(0,1fr)}
+  .offer-item .op{text-align:left;max-width:none}
 }
