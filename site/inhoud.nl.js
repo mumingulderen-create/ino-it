@@ -135,8 +135,8 @@ module.exports = {
         { naam: `Wifi-check`, tekst: `Meten en verbeteren, met een gastnetwerk en een apart netwerk voor slimme apparaten. Met netwerkkabel en access point vanaf € 219.`, prijs: `vanaf € 59`, dienst: `netwerk` },
         { naam: `Thuiswerkplek`, tekst: `Stopcontact (ook met USB-C), netwerkpunt, bureaulamp, kabelgoot, dock en schermen. Zonder apparatuur.`, prijs: `vanaf € 219`, dienst: `pc` },
         { naam: `Tv-wand`, tekst: `Tv ophangen, kabels in de muur, extra stopcontact, netwerkpunt en soundbar koppelen. Zonder beugel.`, prijs: `vanaf € 169`, dienst: `pc` },
-        { naam: `Slimme thermostaat`, tekst: `Plaatsen, koppelen en instellen. Ook als je oude Nest niet meer werkt.`, prijs: `vanaf € 79`, dienst: `slim` },
-        { naam: `Slimme verlichting`, tekst: `Inbouwschakelaars en dimmers, scènes en Matter waar het kan.`, prijs: `Op offerte`, dienst: `slim` },
+        { naam: `Slimme thermostaat`, tekst: `Plaatsen, koppelen en instellen. Ook als je oude Nest niet meer werkt.`, prijs: `vanaf € 99`, dienst: `slim` },
+        { naam: `Slimme verlichting`, tekst: `Inbouwschakelaars en dimmers, scènes en Matter waar het kan.`, prijs: `vanaf € 149 per ruimte`, dienst: `slim` },
         { naam: `Videodeurbel, privacy-proof`, tekst: `Beltrafo controleren, ophangen, detectiezones, privacymaskers en een korte bewaartijd.`, prijs: `vanaf € 109`, dienst: `camera` },
         { naam: `Energiesturing`, tekst: `Slimme meter, laadpaal en thuisbatterij laten samenwerken na het einde van salderen. Apparatuur op offerte.`, prijs: `vanaf € 129`, dienst: `slim` },
         { naam: `Printer op wifi`, tekst: `Werkt op al je apparaten, met eerlijk advies over inkt: tank of abonnement.`, prijs: `vanaf € 39`, dienst: `pc` },
@@ -155,14 +155,14 @@ module.exports = {
       h2: `Voor ondernemers en zzp'ers`,
       p: `Je wilt bezig zijn met je vak, niet met je router, camera's of mailinstellingen. Wij regelen de techniek en jij hebt één aanspreekpunt. Elke klus begint met een offerte. Dit zijn richtprijzen, exclusief btw.`,
       kaarten: [
-        { naam: `IT op locatie of op afstand`, prijs: `vanaf € 75 per uur`, tekst: `Netwerk, wifi, werkplekken en storingen. Zonder beheercontract.`, dienst: `pc` },
-        { naam: `Beheer Basis`, prijs: `€ 29 p/gebruiker p/m`, tekst: `Updates, virusbescherming, back-up van je mail en monitoring.`, dienst: `beheer` },
+        { naam: `IT op locatie of op afstand`, prijs: `vanaf € 85 per uur`, tekst: `Netwerk, wifi, werkplekken en storingen. Zonder beheercontract.`, dienst: `pc` },
+        { naam: `Beheer Basis`, prijs: `€ 29 p/gebruiker p/m`, tekst: `Updates, virusbescherming, DNS-filter, back-up van je mail en monitoring.`, dienst: `beheer` },
         { naam: `Beheer Plus`, prijs: `€ 55 p/gebruiker p/m`, tekst: `Basis plus servicedesk en een vast aantal uren hulp per maand.`, dienst: `beheer`, uitgelicht: true },
-        { naam: `Beheer Zorgeloos`, prijs: `€ 75 p/gebruiker p/m`, tekst: `Plus licenties, geteste back-ups en een bewijsdossier voor je verzekeraar of opdrachtgever.`, dienst: `beheer` },
+        { naam: `Beheer Zorgeloos`, prijs: `€ 89 p/gebruiker p/m`, tekst: `Plus Microsoft 365 Business Premium, geteste back-ups en een bewijsdossier voor je verzekeraar of opdrachtgever.`, dienst: `beheer` },
         { naam: `Camerasysteem`, prijs: `4 camera's vanaf € 1.200`, tekst: `Inclusief installatie, apart netwerk en privacy-instellingen. Onderhoud € 10–25 p/m.`, dienst: `camera` },
-        { naam: `AI voor mail en administratie`, prijs: `start vanaf € 295`, tekst: `Volledige automatisering vanaf € 1.000 + € 100 p/m. Met een proef van vier weken: we meten de tijd vóór en na.`, dienst: `ai` },
-        { naam: `Mail en domein inrichten`, prijs: `Op offerte`, tekst: `Plus licentie, bijvoorbeeld Microsoft 365 vanaf € 6,07 per gebruiker per maand. Met DMARC en overstap.`, dienst: `mail` },
-        { naam: `Online basis`, prijs: `Op offerte`, tekst: `Domein, website, zakelijke mail en Google-profiel. Onderhoud per maand, op offerte.`, dienst: `web` },
+        { naam: `AI voor mail en administratie`, prijs: `start vanaf € 495`, tekst: `Volledige automatisering vanaf € 1.500 + € 100 p/m. Met een proef van vier weken: we meten de tijd vóór en na.`, dienst: `ai` },
+        { naam: `Mail en domein inrichten`, prijs: `vanaf € 295`, tekst: `Plus licentie, bijvoorbeeld Microsoft 365 vanaf € 6,07 per gebruiker per maand. Met DMARC en overstap.`, dienst: `mail` },
+        { naam: `Online basis`, prijs: `vanaf € 795`, tekst: `Domein, website, zakelijke mail en Google-profiel. Onderhoud vanaf € 29 p/m.`, dienst: `web` },
         { naam: `Netwerk, wifi en laadpunten`, prijs: `Op offerte`, tekst: `Uren plus materiaal. Ook de laadpaalplicht voor bedrijfspanden vanaf 2027.`, dienst: `netwerk` },
       ],
       noot: `Werk buiten een beheerpakket rekenen we per uur. Licenties en apparatuur staan apart op de offerte.`,
@@ -224,7 +224,7 @@ module.exports = {
       h1: `Wifi die overal werkt.`,
       h1span: `Met een kabel waar het moet.`,
       intro: `Slechte wifi ligt meestal niet aan je abonnement, maar aan je huis of pand. Wij meten waar het misgaat, trekken een netwerkkabel waar dat nodig is en stellen alles goed in. Elektra en netwerk in één bezoek.`,
-      kortRijen: [[`Wifi-check thuis`, `vanaf € 59`], [`Met kabel en access point`, `vanaf € 219`], [`Zakelijk netwerk`, `Op offerte`]],
+      kortRijen: [[`Wifi-check thuis`, `vanaf € 59`], [`Met kabel en access point`, `vanaf € 219`], [`Zakelijk netwerk`, `vanaf € 125 per punt`]],
       kortChecks: [`Elektricien en netwerk in één`, `Ook in uitbouw, zolder en tuinhuis`, `Apart netwerk voor gasten en slimme apparaten`],
       watH2: `Van meten tot de kabel in de muur`,
       wat: [
@@ -238,14 +238,16 @@ module.exports = {
       aanbod: [
         { titel: `Thuis`, noot: `Inclusief btw`, items: [
           [`Wifi-check`, `vanaf € 59`, `Meten, de router goed zetten, een gastnetwerk en een apart netwerk voor slimme apparaten.`],
+          [`Mesh-wifi plaatsen`, `vanaf € 129`, `Plaatsen, koppelen en meten in elke kamer. Apparatuur apart.`],
           [`Wifi met kabel en access point`, `vanaf € 219`, `Eén netwerkkabel en een access point, inclusief materiaal. Ideaal voor een uitbouw of zolder.`],
+          [`Glasvezel naar de woonkamer`, `vanaf € 179`, `Een netwerkkabel van het glasvezelkastje in de meterkast naar de woonkamer, zodat je modem staat waar je wifi nodig hebt. Inclusief materiaal.`],
           [`Overstap naar glasvezel`, `€ 55 per uur`, `Modem, wifi, telefoon en tv opnieuw aansluiten en testen.`],
         ] },
         { titel: `Zakelijk`, noot: `Exclusief btw`, items: [
-          [`Netwerk en wifi voor je pand`, `Op offerte`, `Kabels, netwerkkast, switch en access points. Uren plus materiaal.`],
-          [`Beheerde wifi`, `Op offerte`, `Wij houden de access points bij en lossen storingen op.`],
-          [`Lijnen-check`, `€ 75 per uur`, `Een overzicht van alles wat nog op koper of 2G draait, met een plan om over te stappen.`],
-          [`Gastenwifi voor horeca en winkels`, `Op offerte`, `Gescheiden van je kassa, pin en camera's.`],
+          [`Netwerk en wifi voor je pand`, `vanaf € 125 per netwerkpunt`, `Kabels, netwerkkast, switch en access points. Per netwerkpunt inclusief kabel en wandcontactdoos. Grotere projecten op offerte.`],
+          [`Beheerde wifi`, `vanaf € 15 p/m`, `Per access point. We houden ze bij en lossen storingen op.`],
+          [`Lijnen-check`, `vanaf € 149`, `Een overzicht van alles wat nog op koper of 2G draait, met een plan om over te stappen. Tot twee uur werk inbegrepen.`],
+          [`Gastenwifi voor horeca en winkels`, `vanaf € 195`, `Gescheiden van je kassa, pin en camera's. Op je bestaande access points.`],
         ] },
       ],
       goedH2: `Wat er verandert`,
@@ -352,7 +354,7 @@ module.exports = {
       aanbod: [
         { titel: `Thuis`, noot: `Inclusief btw`, items: [
           [`Videodeurbel, privacy-proof`, `vanaf € 109`, `Beltrafo controleren, ophangen, detectiezones, privacymaskers en een korte bewaartijd.`],
-          [`2 camera's rond het huis`, `vanaf € 699`, `Bedraad, met een recorder in huis en meekijken op je telefoon.`],
+          [`2 camera's rond het huis`, `vanaf € 799`, `Bedraad, met een recorder in huis en meekijken op je telefoon.`],
           [`Bestaande camera's veilig maken`, `€ 55 per uur`, `Nieuwe wachtwoorden, updates en een apart netwerk.`],
         ] },
         { titel: `Zakelijk`, noot: `Exclusief btw, inclusief installatie`, items: [
@@ -396,7 +398,7 @@ module.exports = {
       h1: `Een slim huis dat gewoon werkt.`,
       h1span: `Ook na het einde van salderen.`,
       intro: `Slimme verlichting, een slimme thermostaat, een laadpaal en straks je eigen zonnestroom slim gebruiken. Het werk zit in de meterkast én in de instellingen. Wij doen allebei.`,
-      kortRijen: [[`Slimme thermostaat`, `vanaf € 79`], [`Energiesturing`, `vanaf € 129`], [`Slimme verlichting`, `Op offerte`]],
+      kortRijen: [[`Slimme thermostaat`, `vanaf € 99`], [`Energiesturing`, `vanaf € 129`], [`Slimme verlichting`, `vanaf € 149 per ruimte`]],
       kortChecks: [`Meterkast en instellingen door één partij`, `Matter en lokale bediening waar het kan`, `Eerlijk over terugverdientijd`],
       watH2: `Van schakelaar tot zonnestroom`,
       wat: [
@@ -409,10 +411,10 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Thuis`, noot: `Inclusief btw`, items: [
-          [`Slimme thermostaat`, `vanaf € 79`, `Plaatsen, koppelen aan je ketel of warmtepomp en instellen.`],
-          [`Slimme verlichting`, `Op offerte`, `Inbouwschakelaars, dimmers en scènes. Vaste prijs per ruimte.`],
+          [`Slimme thermostaat`, `vanaf € 99`, `Plaatsen, koppelen aan je ketel of warmtepomp en instellen.`],
+          [`Slimme verlichting`, `vanaf € 149 per ruimte`, `Inbouwschakelaars, dimmers en scènes. Materiaal apart.`],
           [`Energiesturing`, `vanaf € 129`, `Sturing inrichten voor laadpaal, batterij en apparaten. Apparatuur op offerte.`],
-          [`Laadpaal thuis`, `Op offerte`, `Via INO Techniek en Installatie, met slim laden en load balancing.`],
+          [`Laadpaal thuis`, `vanaf € 1.595`, `Laadpaal en installatie op één fase, tot 10 meter kabel. Load balancing + € 175. Via INO Techniek en Installatie.`],
         ] },
         { titel: `Zakelijk`, noot: `Exclusief btw`, items: [
           [`Laadpunten voor je parkeerplaats`, `Op offerte`, `Klaar voor de laadpaalplicht van 2027, met de juiste verdeling over je aansluiting.`],
@@ -527,14 +529,15 @@ module.exports = {
           [`Windows 10-check`, `vanaf € 59`, `Check en upgrade. Met SSD en herinstallatie vanaf € 129, inclusief SSD.`],
           [`Nieuwe laptop startklaar`, `vanaf € 75`, `Overzetten, updates, mail, back-up en wachtwoordmanager.`],
           [`Thuiswerkplek`, `vanaf € 219`, `Stopcontact, netwerkpunt, licht en kabels. Zonder apparatuur.`],
+          [`Tv ophangen`, `vanaf € 99`, `Je tv aan de muur, met je eigen beugel. Wil je de kabels in de muur? Kies dan de tv-wand.`],
           [`Tv-wand`, `vanaf € 169`, `Ophangen, kabels in de muur, stopcontact en netwerkpunt. Zonder beugel.`],
           [`Printer op wifi`, `vanaf € 39`, `Installeren op al je apparaten, met inktadvies.`],
         ] },
         { titel: `Zakelijk`, noot: `Exclusief btw`, items: [
-          [`Werkplekken inrichten`, `€ 75 per uur`, `Laptops klaarzetten met Windows 11 en Microsoft 365 of Google Workspace.`],
-          [`Oude Windows 10-pc's`, `Op offerte`, `Per apparaat een plan: upgraden, een SSD of vervangen.`],
-          [`Thuiswerkplekken voor personeel`, `Op offerte`, `Elektra en IT in één bezoek, ook bij je mensen thuis.`],
-          [`Scanners en printers die mailen`, `€ 75 per uur`, `Opnieuw instellen nu Microsoft een oude inlogmethode heeft uitgezet.`],
+          [`Werkplekken inrichten`, `€ 85 per uur`, `Laptops klaarzetten met Windows 11 en Microsoft 365 of Google Workspace.`],
+          [`Oude Windows 10-pc's`, `vanaf € 49 per pc`, `Per apparaat een plan: upgraden, een SSD of vervangen.`],
+          [`Thuiswerkplekken voor personeel`, `vanaf € 199 per werkplek`, `Elektra en IT in één bezoek, ook bij je mensen thuis.`],
+          [`Scanners en printers die mailen`, `€ 85 per uur`, `Opnieuw instellen nu Microsoft een oude inlogmethode heeft uitgezet.`],
         ] },
       ],
       goedH2: `Deadlines en regels`,
@@ -571,7 +574,7 @@ module.exports = {
       h1: `Minder reclame op al je apparaten.`,
       h1span: `Eén kastje voor je hele huis.`,
       intro: `Een kleine Raspberry Pi in je netwerk houdt reclame en trackers tegen voordat ze je scherm bereiken. Op je smart-tv, telefoon, tablet en laptop, zonder per apparaat iets te installeren. Wij zetten hem op, koppelen hem aan je router en leggen uit wat hij wel en niet doet.`,
-      kortRijen: [[`Reclameblokker met Raspberry Pi`, `vanaf € 129`], [`Op je eigen apparaat`, `vanaf € 59`], [`Zakelijk DNS-filter`, `Op offerte`]],
+      kortRijen: [[`Reclameblokker met Raspberry Pi`, `vanaf € 129`], [`Op je eigen apparaat`, `vanaf € 59`], [`Zakelijk DNS-filter`, `In Beheer Basis`]],
       kortChecks: [`Werkt op elk apparaat in je wifi`, `Open source, geen abonnement nodig`, `Eerlijk: YouTube-reclame blijft`],
       watH2: `Wat de reclameblokker doet`,
       wat: [
@@ -590,8 +593,8 @@ module.exports = {
           [`Updates en hulp`, `vanaf € 9,95 p/m`, `Wij houden de software en filterlijsten bij, als onderdeel van de vaste helper.`],
         ] },
         { titel: `Zakelijk`, noot: `Exclusief btw`, items: [
-          [`DNS-filter voor je kantoor`, `Op offerte`, `Houdt phishing, malware en reclame tegen op het hele bedrijfsnetwerk, met een gastnetwerk dat apart blijft.`],
-          [`Onderdeel van IT-beheer`, `Op offerte`, `Filter, updates en overzicht in één beheercontract, per gebruiker.`],
+          [`DNS-filter voor je kantoor`, `In Beheer Basis`, `Houdt phishing, malware en reclame tegen op het hele bedrijfsnetwerk, met een gastnetwerk dat apart blijft.`],
+          [`Onderdeel van IT-beheer`, `vanaf € 29 p/m`, `Filter, updates en overzicht in één beheercontract, per gebruiker.`],
         ] },
       ],
       goedH2: `Wat je vooraf moet weten`,
@@ -687,7 +690,7 @@ module.exports = {
       h1: `Zakelijke mail die aankomt.`,
       h1span: `En niet na te maken is.`,
       intro: `Mail op je eigen domein, goed beveiligd en met een back-up. Wij richten Microsoft 365, Google Workspace of een Europese mailprovider in, en zorgen dat oplichters geen mail kunnen sturen namens jouw bedrijf.`,
-      kortRijen: [[`Mail en domein inrichten`, `Op offerte`], [`Licentie, bijv. Microsoft 365`, `vanaf € 6,07 p/m`], [`Domein en mail`, `Op jouw naam`]],
+      kortRijen: [[`Mail en domein inrichten`, `vanaf € 295`], [`Licentie, bijv. Microsoft 365`, `vanaf € 6,07 p/m`], [`Domein en mail`, `Op jouw naam`]],
       kortChecks: [`SPF, DKIM en DMARC standaard`, `Tweestapsverificatie voor iedereen`, `Overstappen zonder mail kwijt te raken`],
       watH2: `Mail die werkt en veilig is`,
       wat: [
@@ -700,9 +703,9 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Zakelijk`, noot: `Exclusief btw`, items: [
-          [`Mail en domein inrichten`, `Op offerte`, `Met tweestapsverificatie, DMARC en de overstap van je oude mail.`],
+          [`Mail en domein inrichten`, `vanaf € 295`, `Met tweestapsverificatie, DMARC en de overstap van je oude mail. Inclusief drie mailboxen; elke extra mailbox € 25.`],
           [`Licenties`, `Apart`, `Microsoft 365 Business Basic vanaf € 6,07, Google Workspace vanaf € 6,80 per gebruiker per maand.`],
-          [`Mail-check`, `Op offerte`, `We testen je domein met de gratis test van Internet.nl en laten vóór en na zien wat er beter is.`],
+          [`Mail-check`, `Gratis`, `We testen je domein met de gratis test van Internet.nl en laten vóór en na zien wat er beter is.`],
           [`Back-up van je mailboxen`, `In Beheer Basis`, `Onderdeel van elk beheerpakket.`],
         ] },
         { titel: `Thuis`, noot: `Inclusief btw`, items: [
@@ -745,7 +748,7 @@ module.exports = {
       h1: `AI die je administratie doet.`,
       h1span: `Jij keurt goed.`,
       intro: `Facturen uit je mailbox die vanzelf in je boekhouding komen. Conceptantwoorden op je mail. Offertes uit werkbonnen. Wij richten de AI in die al in je pakket zit, met vaste regels, en jij houdt de controle.`,
-      kortRijen: [[`AI-start`, `vanaf € 295`], [`Volledige automatisering`, `vanaf € 1.000 + € 100 p/m`], [`Proef`, `4 weken, tijd gemeten`]],
+      kortRijen: [[`AI-start`, `vanaf € 495`], [`Volledige automatisering`, `vanaf € 1.500 + € 100 p/m`], [`Proef`, `4 weken, tijd gemeten`]],
       kortChecks: [`AI betaalt en verstuurt nooit zelf`, `Werkt met Moneybird, Exact en e-Boekhouden`, `Bij voorkeur AI met opslag in Europa`],
       watH2: `Inrichten, niet opnieuw uitvinden`,
       wat: [
@@ -758,14 +761,14 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Starten`, noot: `Exclusief btw`, items: [
-          [`AI-start`, `vanaf € 295`, `Eén toepassing ingericht, bijvoorbeeld facturen uit je mail naar je boekhouding.`],
-          [`AI-beleid en training`, `Op offerte`, `Een beleid van één pagina en een training voor je team.`],
+          [`AI-start`, `vanaf € 495`, `Eén toepassing ingericht, bijvoorbeeld facturen uit je mail naar je boekhouding.`],
+          [`AI-beleid en training`, `vanaf € 795 per groep`, `Een beleid van één pagina en een training van een halve dag voor je team, tot ongeveer tien mensen.`],
           [`Proef van vier weken`, `Inbegrepen`, `We meten hoeveel tijd het werk kost, vóór en na.`],
         ] },
         { titel: `Automatiseren`, noot: `Exclusief btw`, items: [
-          [`Volledige automatisering`, `vanaf € 1.000 + € 100 p/m`, `Mail, facturen, offertes en herinneringen gekoppeld, en bijgehouden.`],
-          [`E-facturen en Peppol`, `€ 75 per uur`, `Klaar voor e-facturatie: facturen als bestand in plaats van pdf.`],
-          [`Koppeling met je accountant`, `Op offerte`, `Je accountant doet de boekhouding, wij de mailbox en koppelingen.`],
+          [`Volledige automatisering`, `vanaf € 1.500 + € 100 p/m`, `Mail, facturen, offertes en herinneringen gekoppeld, en bijgehouden.`],
+          [`E-facturen en Peppol`, `vanaf € 149`, `Klaar voor e-facturatie: facturen als bestand in plaats van pdf.`],
+          [`Koppeling met je accountant`, `vanaf € 395`, `Je accountant doet de boekhouding, wij de mailbox en koppelingen.`],
         ] },
       ],
       goedH2: `Veilig en volgens de regels`,
@@ -802,7 +805,7 @@ module.exports = {
       h1: `Een website die klanten oplevert.`,
       h1span: `Zonder dat jij hem hoeft bij te houden.`,
       intro: `Van een eenvoudige site voor je eenmanszaak tot een webshop in Shopify of een kleine app om afspraken te boeken. Snel, goed vindbaar en met onderhoud per maand. Domein, mail en Google-profiel regelen we er meteen bij.`,
-      kortRijen: [[`Online basis`, `Op offerte`], [`Onderhoud`, `Op offerte`], [`Webshop in Shopify`, `Op offerte`]],
+      kortRijen: [[`Online basis`, `vanaf € 795`], [`Onderhoud`, `vanaf € 29 p/m`], [`Webshop in Shopify`, `vanaf € 1.750`]],
       kortChecks: [`Snel, zonder zware systemen`, `Domein en site op jouw naam`, `Gemaakt om gevonden te worden`],
       watH2: `Gevonden worden, zonder gedoe`,
       wat: [
@@ -815,14 +818,14 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Zzp'ers en kleine bedrijven`, noot: `Exclusief btw`, items: [
-          [`Online basis`, `Op offerte`, `Domein, site, zakelijke mail en Google-bedrijfsprofiel.`],
-          [`Onderhoud`, `Op offerte`, `Updates, back-ups en kleine wijzigingen.`],
-          [`Google-bedrijfsprofiel`, `€ 75 per uur`, `Inrichten met echte foto's, openingstijden en werkgebied.`],
+          [`Online basis`, `vanaf € 795`, `Domein, site, zakelijke mail en Google-bedrijfsprofiel.`],
+          [`Onderhoud`, `vanaf € 29 p/m`, `Updates en back-ups. Met kleine wijzigingen erbij € 49 p/m.`],
+          [`Google-bedrijfsprofiel`, `€ 149`, `Inrichten met echte foto's, openingstijden en werkgebied.`],
         ] },
         { titel: `Webshops en apps`, noot: `Exclusief btw`, items: [
-          [`Webshop in Shopify`, `Op offerte`, `Inclusief domein, mail, betalingen en de verplichte gegevens.`],
-          [`Boek- of offertemodule`, `Op offerte`, `Een webapp die op elke telefoon werkt.`],
-          [`Oude WordPress-site overzetten`, `Op offerte`, `Naar een snelle site, met doorverwijzingen.`],
+          [`Webshop in Shopify`, `vanaf € 1.750`, `Inclusief domein, mail, betalingen en de verplichte gegevens. Exclusief het Shopify-abonnement.`],
+          [`Boek- of offertemodule`, `vanaf € 395`, `Een bestaande tool inrichten. Een eigen webapp die op elke telefoon werkt: vanaf € 1.500.`],
+          [`Oude WordPress-site overzetten`, `vanaf € 795`, `Naar een snelle site, met doorverwijzingen. Tot tien pagina's.`],
         ] },
       ],
       goedH2: `Wat er nu speelt`,
@@ -872,15 +875,16 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Zakelijk`, noot: `Exclusief btw, per gebruiker per maand`, items: [
-          [`Beheer Basis`, `€ 29`, `Updates, virusbescherming, back-up van je mail en monitoring.`],
+          [`Beheer Basis`, `€ 29`, `Updates, virusbescherming, DNS-filter, back-up van je mail en monitoring.`],
           [`Beheer Plus`, `€ 55`, `Basis plus servicedesk en een vast aantal uren hulp per maand.`],
-          [`Beheer Zorgeloos`, `€ 75`, `Plus licenties, geteste back-ups en een bewijsdossier.`],
-          [`Werk buiten het pakket`, `€ 75 per uur`, `Nieuwe projecten en hulp boven de vaste uren. Altijd vooraf gemeld.`],
+          [`Beheer Zorgeloos`, `€ 89`, `Plus Microsoft 365 Business Premium, geteste back-ups en een bewijsdossier.`],
+          [`Werk buiten het pakket`, `€ 75 per uur`, `Nieuwe projecten en hulp boven de vaste uren. Altijd vooraf gemeld. Zonder beheercontract € 85 per uur.`],
         ] },
         { titel: `Thuis`, noot: `Inclusief btw`, items: [
           [`Vaste helper`, `vanaf € 9,95 p/m`, `Hulp op afstand, één huisbezoek per jaar, een jaarlijkse veiligheidscheck en updates van je pc en slimme apparaten.`],
           [`Veiligheidscheck`, `vanaf € 65`, `Los te boeken. In de vaste helper zit hij elk jaar.`],
-          [`Losse hulp aan huis`, `€ 55 per uur`, `In de regio Harderwijk en Utrecht.`],
+          [`Losse hulp aan huis`, `€ 55 per uur`, `Per kwartier, minimaal een uur. In de regio Harderwijk en Utrecht.`],
+          [`Hulp op afstand`, `€ 13,75 per kwartier`, `Zonder vaste helper. Via een beveiligde verbinding die jij zelf start.`],
         ] },
       ],
       goedH2: `Waarom beheer nu telt`,

@@ -135,8 +135,8 @@ module.exports = {
         { naam: `Wifi kontrolü`, tekst: `Ölçüm ve iyileştirme; misafir ağı ve akıllı cihazlar için ayrı bir ağ ile. Ağ kablosu ve erişim noktası ile €219'dan itibaren.`, prijs: `€59'dan itibaren`, dienst: `netwerk` },
         { naam: `Ev ofisi`, tekst: `Priz (USB-C'li de olur), ağ noktası, masa lambası, kablo kanalı, dock ve ekranlar. Cihazlar dahil değildir.`, prijs: `€219'dan itibaren`, dienst: `pc` },
         { naam: `TV duvarı`, tekst: `TV'nizin montajı, kabloların duvar içine alınması, ek priz, ağ noktası ve soundbar bağlantısı. Askı aparatı dahil değildir.`, prijs: `€169'dan itibaren`, dienst: `pc` },
-        { naam: `Akıllı termostat`, tekst: `Takılır, bağlanır ve ayarlanır. Eski Nest'iniz artık çalışmıyorsa da.`, prijs: `€79'dan itibaren`, dienst: `slim` },
-        { naam: `Akıllı aydınlatma`, tekst: `Gömme anahtarlar ve dimmerler, senaryolar ve mümkünse Matter.`, prijs: `Teklif üzerine`, dienst: `slim` },
+        { naam: `Akıllı termostat`, tekst: `Takılır, bağlanır ve ayarlanır. Eski Nest'iniz artık çalışmıyorsa da.`, prijs: `€99'dan itibaren`, dienst: `slim` },
+        { naam: `Akıllı aydınlatma`, tekst: `Gömme anahtarlar ve dimmerler, senaryolar ve mümkünse Matter.`, prijs: `Oda başına €149'dan itibaren`, dienst: `slim` },
         { naam: `Görüntülü kapı zili, gizliliğe uygun`, tekst: `Zil trafosunun kontrolü, montaj, hareket alanları, gizlilik maskeleri ve kısa saklama süresi.`, prijs: `€109'dan itibaren`, dienst: `camera` },
         { naam: `Enerji yönetimi`, tekst: `Mahsuplaşma (salderen) bittikten sonra akıllı sayaç, şarj istasyonu ve ev bataryasının birlikte çalışması. Cihazlar ayrıca fiyatlandırılır.`, prijs: `€129'dan itibaren`, dienst: `slim` },
         { naam: `Wifi'ye bağlı yazıcı`, tekst: `Tüm cihazlarınızda çalışır; mürekkep konusunda dürüst tavsiye: tanklı yazıcı veya abonelik.`, prijs: `€39'dan itibaren`, dienst: `pc` },
@@ -155,14 +155,14 @@ module.exports = {
       h2: `Girişimciler ve serbest çalışanlar için`,
       p: `Siz işinize odaklanmak istiyorsunuz; modeminize, kameralarınıza veya e-posta ayarlarınıza değil. Tekniği biz hallediyoruz, sizin tek bir muhatabınız oluyor. Her iş bir teklifle başlar. Bunlar KDV hariç tahmini fiyatlardır.`,
       kaarten: [
-        { naam: `Yerinde veya uzaktan BT`, prijs: `Saatlik €75'ten itibaren`, tekst: `Ağ, wifi, çalışma istasyonları ve arızalar. Yönetim sözleşmesi gerekmez.`, dienst: `pc` },
-        { naam: `Yönetim Temel`, prijs: `Kullanıcı başına aylık €29`, tekst: `Güncellemeler, virüs koruması, e-posta yedeği ve izleme.`, dienst: `beheer` },
+        { naam: `Yerinde veya uzaktan BT`, prijs: `Saatlik €85'ten itibaren`, tekst: `Ağ, wifi, çalışma istasyonları ve arızalar. Yönetim sözleşmesi gerekmez.`, dienst: `pc` },
+        { naam: `Yönetim Temel`, prijs: `Kullanıcı başına aylık €29`, tekst: `Güncellemeler, virüs koruması, DNS filtresi, e-posta yedeği ve izleme.`, dienst: `beheer` },
         { naam: `Yönetim Plus`, prijs: `Kullanıcı başına aylık €55`, tekst: `Temel paket artı yardım masası ve her ay sabit sayıda destek saati.`, dienst: `beheer`, uitgelicht: true },
-        { naam: `Yönetim Kaygısız`, prijs: `Kullanıcı başına aylık €75`, tekst: `Artı lisanslar, test edilmiş yedekler ve sigortacınız veya müşteriniz için bir kanıt dosyası.`, dienst: `beheer` },
+        { naam: `Yönetim Kaygısız`, prijs: `Kullanıcı başına aylık €89`, tekst: `Artı Microsoft 365 Business Premium, test edilmiş yedekler ve sigortacınız veya müşteriniz için bir kanıt dosyası.`, dienst: `beheer` },
         { naam: `Kamera sistemi`, prijs: `4 kamera €1.200'den itibaren`, tekst: `Kurulum, ayrı bir ağ ve gizlilik ayarları dahil. Bakım aylık €10–25.`, dienst: `camera` },
-        { naam: `E-posta ve muhasebe için yapay zeka`, prijs: `Başlangıç €295'ten itibaren`, tekst: `Tam otomasyon €1.000'den itibaren + aylık €100. Dört haftalık deneme ile: önceki ve sonraki süreyi ölçüyoruz.`, dienst: `ai` },
-        { naam: `E-posta ve alan adı kurulumu`, prijs: `Teklif üzerine`, tekst: `Artı lisans, örneğin Microsoft 365 kullanıcı başına aylık €6,07'den itibaren. DMARC ve taşıma dahil.`, dienst: `mail` },
-        { naam: `İnternet temel paketi`, prijs: `Teklif üzerine`, tekst: `Alan adı, web sitesi, kurumsal e-posta ve Google profili. Aylık bakım, teklif üzerine.`, dienst: `web` },
+        { naam: `E-posta ve muhasebe için yapay zeka`, prijs: `Başlangıç €495'ten itibaren`, tekst: `Tam otomasyon €1.500'den itibaren + aylık €100. Dört haftalık deneme ile: önceki ve sonraki süreyi ölçüyoruz.`, dienst: `ai` },
+        { naam: `E-posta ve alan adı kurulumu`, prijs: `€295'ten itibaren`, tekst: `Artı lisans, örneğin Microsoft 365 kullanıcı başına aylık €6,07'den itibaren. DMARC ve taşıma dahil.`, dienst: `mail` },
+        { naam: `İnternet temel paketi`, prijs: `€795'ten itibaren`, tekst: `Alan adı, web sitesi, kurumsal e-posta ve Google profili. Bakım aylık €29'dan itibaren.`, dienst: `web` },
         { naam: `Ağ, wifi ve şarj noktaları`, prijs: `Teklif üzerine`, tekst: `İşçilik artı malzeme. 2027'den itibaren işyerleri için geçerli şarj noktası zorunluluğu dahil.`, dienst: `netwerk` },
       ],
       noot: `Yönetim paketi dışındaki işler saatlik ücretlendirilir. Lisanslar ve cihazlar teklifte ayrıca belirtilir.`,
@@ -224,7 +224,7 @@ module.exports = {
       h1: `Her yerde çalışan wifi.`,
       h1span: `Gereken yerde kabloyla.`,
       intro: `Kötü wifi nadiren aboneliğinizden kaynaklanır. Genellikle sebep eviniz veya binanızdır. Sorunun nerede olduğunu ölçüyor, gereken yere ağ kablosu çekiyor ve her şeyi düzgünce ayarlıyoruz. Elektrik ve ağ işleri tek ziyarette.`,
-      kortRijen: [[`Evde wifi kontrolü`, `€59'dan itibaren`], [`Kablo ve erişim noktasıyla`, `€219'dan itibaren`], [`Kurumsal ağ`, `Teklif üzerine`]],
+      kortRijen: [[`Evde wifi kontrolü`, `€59'dan itibaren`], [`Kablo ve erişim noktasıyla`, `€219'dan itibaren`], [`Kurumsal ağ`, `Nokta başına €125'ten itibaren`]],
       kortChecks: [`Elektrikçi ve ağ uzmanı bir arada`, `Ek binalarda, çatı katında ve bahçe odasında da`, `Misafirler ve akıllı cihazlar için ayrı ağ`],
       watH2: `Ölçümden duvardaki kabloya`,
       wat: [
@@ -238,14 +238,16 @@ module.exports = {
       aanbod: [
         { titel: `Ev`, noot: `KDV dahil`, items: [
           [`Wifi kontrolü`, `€59'dan itibaren`, `Ölçüm, modemin doğru yere konması, misafir ağı ve akıllı cihazlar için ayrı ağ.`],
+          [`Mesh wifi kurulumu`, `€129'dan itibaren`, `Yerleştirme, bağlama ve her odada ölçüm. Cihazlar ayrıca.`],
           [`Kablo ve erişim noktasıyla wifi`, `€219'dan itibaren`, `Bir ağ kablosu ve bir erişim noktası, malzeme dahil. Ek bina veya çatı katı için ideal.`],
+          [`Fiberi oturma odasına taşıma`, `€179'dan itibaren`, `Sayaç dolabındaki fiber kutusundan oturma odasına bir ağ kablosu; böylece modeminiz wifi gereken yerde durur. Malzeme dahil.`],
           [`Fibere geçiş`, `Saatlik €55`, `Modeminizin, wifi'nizin, telefonunuzun ve TV'nizin yeniden bağlanması ve test edilmesi.`],
         ] },
         { titel: `Kurumsal`, noot: `KDV hariç`, items: [
-          [`Binanız için ağ ve wifi`, `Teklif üzerine`, `Kablolar, ağ kabini, switch ve erişim noktaları. İşçilik artı malzeme.`],
-          [`Yönetilen wifi`, `Teklif üzerine`, `Erişim noktalarının bakımını yapıyor ve arızaları gideriyoruz.`],
-          [`Hat kontrolü`, `Saatlik €75`, `Hâlâ bakır hat veya 2G üzerinden çalışan her şeyin listesi ve geçiş planı.`],
-          [`Restoran ve mağazalar için misafir wifi`, `Teklif üzerine`, `Kasanızdan, kart terminalinizden ve kameralarınızdan ayrı tutulur.`],
+          [`Binanız için ağ ve wifi`, `€125'ten itibaren`, `Kablolar, ağ kabini, switch ve erişim noktaları. Ağ noktası başına kablo ve duvar prizi dahil. Daha büyük projeler teklif üzerine.`],
+          [`Yönetilen wifi`, `Aylık €15'ten itibaren`, `Erişim noktası başına. Bakımlarını yapıyor ve arızaları gideriyoruz.`],
+          [`Hat kontrolü`, `€149'dan itibaren`, `Hâlâ bakır hat veya 2G üzerinden çalışan her şeyin listesi ve geçiş planı. İki saate kadar işçilik dahil.`],
+          [`Restoran ve mağazalar için misafir wifi`, `€195'ten itibaren`, `Kasanızdan, kart terminalinizden ve kameralarınızdan ayrı tutulur. Mevcut erişim noktalarınızda.`],
         ] },
       ],
       goedH2: `Neler değişiyor`,
@@ -352,7 +354,7 @@ module.exports = {
       aanbod: [
         { titel: `Ev`, noot: `KDV dahil`, items: [
           [`Görüntülü kapı zili, gizliliğe uygun`, `€109'dan itibaren`, `Zil trafosunun kontrolü, montaj, hareket alanları, gizlilik maskeleri ve kısa saklama süresi.`],
-          [`Evin çevresine 2 kamera`, `€699'dan itibaren`, `Kablolu; evde kayıt cihazı ve telefondan izleme ile.`],
+          [`Evin çevresine 2 kamera`, `€799'dan itibaren`, `Kablolu; evde kayıt cihazı ve telefondan izleme ile.`],
           [`Mevcut kameraları güvenli hale getirme`, `Saatlik €55`, `Yeni şifreler, güncellemeler ve ayrı bir ağ.`],
         ] },
         { titel: `Kurumsal`, noot: `KDV hariç, kurulum dahil`, items: [
@@ -396,7 +398,7 @@ module.exports = {
       h1: `Sorunsuz çalışan akıllı ev.`,
       h1span: `Mahsuplaşma bittikten sonra da.`,
       intro: `Akıllı aydınlatma, akıllı termostat, şarj istasyonu ve yakında kendi güneş enerjinizi akıllıca kullanmak. İş sigorta kutusunda ve ayarlarda. Biz ikisini de yapıyoruz.`,
-      kortRijen: [[`Akıllı termostat`, `€79'dan itibaren`], [`Enerji yönetimi`, `€129'dan itibaren`], [`Akıllı aydınlatma`, `Teklif üzerine`]],
+      kortRijen: [[`Akıllı termostat`, `€99'dan itibaren`], [`Enerji yönetimi`, `€129'dan itibaren`], [`Akıllı aydınlatma`, `Oda başına €149'dan itibaren`]],
       kortChecks: [`Sigorta kutusu ve ayarlar tek firmadan`, `Mümkün olduğunca Matter ve yerel kontrol`, `Geri ödeme süresi konusunda dürüst`],
       watH2: `Işık anahtarından güneş enerjisine`,
       wat: [
@@ -409,10 +411,10 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Ev`, noot: `KDV dahil`, items: [
-          [`Akıllı termostat`, `€79'dan itibaren`, `Takılır, kombinize veya ısı pompanıza bağlanır ve ayarlanır.`],
-          [`Akıllı aydınlatma`, `Teklif üzerine`, `Gömme anahtarlar, dimmerler ve senaryolar. Oda başına sabit fiyat.`],
+          [`Akıllı termostat`, `€99'dan itibaren`, `Takılır, kombinize veya ısı pompanıza bağlanır ve ayarlanır.`],
+          [`Akıllı aydınlatma`, `€149'dan itibaren`, `Oda başına. Ankastre anahtarlar, dimmerler ve sahneler. Malzeme ayrıca.`],
           [`Enerji yönetimi`, `€129'dan itibaren`, `Şarj istasyonu, batarya ve cihazlar için kontrolün kurulması. Cihazlar ayrıca fiyatlandırılır.`],
-          [`Evde şarj istasyonu`, `Teklif üzerine`, `INO Techniek en Installatie üzerinden; akıllı şarj ve yük dengeleme ile.`],
+          [`Evde şarj istasyonu`, `€1.595'ten itibaren`, `Şarj istasyonu ve tek faz kurulum, 10 metreye kadar kablo. Yük dengeleme + €175. INO Techniek en Installatie aracılığıyla.`],
         ] },
         { titel: `Kurumsal`, noot: `KDV hariç`, items: [
           [`Otoparkınız için şarj noktaları`, `Teklif üzerine`, `2027 şarj noktası zorunluluğuna hazır; bağlantınız üzerinde doğru dağılımla.`],
@@ -527,14 +529,15 @@ module.exports = {
           [`Windows 10 kontrolü`, `€59'dan itibaren`, `Kontrol ve yükseltme. SSD ve yeniden kurulumla €129'dan itibaren, SSD dahil.`],
           [`Yeni laptop kullanıma hazır`, `€75'ten itibaren`, `Veri aktarımı, güncellemeler, e-posta, yedekleme ve şifre yöneticisi.`],
           [`Ev ofisi`, `€219'dan itibaren`, `Priz, ağ noktası, aydınlatma ve kablolar. Cihazlar dahil değildir.`],
+          [`TV'yi duvara asma`, `€99'dan itibaren`, `Kendi askı aparatınızla TV'niz duvarda. Kabloların duvarın içinden geçmesini mi istiyorsunuz? O zaman TV duvarını seçin.`],
           [`TV duvarı`, `€169'dan itibaren`, `Montaj, kabloların duvar içine alınması, priz ve ağ noktası. Askı aparatı dahil değildir.`],
           [`Wifi'ye bağlı yazıcı`, `€39'dan itibaren`, `Tüm cihazlarınıza kurulur, mürekkep tavsiyesiyle.`],
         ] },
         { titel: `Kurumsal`, noot: `KDV hariç`, items: [
-          [`Çalışma istasyonlarının kurulumu`, `Saatlik €75`, `Windows 11 ve Microsoft 365 veya Google Workspace ile hazır laptoplar.`],
-          [`Eski Windows 10 bilgisayarlar`, `Teklif üzerine`, `Cihaz başına bir plan: yükseltme, SSD veya yenileme.`],
-          [`Çalışanlar için ev ofisleri`, `Teklif üzerine`, `Elektrik ve BT işleri tek ziyarette, çalışanlarınızın evlerinde de.`],
-          [`E-posta gönderen tarayıcılar ve yazıcılar`, `Saatlik €75`, `Microsoft eski bir oturum açma yöntemini kapattığı için yeniden ayarlanması.`],
+          [`Çalışma istasyonlarının kurulumu`, `Saatlik €85`, `Windows 11 ve Microsoft 365 veya Google Workspace ile hazır laptoplar.`],
+          [`Eski Windows 10 bilgisayarlar`, `€49'dan itibaren`, `Bilgisayar başına. Her cihaz için bir plan: yükseltme, SSD veya yenileme.`],
+          [`Çalışanlar için ev ofisleri`, `€199'dan itibaren`, `Çalışma alanı başına. Elektrik ve BT işleri tek ziyarette, çalışanlarınızın evlerinde de.`],
+          [`E-posta gönderen tarayıcılar ve yazıcılar`, `Saatlik €85`, `Microsoft eski bir oturum açma yöntemini kapattığı için yeniden ayarlanması.`],
         ] },
       ],
       goedH2: `Son tarihler ve kurallar`,
@@ -571,7 +574,7 @@ module.exports = {
       h1: `Tüm cihazlarınızda daha az reklam.`,
       h1span: `Bütün eviniz için tek bir küçük kutu.`,
       intro: `Ağınızdaki küçük bir Raspberry Pi, reklamları ve takipçileri ekranınıza ulaşmadan engeller. Akıllı TV'nizde, telefonunuzda, tabletinizde ve laptopunuzda, her cihaza ayrı bir şey yüklemeden. Kurulumu yapıyor, modeminize bağlıyor ve neyi engelleyip neyi engellemediğini açıklıyoruz.`,
-      kortRijen: [[`Raspberry Pi ile reklam engelleyici`, `€129'dan itibaren`], [`Kendi cihazınızda`, `€59'dan itibaren`], [`Kurumsal DNS filtresi`, `Teklif üzerine`]],
+      kortRijen: [[`Raspberry Pi ile reklam engelleyici`, `€129'dan itibaren`], [`Kendi cihazınızda`, `€59'dan itibaren`], [`Kurumsal DNS filtresi`, `Yönetim Temel'de`]],
       kortChecks: [`Wifi ağınızdaki her cihazda çalışır`, `Açık kaynak, abonelik gerekmez`, `Dürüstçe: YouTube reklamları kalır`],
       watH2: `Reklam engelleyici ne yapar`,
       wat: [
@@ -590,8 +593,8 @@ module.exports = {
           [`Güncellemeler ve yardım`, `aylık €9,95'ten itibaren`, `Yazılımı ve filtre listelerini düzenli destek aboneliğinin bir parçası olarak güncel tutuyoruz.`],
         ] },
         { titel: `Kurumsal`, noot: `KDV hariç`, items: [
-          [`Ofisiniz için DNS filtresi`, `Teklif üzerine`, `Tüm şirket ağında oltalama, kötü amaçlı yazılım ve reklamları engeller; misafir ağı ayrı kalır.`],
-          [`BT yönetiminin bir parçası`, `Teklif üzerine`, `Filtre, güncellemeler ve genel bakış tek bir yönetim sözleşmesinde, kullanıcı başına.`],
+          [`Ofisiniz için DNS filtresi`, `Yönetim Temel'de`, `Tüm şirket ağında oltalama, kötü amaçlı yazılım ve reklamları engeller; misafir ağı ayrı kalır.`],
+          [`BT yönetiminin bir parçası`, `Aylık €29'dan itibaren`, `Filtre, güncellemeler ve genel bakış tek bir yönetim sözleşmesinde, kullanıcı başına.`],
         ] },
       ],
       goedH2: `Önceden bilmeniz gerekenler`,
@@ -687,7 +690,7 @@ module.exports = {
       h1: `Yerine ulaşan kurumsal e-posta.`,
       h1span: `Ve taklit edilemeyen.`,
       intro: `Kendi alan adınızda, iyi korunan ve yedeklenen e-posta. Microsoft 365, Google Workspace veya Avrupalı bir e-posta sağlayıcısı kuruyor ve dolandırıcıların şirketiniz adına e-posta gönderememesini sağlıyoruz.`,
-      kortRijen: [[`E-posta ve alan adı kurulumu`, `Teklif üzerine`], [`Lisans, örn. Microsoft 365`, `Aylık €6,07'den itibaren`], [`Alan adı ve e-posta`, `Sizin adınıza`]],
+      kortRijen: [[`E-posta ve alan adı kurulumu`, `€295'ten itibaren`], [`Lisans, örn. Microsoft 365`, `Aylık €6,07'den itibaren`], [`Alan adı ve e-posta`, `Sizin adınıza`]],
       kortChecks: [`Standart olarak SPF, DKIM ve DMARC`, `Herkes için iki adımlı doğrulama`, `E-posta kaybetmeden geçiş`],
       watH2: `Çalışan ve güvenli e-posta`,
       wat: [
@@ -700,9 +703,9 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Kurumsal`, noot: `KDV hariç`, items: [
-          [`E-posta ve alan adı kurulumu`, `Teklif üzerine`, `İki adımlı doğrulama, DMARC ve eski e-postalarınızın taşınmasıyla.`],
+          [`E-posta ve alan adı kurulumu`, `€295'ten itibaren`, `İki adımlı doğrulama, DMARC ve eski e-postalarınızın taşınmasıyla. Üç posta kutusu dahil; her ek posta kutusu €25.`],
           [`Lisanslar`, `Ayrıca`, `Microsoft 365 Business Basic €6,07'den, Google Workspace €6,80'den itibaren, kullanıcı başına aylık.`],
-          [`E-posta kontrolü`, `Teklif üzerine`, `Alan adınızı ücretsiz Internet.nl testiyle test ediyor, öncesini ve sonrasını gösteriyoruz.`],
+          [`E-posta kontrolü`, `Ücretsiz`, `Alan adınızı ücretsiz Internet.nl testiyle test ediyor, öncesini ve sonrasını gösteriyoruz.`],
           [`E-posta kutusu yedeği`, `Yönetim Temel'de`, `Her yönetim paketinin parçası.`],
         ] },
         { titel: `Ev`, noot: `KDV dahil`, items: [
@@ -745,7 +748,7 @@ module.exports = {
       h1: `Evrak işinizi yapan yapay zeka.`,
       h1span: `Onayı siz verirsiniz.`,
       intro: `E-posta kutunuzdaki faturalar kendiliğinden muhasebenize düşer. E-postalarınıza taslak yanıtlar. İş föylerinden teklifler. Yazılımınızda zaten bulunan yapay zekayı sabit kurallarla kuruyoruz; kontrol sizde kalıyor.`,
-      kortRijen: [[`Yapay zeka başlangıç`, `€295'ten itibaren`], [`Tam otomasyon`, `€1.000'den itibaren + aylık €100`], [`Deneme`, `4 hafta, süre ölçülür`]],
+      kortRijen: [[`Yapay zeka başlangıç`, `€495'ten itibaren`], [`Tam otomasyon`, `€1.500'den itibaren + aylık €100`], [`Deneme`, `4 hafta, süre ölçülür`]],
       kortChecks: [`Yapay zeka asla kendi başına ödeme yapmaz veya göndermez`, `Moneybird, Exact ve e-Boekhouden ile çalışır`, `Tercihen verileri Avrupa'da saklayan yapay zeka`],
       watH2: `Sıfırdan icat değil, doğru kurulum`,
       wat: [
@@ -758,14 +761,14 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Başlangıç`, noot: `KDV hariç`, items: [
-          [`Yapay zeka başlangıç`, `€295'ten itibaren`, `Tek bir uygulama kurulur; örneğin e-postanızdaki faturaların muhasebenize aktarılması.`],
-          [`Yapay zeka politikası ve eğitim`, `Teklif üzerine`, `Tek sayfalık bir politika ve ekibiniz için bir eğitim.`],
+          [`Yapay zeka başlangıç`, `€495'ten itibaren`, `Tek bir uygulama kurulur; örneğin e-postanızdaki faturaların muhasebenize aktarılması.`],
+          [`Yapay zeka politikası ve eğitim`, `€795'ten itibaren`, `Tek sayfalık bir politika ve ekibiniz için yarım günlük bir eğitim, yaklaşık on kişiye kadar.`],
           [`Dört haftalık deneme`, `Dahil`, `İşin ne kadar zaman aldığını önce ve sonra ölçüyoruz.`],
         ] },
         { titel: `Otomasyon`, noot: `KDV hariç`, items: [
-          [`Tam otomasyon`, `€1.000'den itibaren + aylık €100`, `E-posta, faturalar, teklifler ve hatırlatmalar birbirine bağlanır ve güncel tutulur.`],
-          [`E-fatura ve Peppol`, `Saatlik €75`, `E-faturaya hazır: PDF yerine yapılandırılmış dosya olarak faturalar.`],
-          [`Muhasebecinizle birlikte`, `Teklif üzerine`, `Muhasebeciniz defterleri tutar, biz e-posta kutusunu ve bağlantıları hallederiz.`],
+          [`Tam otomasyon`, `€1.500'den itibaren + aylık €100`, `E-posta, faturalar, teklifler ve hatırlatmalar birbirine bağlanır ve güncel tutulur.`],
+          [`E-fatura ve Peppol`, `€149'dan itibaren`, `E-faturaya hazır: PDF yerine yapılandırılmış dosya olarak faturalar.`],
+          [`Muhasebecinizle birlikte`, `€395'ten itibaren`, `Muhasebeciniz defterleri tutar, biz e-posta kutusunu ve bağlantıları hallederiz.`],
         ] },
       ],
       goedH2: `Güvenli ve kurallara uygun`,
@@ -802,7 +805,7 @@ module.exports = {
       h1: `Müşteri getiren bir web sitesi.`,
       h1span: `Bakımıyla uğraşmanıza gerek kalmadan.`,
       intro: `Şahıs şirketiniz için basit bir siteden Shopify e-ticaret sitesine veya randevu almak için küçük bir uygulamaya kadar. Hızlı, kolay bulunur ve aylık bakımlı. Alan adını, e-postayı ve Google profilini de aynı anda hallediyoruz.`,
-      kortRijen: [[`İnternet temel paketi`, `Teklif üzerine`], [`Bakım`, `Teklif üzerine`], [`Shopify e-ticaret sitesi`, `Teklif üzerine`]],
+      kortRijen: [[`İnternet temel paketi`, `€795'ten itibaren`], [`Bakım`, `Aylık €29'dan itibaren`], [`Shopify e-ticaret sitesi`, `€1.750'den itibaren`]],
       kortChecks: [`Hızlı, ağır sistemler olmadan`, `Alan adı ve site sizin adınıza`, `Bulunmak için yapılmış`],
       watH2: `Uğraşmadan bulunmak`,
       wat: [
@@ -815,14 +818,14 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Serbest çalışanlar ve küçük işletmeler`, noot: `KDV hariç`, items: [
-          [`İnternet temel paketi`, `Teklif üzerine`, `Alan adı, site, kurumsal e-posta ve Google İşletme Profili.`],
-          [`Bakım`, `Teklif üzerine`, `Güncellemeler, yedekler ve küçük değişiklikler.`],
-          [`Google İşletme Profili`, `Saatlik €75`, `Gerçek fotoğraflar, çalışma saatleri ve hizmet bölgesiyle kurulur.`],
+          [`İnternet temel paketi`, `€795'ten itibaren`, `Alan adı, site, kurumsal e-posta ve Google İşletme Profili.`],
+          [`Bakım`, `Aylık €29'dan itibaren`, `Güncellemeler ve yedekler. Küçük değişikliklerle birlikte aylık €49.`],
+          [`Google İşletme Profili`, `€149`, `Gerçek fotoğraflar, çalışma saatleri ve hizmet bölgesiyle kurulur.`],
         ] },
         { titel: `E-ticaret ve uygulamalar`, noot: `KDV hariç`, items: [
-          [`Shopify e-ticaret sitesi`, `Teklif üzerine`, `Alan adı, e-posta, ödemeler ve zorunlu yasal bilgiler dahil.`],
-          [`Randevu veya teklif modülü`, `Teklif üzerine`, `Her telefonda çalışan bir web uygulaması.`],
-          [`Eski bir WordPress sitesinin taşınması`, `Teklif üzerine`, `Yönlendirmelerle, hızlı bir siteye.`],
+          [`Shopify e-ticaret sitesi`, `€1.750'den itibaren`, `Alan adı, e-posta, ödemeler ve zorunlu yasal bilgiler dahil. Shopify aboneliği hariç.`],
+          [`Randevu veya teklif modülü`, `€395'ten itibaren`, `Mevcut bir aracın kurulumu. Her telefonda çalışan kendi web uygulamanız: €1.500'den itibaren.`],
+          [`Eski bir WordPress sitesinin taşınması`, `€795'ten itibaren`, `Yönlendirmelerle, hızlı bir siteye. On sayfaya kadar.`],
         ] },
       ],
       goedH2: `Şu anda neler oluyor`,
@@ -872,15 +875,16 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Kurumsal`, noot: `KDV hariç, kullanıcı başına aylık`, items: [
-          [`Yönetim Temel`, `€29`, `Güncellemeler, virüs koruması, e-posta yedeği ve izleme.`],
+          [`Yönetim Temel`, `€29`, `Güncellemeler, virüs koruması, DNS filtresi, e-posta yedeği ve izleme.`],
           [`Yönetim Plus`, `€55`, `Temel paket artı yardım masası ve ayda sabit sayıda destek saati.`],
-          [`Yönetim Kaygısız`, `€75`, `Artı lisanslar, test edilmiş yedekler ve kanıt dosyası.`],
-          [`Paket dışındaki işler`, `Saatlik €75`, `Yeni projeler ve sabit saatlerin üzerindeki yardım. Her zaman önceden bildirilir.`],
+          [`Yönetim Kaygısız`, `€89`, `Artı Microsoft 365 Business Premium, test edilmiş yedekler ve kanıt dosyası.`],
+          [`Paket dışındaki işler`, `Saatlik €75`, `Yeni projeler ve sabit saatlerin üzerindeki yardım. Her zaman önceden bildirilir. Yönetim sözleşmesi olmadan saatlik €85.`],
         ] },
         { titel: `Ev`, noot: `KDV dahil`, items: [
           [`Düzenli destek`, `Aylık €9,95'ten itibaren`, `Uzaktan yardım, yılda bir ev ziyareti, yıllık güvenlik kontrolü ve bilgisayarınız ile akıllı cihazlarınız için güncellemeler.`],
           [`Güvenlik kontrolü`, `€65'ten itibaren`, `Ayrıca da alınabilir. Düzenli destekte her yıl dahildir.`],
-          [`Evde tek seferlik yardım`, `Saatlik €55`, `Harderwijk ve Utrecht bölgesinde.`],
+          [`Evde tek seferlik yardım`, `Saatlik €55`, `Çeyrek saat üzerinden, en az bir saat. Harderwijk ve Utrecht bölgesinde.`],
+          [`Uzaktan yardım`, `Çeyrek saat başına €13,75`, `Düzenli destek aboneliği olmadan. Kendiniz başlattığınız güvenli bir bağlantıyla.`],
         ] },
       ],
       goedH2: `Yönetim neden şimdi önemli`,

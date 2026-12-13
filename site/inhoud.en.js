@@ -134,8 +134,8 @@ module.exports = {
         { naam: `Wifi check`, tekst: `Measure and improve, with a guest network and a separate network for smart devices. With network cable and access point from €219.`, prijs: `from €59`, dienst: `netwerk` },
         { naam: `Home office`, tekst: `Socket (also with USB-C), network point, desk lamp, cable duct, dock and screens. Equipment not included.`, prijs: `from €219`, dienst: `pc` },
         { naam: `TV wall`, tekst: `Mounting your TV, cables in the wall, an extra socket, a network point and connecting the soundbar. Bracket not included.`, prijs: `from €169`, dienst: `pc` },
-        { naam: `Smart thermostat`, tekst: `Fitted, connected and set up. Also if your old Nest no longer works.`, prijs: `from €79`, dienst: `slim` },
-        { naam: `Smart lighting`, tekst: `Built-in switches and dimmers, scenes and Matter where possible.`, prijs: `On quote`, dienst: `slim` },
+        { naam: `Smart thermostat`, tekst: `Fitted, connected and set up. Also if your old Nest no longer works.`, prijs: `from €99`, dienst: `slim` },
+        { naam: `Smart lighting`, tekst: `Built-in switches and dimmers, scenes and Matter where possible.`, prijs: `from €149 per room`, dienst: `slim` },
         { naam: `Video doorbell, privacy-proof`, tekst: `Checking the bell transformer, mounting, motion zones, privacy masks and a short retention time.`, prijs: `from €109`, dienst: `camera` },
         { naam: `Energy control`, tekst: `Smart meter, EV charger and home battery working together after net metering ends. Equipment quoted separately.`, prijs: `from €129`, dienst: `slim` },
         { naam: `Printer on wifi`, tekst: `Works on all your devices, with honest advice on ink: ink tank or subscription.`, prijs: `from €39`, dienst: `pc` },
@@ -154,14 +154,14 @@ module.exports = {
       h2: `For entrepreneurs and freelancers`,
       p: `You want to focus on your work, not on your router, cameras or email settings. We handle the technology and you have one point of contact. Every job starts with a quote. These are indicative prices, excluding VAT.`,
       kaarten: [
-        { naam: `IT on site or remote`, prijs: `from €75 per hour`, tekst: `Network, wifi, workstations and faults. No management contract needed.`, dienst: `pc` },
-        { naam: `Management Basic`, prijs: `€29 per user/month`, tekst: `Updates, antivirus, email backup and monitoring.`, dienst: `beheer` },
+        { naam: `IT on site or remote`, prijs: `from €85 per hour`, tekst: `Network, wifi, workstations and faults. No management contract needed.`, dienst: `pc` },
+        { naam: `Management Basic`, prijs: `€29 per user/month`, tekst: `Updates, antivirus, DNS filter, email backup and monitoring.`, dienst: `beheer` },
         { naam: `Management Plus`, prijs: `€55 per user/month`, tekst: `Basic plus a service desk and a fixed number of support hours each month.`, dienst: `beheer`, uitgelicht: true },
-        { naam: `Management Worry-free`, prijs: `€75 per user/month`, tekst: `Plus licences, tested backups and a proof file for your insurer or client.`, dienst: `beheer` },
+        { naam: `Management Worry-free`, prijs: `€89 per user/month`, tekst: `Plus Microsoft 365 Business Premium, tested backups and a proof file for your insurer or client.`, dienst: `beheer` },
         { naam: `Camera system`, prijs: `4 cameras from €1,200`, tekst: `Including installation, a separate network and privacy settings. Maintenance €10–25/month.`, dienst: `camera` },
-        { naam: `AI for email and admin`, prijs: `start from €295`, tekst: `Full automation from €1,000 + €100/month. With a four-week trial: we measure the time before and after.`, dienst: `ai` },
-        { naam: `Email and domain setup`, prijs: `On quote`, tekst: `Plus licence, for example Microsoft 365 from €6.07 per user per month. Including DMARC and migration.`, dienst: `mail` },
-        { naam: `Online basics`, prijs: `On quote`, tekst: `Domain, website, business email and Google profile. Monthly maintenance, on quote.`, dienst: `web` },
+        { naam: `AI for email and admin`, prijs: `start from €495`, tekst: `Full automation from €1,500 + €100/month. With a four-week trial: we measure the time before and after.`, dienst: `ai` },
+        { naam: `Email and domain setup`, prijs: `from €295`, tekst: `Plus licence, for example Microsoft 365 from €6.07 per user per month. Including DMARC and migration.`, dienst: `mail` },
+        { naam: `Online basics`, prijs: `from €795`, tekst: `Domain, website, business email and Google profile. Maintenance from €29/month.`, dienst: `web` },
         { naam: `Network, wifi and charging points`, prijs: `On quote`, tekst: `Hours plus materials. Including the EV charging obligation for business premises from 2027.`, dienst: `netwerk` },
       ],
       noot: `Work outside a management plan is charged per hour. Licences and equipment are listed separately on the quote.`,
@@ -223,7 +223,7 @@ module.exports = {
       h1: `Wifi that works everywhere.`,
       h1span: `With a cable where it matters.`,
       intro: `Poor wifi is rarely your subscription. It is usually your home or building. We measure where it goes wrong, run a network cable where needed and set everything up properly. Electrical and network work in one visit.`,
-      kortRijen: [[`Wifi check at home`, `from €59`], [`With cable and access point`, `from €219`], [`Business network`, `On quote`]],
+      kortRijen: [[`Wifi check at home`, `from €59`], [`With cable and access point`, `from €219`], [`Business network`, `from €125 per point`]],
       kortChecks: [`Electrician and network in one`, `Also in extensions, attics and garden rooms`, `Separate network for guests and smart devices`],
       watH2: `From measuring to the cable in the wall`,
       wat: [
@@ -237,14 +237,16 @@ module.exports = {
       aanbod: [
         { titel: `At home`, noot: `Including VAT`, items: [
           [`Wifi check`, `from €59`, `Measuring, placing the router well, a guest network and a separate network for smart devices.`],
+          [`Mesh wifi installed`, `from €129`, `Placing, connecting and measuring in every room. Equipment separate.`],
           [`Wifi with cable and access point`, `from €219`, `One network cable and an access point, materials included. Ideal for an extension or attic.`],
+          [`Fibre to the living room`, `from €179`, `A network cable from the fibre box in the meter cupboard to the living room, so your modem sits where you need wifi. Materials included.`],
           [`Switching to fibre`, `€55 per hour`, `Reconnecting and testing your modem, wifi, phone and TV.`],
         ] },
         { titel: `Business`, noot: `Excluding VAT`, items: [
-          [`Network and wifi for your building`, `On quote`, `Cables, network cabinet, switch and access points. Hours plus materials.`],
-          [`Managed wifi`, `On quote`, `We maintain the access points and solve faults.`],
-          [`Line check`, `€75 per hour`, `An overview of everything still running on copper or 2G, with a plan to switch.`],
-          [`Guest wifi for hospitality and shops`, `On quote`, `Kept separate from your till, payment terminal and cameras.`],
+          [`Network and wifi for your building`, `from €125 per network point`, `Cables, network cabinet, switch and access points. Per network point including cable and wall socket. Larger projects on quote.`],
+          [`Managed wifi`, `from €15/month`, `Per access point. We maintain them and solve faults.`],
+          [`Line check`, `from €149`, `An overview of everything still running on copper or 2G, with a plan to switch. Up to two hours of work included.`],
+          [`Guest wifi for hospitality and shops`, `from €195`, `Kept separate from your till, payment terminal and cameras. On your existing access points.`],
         ] },
       ],
       goedH2: `What is changing`,
@@ -351,7 +353,7 @@ module.exports = {
       aanbod: [
         { titel: `At home`, noot: `Including VAT`, items: [
           [`Video doorbell, privacy-proof`, `from €109`, `Checking the bell transformer, mounting, motion zones, privacy masks and a short retention time.`],
-          [`2 cameras around the house`, `from €699`, `Wired, with a recorder at home and viewing on your phone.`],
+          [`2 cameras around the house`, `from €799`, `Wired, with a recorder at home and viewing on your phone.`],
           [`Securing existing cameras`, `€55 per hour`, `New passwords, updates and a separate network.`],
         ] },
         { titel: `Business`, noot: `Excluding VAT, installation included`, items: [
@@ -395,7 +397,7 @@ module.exports = {
       h1: `A smart home that just works.`,
       h1span: `Also after net metering ends.`,
       intro: `Smart lighting, a smart thermostat, an EV charger and soon using your own solar power smartly. The work is in the meter cupboard and in the settings. We do both.`,
-      kortRijen: [[`Smart thermostat`, `from €79`], [`Energy control`, `from €129`], [`Smart lighting`, `On quote`]],
+      kortRijen: [[`Smart thermostat`, `from €99`], [`Energy control`, `from €129`], [`Smart lighting`, `from €149 per room`]],
       kortChecks: [`Meter cupboard and settings by one company`, `Matter and local control where possible`, `Honest about payback time`],
       watH2: `From light switch to solar power`,
       wat: [
@@ -408,10 +410,10 @@ module.exports = {
       ],
       aanbod: [
         { titel: `At home`, noot: `Including VAT`, items: [
-          [`Smart thermostat`, `from €79`, `Fitted, connected to your boiler or heat pump and set up.`],
-          [`Smart lighting`, `On quote`, `Built-in switches, dimmers and scenes. Fixed price per room.`],
+          [`Smart thermostat`, `from €99`, `Fitted, connected to your boiler or heat pump and set up.`],
+          [`Smart lighting`, `from €149 per room`, `Built-in switches, dimmers and scenes. Materials separate.`],
           [`Energy control`, `from €129`, `Setting up control for charger, battery and appliances. Equipment quoted separately.`],
-          [`EV charger at home`, `On quote`, `Through INO Techniek en Installatie, with smart charging and load balancing.`],
+          [`EV charger at home`, `from €1,595`, `Charger and single-phase installation, up to 10 metres of cable. Load balancing + €175. Via INO Techniek en Installatie.`],
         ] },
         { titel: `Business`, noot: `Excluding VAT`, items: [
           [`Charging points for your car park`, `On quote`, `Ready for the 2027 charging obligation, with the right distribution over your connection.`],
@@ -526,14 +528,15 @@ module.exports = {
           [`Windows 10 check`, `from €59`, `Check and upgrade. With SSD and reinstall from €129, SSD included.`],
           [`New laptop ready to use`, `from €75`, `Moving data, updates, email, backup and password manager.`],
           [`Home office`, `from €219`, `Socket, network point, lighting and cables. Equipment not included.`],
+          [`TV mounting`, `from €99`, `Your TV on the wall, with your own bracket. Want the cables inside the wall? Choose the TV wall.`],
           [`TV wall`, `from €169`, `Mounting, cables in the wall, socket and network point. Bracket not included.`],
           [`Printer on wifi`, `from €39`, `Installed on all your devices, with ink advice.`],
         ] },
         { titel: `Business`, noot: `Excluding VAT`, items: [
-          [`Setting up workstations`, `€75 per hour`, `Laptops ready with Windows 11 and Microsoft 365 or Google Workspace.`],
-          [`Old Windows 10 PCs`, `On quote`, `A plan per device: upgrade, an SSD or replace.`],
-          [`Home offices for staff`, `On quote`, `Electrical and IT work in one visit, also at your employees' homes.`],
-          [`Scanners and printers that send email`, `€75 per hour`, `Set up again now that Microsoft has switched off an old sign-in method.`],
+          [`Setting up workstations`, `€85 per hour`, `Laptops ready with Windows 11 and Microsoft 365 or Google Workspace.`],
+          [`Old Windows 10 PCs`, `from €49 per PC`, `A plan per device: upgrade, an SSD or replace.`],
+          [`Home offices for staff`, `from €199 per workstation`, `Electrical and IT work in one visit, also at your employees' homes.`],
+          [`Scanners and printers that send email`, `€85 per hour`, `Set up again now that Microsoft has switched off an old sign-in method.`],
         ] },
       ],
       goedH2: `Deadlines and rules`,
@@ -570,7 +573,7 @@ module.exports = {
       h1: `Fewer ads on all your devices.`,
       h1span: `One small box for your whole home.`,
       intro: `A small Raspberry Pi in your network stops ads and trackers before they reach your screen. On your smart TV, phone, tablet and laptop, without installing anything on each device. We set it up, connect it to your router and explain what it does and doesn't do.`,
-      kortRijen: [[`Ad blocker with Raspberry Pi`, `from €129`], [`On your own device`, `from €59`], [`Business DNS filter`, `On quote`]],
+      kortRijen: [[`Ad blocker with Raspberry Pi`, `from €129`], [`On your own device`, `from €59`], [`Business DNS filter`, `In Management Basic`]],
       kortChecks: [`Works on every device on your wifi`, `Open source, no subscription needed`, `Honest: YouTube ads stay`],
       watH2: `What the ad blocker does`,
       wat: [
@@ -589,8 +592,8 @@ module.exports = {
           [`Updates and help`, `from €9.95/month`, `We keep the software and filter lists up to date, as part of the regular helper.`],
         ] },
         { titel: `Business`, noot: `Excluding VAT`, items: [
-          [`DNS filter for your office`, `On quote`, `Stops phishing, malware and ads on the whole business network, with a guest network that stays separate.`],
-          [`Part of IT management`, `On quote`, `Filter, updates and overview in one management contract, per user.`],
+          [`DNS filter for your office`, `In Management Basic`, `Stops phishing, malware and ads on the whole business network, with a guest network that stays separate.`],
+          [`Part of IT management`, `from €29/month`, `Filter, updates and overview in one management contract, per user.`],
         ] },
       ],
       goedH2: `Good to know beforehand`,
@@ -686,7 +689,7 @@ module.exports = {
       h1: `Business email that arrives.`,
       h1span: `And can't be faked.`,
       intro: `Email on your own domain, well secured and backed up. We set up Microsoft 365, Google Workspace or a European email provider, and make sure scammers can't send email in your company's name.`,
-      kortRijen: [[`Email and domain setup`, `On quote`], [`Licence, e.g. Microsoft 365`, `from €6.07/month`], [`Domain and email`, `In your name`]],
+      kortRijen: [[`Email and domain setup`, `from €295`], [`Licence, e.g. Microsoft 365`, `from €6.07/month`], [`Domain and email`, `In your name`]],
       kortChecks: [`SPF, DKIM and DMARC as standard`, `Two-step verification for everyone`, `Switch without losing email`],
       watH2: `Email that works and is secure`,
       wat: [
@@ -699,9 +702,9 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Business`, noot: `Excluding VAT`, items: [
-          [`Email and domain setup`, `On quote`, `With two-step verification, DMARC and moving your old email.`],
+          [`Email and domain setup`, `from €295`, `With two-step verification, DMARC and moving your old email. Three mailboxes included; each extra mailbox €25.`],
           [`Licences`, `Separate`, `Microsoft 365 Business Basic from €6.07, Google Workspace from €6.80 per user per month.`],
-          [`Email check`, `On quote`, `We test your domain with the free Internet.nl test and show you the before and after.`],
+          [`Email check`, `Free`, `We test your domain with the free Internet.nl test and show you the before and after.`],
           [`Mailbox backup`, `In Management Basic`, `Part of every management plan.`],
         ] },
         { titel: `At home`, noot: `Including VAT`, items: [
@@ -744,7 +747,7 @@ module.exports = {
       h1: `AI that does your admin.`,
       h1span: `You approve.`,
       intro: `Invoices from your mailbox that land in your accounts by themselves. Draft replies to your email. Quotes from job sheets. We set up the AI that is already in your software, with fixed rules, and you stay in control.`,
-      kortRijen: [[`AI start`, `from €295`], [`Full automation`, `from €1,000 + €100/month`], [`Trial`, `4 weeks, time measured`]],
+      kortRijen: [[`AI start`, `from €495`], [`Full automation`, `from €1,500 + €100/month`], [`Trial`, `4 weeks, time measured`]],
       kortChecks: [`AI never pays or sends by itself`, `Works with Moneybird, Exact and e-Boekhouden`, `Preferably AI that stores data in Europe`],
       watH2: `Set up, not reinvented`,
       wat: [
@@ -757,14 +760,14 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Getting started`, noot: `Excluding VAT`, items: [
-          [`AI start`, `from €295`, `One application set up, for example invoices from your email into your accounts.`],
-          [`AI policy and training`, `On quote`, `A one-page policy and a training session for your team.`],
+          [`AI start`, `from €495`, `One application set up, for example invoices from your email into your accounts.`],
+          [`AI policy and training`, `from €795 per group`, `A one-page policy and a half-day training for your team, up to about ten people.`],
           [`Four-week trial`, `Included`, `We measure how much time the work takes, before and after.`],
         ] },
         { titel: `Automating`, noot: `Excluding VAT`, items: [
-          [`Full automation`, `from €1,000 + €100/month`, `Email, invoices, quotes and reminders connected, and kept up to date.`],
-          [`E-invoices and Peppol`, `€75 per hour`, `Ready for e-invoicing: invoices as structured files instead of PDFs.`],
-          [`Working with your accountant`, `On quote`, `Your accountant keeps the books, we handle the mailbox and connections.`],
+          [`Full automation`, `from €1,500 + €100/month`, `Email, invoices, quotes and reminders connected, and kept up to date.`],
+          [`E-invoices and Peppol`, `from €149`, `Ready for e-invoicing: invoices as structured files instead of PDFs.`],
+          [`Working with your accountant`, `from €395`, `Your accountant keeps the books, we handle the mailbox and connections.`],
         ] },
       ],
       goedH2: `Safe and within the rules`,
@@ -801,7 +804,7 @@ module.exports = {
       h1: `A website that brings in customers.`,
       h1span: `Without you having to maintain it.`,
       intro: `From a simple site for your one-person business to a Shopify webshop or a small app for booking appointments. Fast, easy to find and with monthly maintenance. We arrange the domain, email and Google profile at the same time.`,
-      kortRijen: [[`Online basics`, `On quote`], [`Maintenance`, `On quote`], [`Shopify webshop`, `On quote`]],
+      kortRijen: [[`Online basics`, `from €795`], [`Maintenance`, `from €29/month`], [`Shopify webshop`, `from €1,750`]],
       kortChecks: [`Fast, without heavy systems`, `Domain and site in your name`, `Built to be found`],
       watH2: `Getting found, without the hassle`,
       wat: [
@@ -814,14 +817,14 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Freelancers and small businesses`, noot: `Excluding VAT`, items: [
-          [`Online basics`, `On quote`, `Domain, site, business email and Google Business Profile.`],
-          [`Maintenance`, `On quote`, `Updates, backups and small changes.`],
-          [`Google Business Profile`, `€75 per hour`, `Set up with real photos, opening hours and service area.`],
+          [`Online basics`, `from €795`, `Domain, site, business email and Google Business Profile.`],
+          [`Maintenance`, `from €29/month`, `Updates and backups. With small changes included €49/month.`],
+          [`Google Business Profile`, `€149`, `Set up with real photos, opening hours and service area.`],
         ] },
         { titel: `Webshops and apps`, noot: `Excluding VAT`, items: [
-          [`Shopify webshop`, `On quote`, `Including domain, email, payments and the required legal details.`],
-          [`Booking or quote module`, `On quote`, `A web app that works on every phone.`],
-          [`Moving an old WordPress site`, `On quote`, `To a fast site, with redirects.`],
+          [`Shopify webshop`, `from €1,750`, `Including domain, email, payments and the required legal details. Excluding the Shopify subscription.`],
+          [`Booking or quote module`, `from €395`, `Setting up an existing tool. Your own web app that works on any phone: from €1,500.`],
+          [`Moving an old WordPress site`, `from €795`, `To a fast site, with redirects. Up to ten pages.`],
         ] },
       ],
       goedH2: `What is happening now`,
@@ -871,15 +874,16 @@ module.exports = {
       ],
       aanbod: [
         { titel: `Business`, noot: `Excluding VAT, per user per month`, items: [
-          [`Management Basic`, `€29`, `Updates, antivirus, email backup and monitoring.`],
+          [`Management Basic`, `€29`, `Updates, antivirus, DNS filter, email backup and monitoring.`],
           [`Management Plus`, `€55`, `Basic plus a service desk and a fixed number of support hours per month.`],
-          [`Management Worry-free`, `€75`, `Plus licences, tested backups and a proof file.`],
-          [`Work outside the plan`, `€75 per hour`, `New projects and help beyond the fixed hours. Always announced in advance.`],
+          [`Management Worry-free`, `€89`, `Plus Microsoft 365 Business Premium, tested backups and a proof file.`],
+          [`Work outside the plan`, `€75 per hour`, `New projects and help beyond the fixed hours. Always announced in advance. Without a management contract €85 per hour.`],
         ] },
         { titel: `At home`, noot: `Including VAT`, items: [
           [`Regular helper`, `from €9.95/month`, `Remote help, one home visit a year, a yearly security check and updates for your PC and smart devices.`],
           [`Security check`, `from €65`, `Bookable on its own. Included every year with the regular helper.`],
-          [`One-off help at home`, `€55 per hour`, `In the Harderwijk and Utrecht regions.`],
+          [`One-off help at home`, `€55 per hour`, `Per quarter of an hour, with a minimum of one hour. In the Harderwijk and Utrecht regions.`],
+          [`Remote help`, `€13.75 per quarter hour`, `Without the regular helper plan. Through a secure connection you start yourself.`],
         ] },
       ],
       goedH2: `Why management matters now`,
