@@ -60,6 +60,9 @@ module.exports = {
         [`web`, `Web sitesi, e-ticaret veya uygulama`],
         [`beheer`, `BT yönetimi veya abonelik`],
         [`reclame`, `Reklam engelleme`],
+        [`energie`, `Enerji kontrolü`],
+        [`reserve`, `Yedek internet`],
+        [`verhuur`, `Tatil kiralamaları için wifi`],
         [`anders`, `Başka bir konu`],
       ],
       vraag: `Sorunuz`,
@@ -267,6 +270,62 @@ module.exports = {
       verwant: [`camera`, `slim`, `beheer`],
     },
 
+    // ---------------------------------------------------------------- Yedek internet
+    {
+      key: `reserve`,
+      slug: `yedek-internet`,
+      naam: `Yedek internet`,
+      kort: `İnternetiniz kesildiğinde kartla ödeme almaya ve çalışmaya devam edin.`,
+      punten: [`Kesintide kendiliğinden 4G veya 5G'ye geçer`, `Sabit hattınızdan farklı bir sağlayıcının SIM kartı`, `Modem, yönlendirici ve POS cihazı için yedek güç`, `Yedek devreye girince bildirim`, `Mağaza, restoran, muayenehane ve evden çalışma için`],
+      titel: `Mağaza, restoran ve evden çalışma için 4G ve 5G ile yedek internet`,
+      meta: `İnternetiniz kesilirse yönlendiriciniz kendiliğinden başka bir sağlayıcının 4G veya 5G ağına geçer. POS cihazı ve kasa için yedek güçle. Harderwijk ve Utrecht bölgesinde.`,
+      h1: `İnternetiniz kesildi.`,
+      h1span: `Siz kartla ödeme almaya devam edersiniz.`,
+      intro: `Bir arızada POS cihazı, kasa, telefon ve e-posta aynı anda durur. Kendiliğinden 4G veya 5G'ye geçen bir yönlendirici ve küçük bir yedek güç kaynağıyla bunu neredeyse hiç fark etmezsiniz. Sabit hattınızdan farklı bir sağlayıcının SIM kartını seçiyoruz; böylece yedek hat aynı ağa bağlı kalmaz.`,
+      kortRijen: [[`Ev ofisi için yedek internet`, `€149'dan itibaren`], [`İşletmeler için yedek internet`, `€295'ten itibaren`], [`Yönetim ve izleme`, `aylık €15'ten itibaren`]],
+      kortChecks: [`Sabit hattınızdan farklı bir ağ üzerinden yedek`, `Teslimde kablo çekilerek test edilir`, `Yedek devreye girdiğinde haberiniz olur`],
+      watH2: `Neler kuruyoruz`,
+      wat: [
+        [`Kendiliğinden geçiş yapan bir yönlendirici`, `Sabit hattınız kesilirse trafik 4G veya 5G üzerinden devam eder. Genellikle bir dakika içinde. Hat geri geldiğinde yönlendirici kendiliğinden geri döner.`],
+        [`Farklı bir sağlayıcının SIM kartı`, `Sabit hattınız ve yedeğiniz aynı sağlayıcıdan ise ikisi birlikte kesilebilir. Ağustos 2026'da Ziggo Zakelijk'in yedek hizmeti bazı müşterilerde bir aydan uzun süre çalışmadı. Bilerek farklı bir ağ seçiyoruz.`],
+        [`Yedek güç`, `Küçük bir yedek güç kaynağı (UPS), kısa bir elektrik kesintisinde veya bir sigorta attığında fiber kutusunu, modemi, yönlendiriciyi ve POS cihazını açık tutar.`],
+        [`POS cihazı ve kasa kabloyla`, `Wifi ile çalışan bir POS cihazı bilinen bir arıza kaynağıdır. Mümkün olan yerlerde POS cihazına ve kasaya ağ kablosu çekiyoruz.`],
+        [`Geçişte bildirim`, `Yedek devreye girdiğinde size mesaj gelir, biz de görürüz. Böylece müşterileriniz fark etmeden sabit hattınızda bir sorun olduğunu bilirsiniz.`],
+        [`Evden çalışanlar için de`, `Ev için daha hafif bir sürüm. Mahallenizde internet kesildiğinde laptopunuz ve görüntülü görüşmeleriniz çalışmaya devam eder.`],
+      ],
+      aanbod: [
+        { titel: `Kurumsal`, noot: `KDV hariç`, items: [
+          [`Mağaza veya ofis için yedek internet`, `€295'ten itibaren`, `Kurulum, test ve açıklama. Yönlendirici, SIM kart ve yedek güç teklif üzerine.`],
+          [`Ağ ve POS cihazı için yedek güç`, `Teklif üzerine`, `Cihazlarınıza uygun bir UPS ve ne kadar dayandığını gösteren bir test.`],
+          [`Yönetim ve izleme`, `aylık €15'ten itibaren`, `Güncellemeler, yedek hattın izlenmesi ve geçişte bildirim. SIM kart aboneliği ayrıdır.`],
+        ] },
+        { titel: `Ev`, noot: `KDV dahil`, items: [
+          [`Ev ofisiniz için yedek internet`, `€149'dan itibaren`, `4G veya 5G yönlendiricinin kurulumu, bağlanması ve testi. Cihazlar teklif üzerine.`],
+          [`Modem ve yönlendirici için yedek güç`, `Teklif üzerine`, `Kısa bir elektrik kesintisinde wifi ağınız ve yedeğiniz çalışmaya devam etsin diye.`],
+        ] },
+      ],
+      goedH2: `Kesintiler hakkında bilmeniz gerekenler`,
+      goed: [
+        [`Büyük kesintiler olur`, `1 Ağustos 2025'te Odido'da ülke genelinde mobil ve sabit internet kesintisi yaşandı. 10 Ekim 2026'da KPN'nin ağı saatlerce çalışmadı. Ağustos 2026'da Ziggo'nun yaklaşık 2.000 kurumsal müşterisi günlerce kesinti yaşadı.`],
+        [`Farklı bir ağ seçin`, `Bir sağlayıcıda hem sabit hem mobil internet kesilirse, aynı sağlayıcının yedeği işe yaramaz. Başka bir ağdaki SIM kart sizi gerçekten bağımsız yapar.`],
+        [`Her şey sizin adınıza`, `SIM kart aboneliğini kendi adınıza siz yaparsınız. Bulunduğunuz yerde hangi ağın en iyi çektiği konusunda size tavsiye veririz.`],
+        [`Neyi çözmez`, `Bütün sokakta elektrik saatlerce kesilirse küçük bir UPS yetmez. İç mekânda 4G zayıf olabilir. Bu yüzden önce sinyali ölçüyoruz.`],
+      ],
+      aanpak: [
+        [`Sinyali ölçme`, `Her sağlayıcının 4G ve 5G sinyali bulunduğunuz yerde, iç mekânda da ne kadar iyi?`],
+        [`Plan ve teklif`, `Çalışmaya devam etmesi gereken şeylere uygun yönlendirici, SIM kart ve yedek güç.`],
+        [`Kurulum ve test`, `Sabit hattınızın fişini çekiyor, kartla ödeme, kasa ve telefonun çalışmaya devam edip etmediğine bakıyoruz.`],
+        [`İzleme`, `İsterseniz yedek hattı takip ediyor ve her çeyrekte test ediyoruz.`],
+      ],
+      faq: [
+        [`SIM kart ne kadar tutar?`, `Sağlayıcıya ve ne kadar veriye ihtiyacınız olduğuna bağlıdır. Sadece kartla ödeme ve kasa için az veri yeterlidir. Biz tavsiye veririz, aboneliği kendi adınıza siz yaparsınız.`],
+        [`POS cihazım yedek hat üzerinden çalışır mı?`, `Eski bir telefon hattı değil de internet üzerinden çalışıyorsa genellikle evet. Bunu önceden kontrol ediyoruz. POS cihazınız hâlâ analog hat kullanıyorsa önce değiştirme konusunda tavsiye veririz.`],
+        [`Yönlendirici ne kadar hızlı geçiş yapar?`, `Genellikle bir dakika içinde. Devam eden bir görüntülü görüşme kısa bir süre takılabilir, ama kartla ödeme, e-posta ve internet üzerinden aramalar devam eder.`],
+        [`Evde buna ihtiyacım var mı?`, `Sık sık evden çalışıyorsanız veya evinizde her zaman çevrimiçi olması gereken bir alarm ya da kameralar varsa değebilir. Sadece video izlemek ve internette gezinmek için telefonunuzu hotspot olarak kullanmak çoğu zaman yeterlidir.`],
+      ],
+      verwant: [`netwerk`, `beheer`, `camera`],
+    },
+
     // ---------------------------------------------------------------- Kamera ve kapı zili
     {
       key: `camera`,
@@ -381,6 +440,63 @@ module.exports = {
         [`Şarj istasyonumla para kazanabilir miyim?`, `2026'dan beri, şarj cihazınızda dahili bir kWh sayacı varsa, ERE sertifikaları denen yolla mümkün. Hollanda hükümeti yılda 3.000 kWh için brüt yaklaşık €300 tahmin ediyor. Bunu destekleyen bir şarj cihazı öneriyoruz.`],
       ],
       verwant: [`netwerk`, `camera`, `pc`],
+    },
+
+    // ---------------------------------------------------------------- Enerji kontrolü
+    {
+      key: `energie`,
+      slug: `enerji-kontrolu`,
+      naam: `Enerji kontrolü`,
+      kort: `Güneş panelleri, şarj istasyonu ve batarya yeniden çevrimiçi.`,
+      punten: [`İnverter, akıllı sayaç ve şarj istasyonu yeniden çevrimiçi`, `Çatı katına, garaja veya garaj yoluna kablo ya da dış mekân wifi`, `Ev bataryası teklifi hakkında dürüst tavsiye`, `Mahsuplaşmanın (salderen) sona ermesine hazır`, `Elektrik ve wifi tek firmadan`],
+      titel: `Enerji kontrolü: Harderwijk ve Utrecht'te inverter, şarj istasyonu ve ev bataryası çevrimiçi`,
+      meta: `Yeni modem veya fiberden sonra inverteriniz çevrimdışı mı? Güneş panellerinizi, akıllı sayacınızı, şarj istasyonunuzu ve bataryanızı yeniden çevrimiçi yapıyor, ev bataryası hakkında dürüst tavsiye veriyoruz. Harderwijk ve Utrecht bölgesi.`,
+      h1: `Güneş panelleriniz yeniden çevrimiçi.`,
+      h1span: `Ve batarya hakkında dürüst tavsiye.`,
+      intro: `Yeni bir modemden veya fibere geçişten sonra inverter çoğu zaman çevrimdışı kalır. O zaman panellerinizin ne ürettiğini göremezsiniz; akıllı şarj ve enerji yönetimi de çalışmaz. Her şeyi yeniden çevrimiçi yapıyor, bağlantının çatı katına veya garaja kadar ulaşmasını sağlıyor ve o batarya teklifine sizinle birlikte bakıyoruz.`,
+      kortRijen: [[`Evde enerji kontrolü`, `€129'dan itibaren`], [`Çatı katına veya garaja kablo`, `€149'dan itibaren`], [`Batarya teklifi için ikinci görüş`, `Dahil`]],
+      kortChecks: [`Elektrikçi ve BT tek ziyarette`, `Cevap hayır olsa bile dürüst tavsiye`, `Panellerinizi başkası kurmuş olsa bile`],
+      watH2: `Enerji kontrolünde neler yapıyoruz`,
+      wat: [
+        [`İnverter yeniden çevrimiçi`, `Birçok inverter sadece 2,4 GHz'de çalışır ve yeni bir modemden, fibere geçişten veya bir güncellemeden sonra bağlantısını kaybeder. Yeniden bağlıyor ve uygulamanızı tekrar çalışır hâle getiriyoruz.`],
+        [`Çatı katına kadar sağlam bağlantı`, `İnverter veya şarj istasyonu modeminizden uzak mı? O zaman bir ağ kablosu çekiyor veya koşullara dayanıklı bir erişim noktası kuruyoruz. Kablo her zaman en sağlam çözümdür.`],
+        [`Akıllı sayaç ve P1 ölçer`, `Akıllı sayacınıza bağlı bir P1 ölçerle ne kadar tükettiğinizi ve şebekeye ne kadar verdiğinizi görürsünüz. Bu ölçüm enerji yönetimi ve akıllı şarj için gereklidir.`],
+        [`Şarj istasyonu, ısı pompası ve batarya`, `Çevrimiçi olup olmadıklarına, doğru saatleri ve tarifeleri kullanıp kullanmadıklarına ve birlikte çalışıp çalışmadıklarına bakıyoruz. Dinamik sözleşmeli bir batarya, ancak ucuz saatlerde kendiliğinden şarj olursa gerçekten kârlıdır.`],
+        [`Batarya teklifiniz için ikinci görüş`, `Kapasite doğru mu, sigorta kutunuza ve bağlantınıza uygun mu, size gerçekte ne kazandırır? Kendi tüketiminizle hesaplıyoruz. Cevap "şimdi yapmayın" olsa bile.`],
+        [`Sigorta kutusu ve güvenlik`, `Elektrikçi olarak sigorta kutunuzun bir şarj istasyonunu, ısı pompasını veya bataryayı kaldırıp kaldıramayacağına hemen bakıyoruz.`],
+      ],
+      aanbod: [
+        { titel: `Ev`, noot: `KDV dahil`, items: [
+          [`Evde enerji kontrolü`, `€129'dan itibaren`, `İnverter, akıllı sayaç, şarj istasyonu, ısı pompası ve bataryanın kontrolü ve yeniden çevrimiçi yapılması, kısa bir raporla.`],
+          [`Çatı katına veya garaja kablo`, `€149'dan itibaren`, `İnverter veya şarj istasyonu için kablolu bağlantı, malzeme dahil. Erişim noktasıyla birlikte €219'dan itibaren. Uzun veya zor güzergâhlar teklif üzerine.`],
+          [`Batarya teklifi için ikinci görüş`, `Dahil`, `Enerji kontrolünün bir parçası. Kendi tüketiminizle hesaplıyoruz.`],
+          [`İzleme`, `aylık €9,95'ten itibaren`, `Düzenli destek aboneliğinde. İnverteriniz çevrimdışı olursa mümkünse uzaktan çözüyoruz.`],
+        ] },
+        { titel: `Kurumsal`, noot: `KDV hariç`, items: [
+          [`Güneş panellerini ve şarj noktalarını çevrimiçi tutma`, `Teklif üzerine`, `İş yeriniz ve otoparkınız için: kablolu bağlantı, ayrı bir ağ ve izleme.`],
+          [`Bağlantınız dahilinde şarj ve batarya`, `Teklif üzerine`, `Daha güçlü bir şebeke bağlantısı olmadan, akıllı şarj ve bataryayla tüketim zirvelerini düzleştirme.`],
+        ] },
+      ],
+      goedH2: `Bu neden şimdi önemli`,
+      goed: [
+        [`1 Ocak 2027: mahsuplaşmanın sonu`, `Şebekeye verdiğiniz elektrik artık tükettiğinizden düşülmeyecek. Kendiniz tüketmek daha önemli hâle gelir; bu da ancak cihazlarınız çevrimiçiyse ve birlikte çalışıyorsa mümkündür.`],
+        [`Birçok kişi şimdi batarya alıyor`, `Güneş paneli alanların 10'da 4'ünden fazlası hemen bir ev bataryası da alıyor. Böyle bir batarya kolayca €4.000 ile €6.000 arasında tutar. İkinci bir görüş lüks değildir.`],
+        [`Dolandırıcılar enerji konusunda arıyor`, `Fraudehelpdesk'e ev bataryaları, güneş panelleri ve mahsuplaşma hakkında yapılan bildirimler 2026'nın ilk yarısında 252'den 1.091'e çıktı. Neredeyse her zaman bir telefon aramasıyla başladı. Biz asla istenmeden aramayız.`],
+        [`Fibere geçiş`, `Geçişte yeni bir modem, çoğu zaman da yeni bir wifi adı alırsınız. Eski wifi ağına bağlı her şeyin yeniden bağlanması gerekir. İnverter çoğu zaman unutulur.`],
+      ],
+      aanpak: [
+        [`Kısa görüşme`, `Hangi cihazlarınız var ve ne çalışmıyor?`],
+        [`Ziyaret`, `Sigorta kutusunu, inverteri, şarj istasyonunu ve wifi ağını kontrol ediyoruz.`],
+        [`Yeniden çevrimiçi`, `Yeniden bağlama ve gerekirse kablo ya da erişim noktası.`],
+        [`Rapor`, `Ne yaptığımız, neyin iyi durumda olduğu ve ne tavsiye ettiğimiz. Satış konuşması olmadan.`],
+      ],
+      faq: [
+        [`İnverterim çevrimdışı. Hâlâ elektrik üretiyor muyum?`, `Genellikle evet. Paneller elektrik üretmeye devam eder, ama üretimi göremezsiniz ve enerji yönetimi çalışmaz.`],
+        [`Başkasının kurduğu panellerde de çalışıyor musunuz?`, `Evet, bağlantı ve ayarlar konusunda. Panellerde ve inverterin kendisinde hiçbir şeyi değiştirmiyoruz. Garanti konusunda kurulumu yapan firma sorumlu kalır.`],
+        [`Batarya da satıyor musunuz?`, `Tavsiyemiz herhangi bir satıştan bağımsızdır. Sonrasında batarya isterseniz, onu en iyi kimin kurabileceğini birlikte konuşuruz.`],
+        [`Enerji kontrolü ne kadar tutar?`, `KDV dahil €129'dan itibaren. Kablo veya erişim noktası gerekirse fiyatı önceden öğrenirsiniz.`],
+      ],
+      verwant: [`slim`, `netwerk`, `beheer`],
     },
 
     // ---------------------------------------------------------------- Bilgisayar ve çalışma alanı
@@ -499,6 +615,64 @@ module.exports = {
         [`Abonelik gerekiyor mu?`, `Hayır. Yazılım ücretsiz ve açık kaynaktır. Güncellemeleri ve filtre listelerini bizim takip etmemizi isterseniz, bu düzenli destek aboneliğiyle mümkündür.`],
       ],
       verwant: [`netwerk`, `pc`, `beheer`],
+    },
+
+    // ---------------------------------------------------------------- Tatil kiralamaları için wifi
+    {
+      key: `verhuur`,
+      slug: `tatil-kiralama-wifi`,
+      naam: `Tatil kiralamaları için wifi`,
+      kort: `Her dağ evinde misafirleriniz için iyi wifi.`,
+      punten: [`Dağ evleri, pansiyonlar ve küçük tatil parkları için`, `Kendi ağınızdan ayrı misafir ağı`, `Terasa kadar kapsama`, `Her birim için uzaktan yönetim`, `Akıllı kilit, giriş kamerası ve enerji sayacı da`],
+      titel: `Harderwijk bölgesinde dağ evleri, pansiyonlar ve tatil parkları için wifi`,
+      meta: `Dağ evinizde, pansiyonunuzda veya küçük tatil parkınızda misafirler için iyi ve güvenli wifi. Ayrı bir misafir ağı ve uzaktan yönetimle. Ermelo, Harderwijk, Putten, Nunspeet, Elburg, Zeewolde ve Utrecht.`,
+      h1: `Misafirlerinizi memnun eden wifi.`,
+      h1span: `Her dağ evinde, terasa kadar.`,
+      intro: `Misafirler sorunsuz çalışan bir wifi bekler: video izlemek, görüntülü görüşmek ve biraz çalışmak için. Dolabın arkasındaki bir modem veya bağlantıdan uzak bir dağ evi kötü yorumlara yol açar. Her birim için güvenilir bir misafir ağı kuruyor ve uzaktan takip ediyoruz.`,
+      kortRijen: [[`Biriminizin veya parkınızın wifi ölçümü`, `€99'dan itibaren`], [`Dağ evi veya tatil evi başına wifi`, `€249'dan itibaren`], [`Uzaktan yönetim`, `birim başına aylık €10'dan itibaren`]],
+      kortChecks: [`Kendi ağınızdan ve kameralarınızdan ayrı misafir ağı`, `Her birim için ölçüm raporu`, `Yerel; Harderwijk bölgesinde kısa iletişim`],
+      watH2: `Her birim için neler yapıyoruz`,
+      wat: [
+        [`Kapsamanın nerede bittiğini ölçme`, `Her dağ evinde, her odada ve terasta ölçüyoruz. Neyin iyileştirilebileceğini gösteren kısa bir rapor alırsınız.`],
+        [`Birim başına modem veya mesh`, `Doğru yerde iyi bir modem veya mesh seti. Mümkün olan yerlerde noktalar arasında kabloyla, çünkü en sağlam çözüm budur.`],
+        [`Dış mekânda ve binalar arasında`, `Teras veya bahçe için hava koşullarına dayanıklı bir erişim noktası ya da uzaktaki bir dağ evine kablosuz bağlantı.`],
+        [`Ayrı bir misafir ağı`, `Misafirler sizin cihazlarınıza, kameralarınıza veya kasanıza erişemez, birbirlerine de erişemez. İstediğiniz zaman yeni bir şifre.`],
+        [`Akıllı kilit, kamera ve enerji sayacı`, `Kendi kendine giriş için akıllı kilit, sadece kendi arazinizi çeken bir giriş kamerası ve her konaklamada ne kadar enerji harcandığını gösteren bir sayaç.`],
+        [`Uzaktan yönetim`, `Bir modem çevrimdışı olduğunda görüyor ve genellikle bir sonraki misafir gelmeden uzaktan çözüyoruz.`],
+      ],
+      aanbod: [
+        { titel: `Kendi dağ eviniz veya pansiyonunuz`, noot: `KDV dahil`, items: [
+          [`Wifi ölçümü`, `€99'dan itibaren`, `Tüm odalarda ve terasta ölçüm, kısa bir raporla.`],
+          [`Dağ evi veya tatil evi başına wifi`, `€249'dan itibaren`, `Ayrı misafir ağlı modem veya mesh; kurulmuş ve test edilmiş. Standart malzeme dahil.`],
+          [`Uzaktan yönetim`, `aylık €10'dan itibaren`, `Birim başına: izleme, güncellemeler ve size uzaktan yardım.`],
+          [`Akıllı kilit, kamera veya enerji sayacı`, `Teklif üzerine`, `Birlikte veya ayrı ayrı, aynı uygulamaya bağlı.`],
+        ] },
+        { titel: `Park veya kamp alanı`, noot: `KDV hariç`, items: [
+          [`Parkınız için ağ planı`, `Teklif üzerine`, `Tüm alanın ölçümü ve aşamalı bir plan; böylece her şeyi aynı anda yapmak zorunda kalmazsınız.`],
+          [`Binalar arası bağlantılar ve dış mekân wifi`, `Teklif üzerine`, `Mümkün olan yerlerde kazı yapmadan binalar arasında ve alan genelinde wifi.`],
+          [`Birim başına yönetim`, `Teklif üzerine`, `Dağ evi veya kamp yeri başına aylık tek bir tutar; izleme ve güncellemelerle.`],
+        ] },
+      ],
+      goedH2: `Kiralamada wifi neden önemli`,
+      goed: [
+        [`Misafirler wifi'ye göre seçiyor`, `İnternet sağlayıcısı Delta'nın araştırmasında tatil parkı misafirlerinin %82'si rezervasyon yaparken iyi wifi'yi önemli buldu. %33'ü wifi hayal kırıklığı yaratırsa bir daha gelmeyeceğini söyledi.`],
+        [`Ermelo ve çevresi`, `Ermelo belediyesinde yaklaşık seksen tatil parkı var. Büyük zincirlerin kendi sözleşmeleri vardır. Bağımsız parklar ve özel mülk sahipleri için yakındaki yerel bir firmayız.`],
+        [`Misafirlerin mahremiyeti`, `Bir kamera sadece kendi arazinizi çekebilir ve misafirler orada olduğunu bilmelidir. Kiralanan bir alanın içine kamera konmaz. Airbnb de buna izin vermez.`],
+        [`Yüksek sezonda kesinti`, `Cumartesi günü çöken bir modem size kötü bir yoruma mal olur. Uzaktan yönetimle bunu hızla fark ederiz.`],
+      ],
+      aanpak: [
+        [`Ölçme`, `Her birimde ve terasta kapsama.`],
+        [`Plan ve teklif`, `Birim başına sabit fiyat. Bir park için aşamalı.`],
+        [`Kurulum`, `Yüksek sezon dışında veya iki misafir arasında.`],
+        [`Yönetim`, `Uzaktan; bir şey çevrimdışı olduğunda bildirimle.`],
+      ],
+      faq: [
+        [`Dağ evi başına internet ne kadar hızlı olmalı?`, `Video izleyen ve görüntülü görüşen birkaç misafir için normal bir fiber veya kablo bağlantısı fazlasıyla yeterlidir. Sorun neredeyse her zaman abonelik hızında değil, içerideki wifi'dedir.`],
+        [`Dağ evimin kendi bağlantısı yok. Yine de olur mu?`, `Çoğu zaman evet. Başka bir binadan kablosuz bağlantıyla veya sinyal iyiyse 4G ya da 5G modemle. Önce bunu ölçüyoruz.`],
+        [`Misafirler kendi cihazlarıma erişebilir mi?`, `Hayır. Misafir ağı kendi ağınızdan, kameralarınızdan ve akıllı kilidinizden ayrıdır.`],
+        [`Tatil evime kamera takabilir miyim?`, `Evet; dışarıda, girişte, kendi arazinize yönelik ve açık bir tabelayla. İçeride olmaz. Doğru ayarlamanıza yardımcı oluyoruz.`],
+      ],
+      verwant: [`netwerk`, `camera`, `slim`],
     },
 
     // ---------------------------------------------------------------- E-posta ve alan adları

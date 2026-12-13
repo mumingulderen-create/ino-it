@@ -59,6 +59,9 @@ module.exports = {
         [`web`, `Website, webshop or app`],
         [`beheer`, `IT management or subscription`],
         [`reclame`, `Ad blocking`],
+        [`energie`, `Energy check`],
+        [`reserve`, `Backup internet`],
+        [`verhuur`, `Holiday rental wifi`],
         [`anders`, `Something else`],
       ],
       vraag: `Your question`,
@@ -266,6 +269,62 @@ module.exports = {
       verwant: [`camera`, `slim`, `beheer`],
     },
 
+    // ---------------------------------------------------------------- Backup internet
+    {
+      key: `reserve`,
+      slug: `backup-internet`,
+      naam: `Backup internet`,
+      kort: `Keep taking card payments and working when your internet goes down.`,
+      punten: [`Switches to 4G or 5G by itself during an outage`, `SIM card from a different provider than your fixed line`, `Backup power for modem, router and card terminal`, `A notification when the backup kicks in`, `For shops, hospitality, practices and home offices`],
+      titel: `Backup internet via 4G and 5G for shops, hospitality and home offices`,
+      meta: `If your internet goes down, your router switches to 4G or 5G from a different provider by itself. With backup power for your card terminal and till. In the Harderwijk and Utrecht regions.`,
+      h1: `Your internet goes down.`,
+      h1span: `You keep taking card payments.`,
+      intro: `During an outage, your card terminal, till, phone and email all stop at once. With a router that switches to 4G or 5G by itself, and a small backup power supply, you barely notice. We choose a SIM card from a different provider than your fixed line, so the backup doesn't depend on the same network.`,
+      kortRijen: [[`Backup internet for a home office`, `from €149`], [`Backup internet for business`, `from €295`], [`Management and monitoring`, `from €15/month`]],
+      kortChecks: [`Backup on a different network than your fixed line`, `Tested at handover, with the cable unplugged`, `You hear about it when the backup kicks in`],
+      watH2: `What we set up`,
+      wat: [
+        [`A router that switches over by itself`, `If your fixed line drops, traffic goes over 4G or 5G. Usually within a minute. When the line is back, the router switches back by itself.`],
+        [`A SIM card from a different provider`, `If your fixed line and your backup come from the same provider, they can fail together. In August 2026, the backup service of Ziggo Zakelijk did not work for some customers for more than a month. We deliberately choose a different network.`],
+        [`Backup power`, `A small backup power supply (UPS) keeps the fibre box, modem, router and card terminal running during a short power cut or a tripped circuit.`],
+        [`Card terminal and till on a cable`, `A card terminal on wifi is a well-known source of problems. Where possible, we run a network cable to the card terminal and till.`],
+        [`A notification when it switches`, `You get a message when the backup kicks in, and we see it too. So you know something is wrong with your fixed line before your customers notice.`],
+        [`For home workers too`, `A lighter version for home. Your laptop and video calls keep working when the internet in your area goes down.`],
+      ],
+      aanbod: [
+        { titel: `Business`, noot: `Excluding VAT`, items: [
+          [`Backup internet for a shop or office`, `from €295`, `Setup, testing and explanation. Router, SIM card and backup power on quote.`],
+          [`Backup power for network and card terminal`, `On quote`, `A UPS that suits your equipment, with a test of how long it lasts.`],
+          [`Management and monitoring`, `from €15/month`, `Updates, monitoring of the backup line and a notification when it switches. The SIM card subscription is separate.`],
+        ] },
+        { titel: `Home`, noot: `Including VAT`, items: [
+          [`Backup internet for your home office`, `from €149`, `Setting up, connecting and testing a 4G or 5G router. Equipment on quote.`],
+          [`Backup power for modem and router`, `On quote`, `So your wifi and your backup keep working during a short power cut.`],
+        ] },
+      ],
+      goedH2: `What you should know about outages`,
+      goed: [
+        [`Big outages happen`, `On 1 August 2025, Odido had a nationwide outage of mobile and fixed internet. On 10 October 2026, KPN's network was down for hours. In August 2026, about 2,000 business customers of Ziggo had an outage lasting days.`],
+        [`Choose a different network`, `If one provider loses both fixed and mobile internet, a backup from that same provider won't help. A SIM card on another network makes you truly independent.`],
+        [`Everything in your name`, `You take out the SIM card subscription yourself, in your own name. We advise which network has the best coverage where you are.`],
+        [`What it doesn't solve`, `If the power in the whole street is out for hours, a small UPS won't last. And 4G can be weak indoors. That's why we measure coverage first.`],
+      ],
+      aanpak: [
+        [`Measure coverage`, `How good is 4G and 5G from each provider at your location, indoors too?`],
+        [`Plan and quote`, `Router, SIM card and backup power that match what needs to keep working.`],
+        [`Set up and test`, `We unplug your fixed line and check that card payments, till and phone keep working.`],
+        [`Monitor`, `If you like, we keep an eye on the backup line and test it every quarter.`],
+      ],
+      faq: [
+        [`What does the SIM card cost?`, `That depends on the provider and how much data you need. For just card payments and the till, little data is enough. We advise, you take out the subscription in your own name.`],
+        [`Will my card terminal work over the backup?`, `Usually, if it works over the internet and not over an old phone line. We check that beforehand. If your terminal still uses an analogue line, we first advise you on replacing it.`],
+        [`How quickly does the router switch over?`, `Usually within a minute. A video call in progress may stutter briefly, but card payments, email and internet calls carry on.`],
+        [`Do I need this at home?`, `If you often work from home, or have an alarm or cameras at home that always need to be online, it can be worth it. For just streaming and browsing, your phone as a hotspot is often enough.`],
+      ],
+      verwant: [`netwerk`, `beheer`, `camera`],
+    },
+
     // ---------------------------------------------------------------- Cameras and doorbells
     {
       key: `camera`,
@@ -380,6 +439,63 @@ module.exports = {
         [`Can I earn money with my EV charger?`, `Since 2026 you can, through so-called ERE certificates, if your charger has a built-in kWh meter. The Dutch government estimates about €300 gross for 3,000 kWh a year. We'll recommend a charger that supports it.`],
       ],
       verwant: [`netwerk`, `camera`, `pc`],
+    },
+
+    // ---------------------------------------------------------------- Energy check
+    {
+      key: `energie`,
+      slug: `energy-check`,
+      naam: `Energy check`,
+      kort: `Solar panels, charger and battery back online.`,
+      punten: [`Inverter, smart meter and charger back online`, `Cable or outdoor wifi to the attic, garage or driveway`, `Honest advice on a home battery quote`, `Ready for the end of net metering`, `Electrics and wifi from one company`],
+      titel: `Energy check: inverter, charger and home battery online in Harderwijk and Utrecht`,
+      meta: `Inverter offline after a new router or fibre? We get your solar panels, smart meter, charger and battery back online and give honest advice on a home battery. Harderwijk and Utrecht regions.`,
+      h1: `Your solar panels back online.`,
+      h1span: `And honest advice on a battery.`,
+      intro: `After a new router or a switch to fibre, the inverter is often offline. Then you no longer see what your panels produce, and smart charging and energy management stop working. We get everything back online, make sure the connection reaches the attic or garage, and look at that battery quote with you.`,
+      kortRijen: [[`Energy check at home`, `from €129`], [`Cable to attic or garage`, `from €149`], [`Second opinion on a battery quote`, `Included`]],
+      kortChecks: [`Electrician and IT in one visit`, `Honest advice, even if the answer is no`, `Also if someone else installed your panels`],
+      watH2: `What we do in the energy check`,
+      wat: [
+        [`Inverter back online`, `Many inverters only work on 2.4 GHz and lose their connection after a new router, a switch to fibre or an update. We reconnect it and get your app working again.`],
+        [`A stable connection up to the attic`, `Is the inverter or charger far from your router? Then we run a network cable or install an access point that can handle the conditions. A cable is always the most stable.`],
+        [`Smart meter and P1 meter`, `With a P1 meter on your smart meter, you see what you use and feed back. That measurement is needed for energy management and smart charging.`],
+        [`Charger, heat pump and battery`, `We check that they are online, use the right times and tariffs, and work together. A battery with a dynamic contract mainly pays off if it charges at cheap moments by itself.`],
+        [`A second opinion on your battery quote`, `Is the capacity right, does it suit your fuse box and connection, and what does it really give you? We calculate it with your own usage. Even if the answer is: don't do it now.`],
+        [`Fuse box and safety`, `As electricians, we check straight away whether your fuse box can handle a charger, heat pump or battery.`],
+      ],
+      aanbod: [
+        { titel: `Home`, noot: `Including VAT`, items: [
+          [`Energy check at home`, `from €129`, `Checking inverter, smart meter, charger, heat pump and battery and getting them back online, with a short report.`],
+          [`Cable to attic or garage`, `from €149`, `A wired connection for inverter or charger, including materials. With an access point from €219. Long or difficult routes on quote.`],
+          [`Second opinion on a battery quote`, `Included`, `Part of the energy check. We calculate with your own usage.`],
+          [`Monitoring`, `from €9.95/month`, `In the regular helper plan. If your inverter goes offline, we fix it remotely where possible.`],
+        ] },
+        { titel: `Business`, noot: `Excluding VAT`, items: [
+          [`Keeping solar panels and charge points online`, `On quote`, `For your premises and car park: a wired connection, a separate network and monitoring.`],
+          [`Charging and battery within your connection`, `On quote`, `Flattening peaks with smart charging and a battery, without a heavier grid connection.`],
+        ] },
+      ],
+      goedH2: `Why this matters now`,
+      goed: [
+        [`1 January 2027: end of net metering`, `Electricity you feed back will no longer be offset against what you use. Using it yourself becomes more important, and that only works if your devices are online and work together.`],
+        [`Many people are buying a battery now`, `More than 4 in 10 buyers of solar panels add a home battery straight away. Such a battery easily costs €4,000 to €6,000. A second opinion is no luxury.`],
+        [`Scammers call about energy`, `Reports to the Fraudehelpdesk about home batteries, solar panels and net metering rose from 252 to 1,091 in the first half of 2026. Almost always it started with a phone call. We never call unsolicited.`],
+        [`Switching to fibre`, `When you switch, you get a new modem, often with a new wifi name. Everything connected to the old wifi has to be reconnected. The inverter is often forgotten.`],
+      ],
+      aanpak: [
+        [`Short conversation`, `Which devices do you have, and what isn't working?`],
+        [`Visit`, `We check the fuse box, inverter, charger and wifi.`],
+        [`Back online`, `Reconnecting, and a cable or access point where needed.`],
+        [`Report`, `What we did, what is set up well and what we advise. No sales pitch.`],
+      ],
+      faq: [
+        [`My inverter is offline. Am I still producing power?`, `Usually, yes. The panels keep generating electricity, but you no longer see the output and energy management doesn't work.`],
+        [`Do you also work on panels someone else installed?`, `Yes, on the connection and the settings. We don't change anything on the panels or the inverter itself. Your installer remains responsible for the warranty.`],
+        [`Do you also sell batteries?`, `Our advice is separate from any sale. If you want a battery afterwards, we discuss who is best placed to install it.`],
+        [`What does an energy check cost?`, `From €129 including VAT. If a cable or access point is needed, you hear the price beforehand.`],
+      ],
+      verwant: [`slim`, `netwerk`, `beheer`],
     },
 
     // ---------------------------------------------------------------- PC and workspace
@@ -498,6 +614,64 @@ module.exports = {
         [`Do I need a subscription?`, `No. The software is free and open source. If you want us to keep the updates and filter lists up to date, that's possible with the regular helper.`],
       ],
       verwant: [`netwerk`, `pc`, `beheer`],
+    },
+
+    // ---------------------------------------------------------------- Holiday rental wifi
+    {
+      key: `verhuur`,
+      slug: `holiday-rental-wifi`,
+      naam: `Holiday rental wifi`,
+      kort: `Good wifi for your guests, in every chalet.`,
+      punten: [`For chalets, B&Bs and small holiday parks`, `Guest network, separate from your own network`, `Coverage up to the terrace`, `Remote management per property`, `Smart lock, entrance camera and energy meter too`],
+      titel: `Wifi for chalets, B&Bs and holiday parks in the Harderwijk region`,
+      meta: `Good, secure wifi for guests in your chalet, B&B or small holiday park. With a separate guest network and remote management. Ermelo, Harderwijk, Putten, Nunspeet, Elburg, Zeewolde and Utrecht.`,
+      h1: `Wifi your guests will love.`,
+      h1span: `In every chalet, up to the terrace.`,
+      intro: `Guests expect wifi that simply works: for streaming, video calls and a bit of work. A router at the back of a cupboard, or a chalet far from the connection, leads to bad reviews. We set up a reliable guest network per property and keep an eye on it remotely.`,
+      kortRijen: [[`Wifi survey of your property or park`, `from €99`], [`Wifi per chalet or holiday home`, `from €249`], [`Remote management`, `from €10/month per property`]],
+      kortChecks: [`Guest network separate from your own network and cameras`, `Measurement report per property`, `Local, with short lines in the Harderwijk region`],
+      watH2: `What we arrange per property`,
+      wat: [
+        [`Measuring where coverage stops`, `We measure in every chalet, every room and on the terrace. You get a short report on what can be improved.`],
+        [`Router or mesh per property`, `A good router or mesh set, in the right place. Where possible with a cable between the points, because that is the most stable.`],
+        [`Outdoors and between buildings`, `A weatherproof access point for the terrace or garden, or a wireless link to a chalet further away.`],
+        [`A separate guest network`, `Guests can't reach your devices, cameras or till, nor each other. A new password whenever you want.`],
+        [`Smart lock, camera and energy meter`, `A smart lock for self check-in, a camera at the entrance that only films your own property, and a meter that shows what each stay uses.`],
+        [`Remote management`, `We see it when a router goes offline, and usually fix it remotely before the next guest arrives.`],
+      ],
+      aanbod: [
+        { titel: `Your own chalet or B&B`, noot: `Including VAT`, items: [
+          [`Wifi survey`, `from €99`, `Measuring in all rooms and on the terrace, with a short report.`],
+          [`Wifi per chalet or holiday home`, `from €249`, `Router or mesh with a separate guest network, installed and tested. Standard materials included.`],
+          [`Remote management`, `from €10/month`, `Per property: monitoring, updates and remote help for you.`],
+          [`Smart lock, camera or energy meter`, `On quote`, `Together or separately, linked to the same app.`],
+        ] },
+        { titel: `Park or campsite`, noot: `Excluding VAT`, items: [
+          [`Network plan for your park`, `On quote`, `A survey of the whole site and a plan in phases, so you don't have to do everything at once.`],
+          [`Links between buildings and outdoor wifi`, `On quote`, `Wifi between buildings and across the site, without digging where possible.`],
+          [`Management per property`, `On quote`, `One monthly amount per chalet or pitch, with monitoring and updates.`],
+        ] },
+      ],
+      goedH2: `Why wifi matters for rentals`,
+      goed: [
+        [`Guests choose on wifi`, `In research by internet provider Delta, 82% of guests at holiday parks found good wifi important when booking. 33% said they would not come back if the wifi was disappointing.`],
+        [`Ermelo and surroundings`, `The municipality of Ermelo has about eighty holiday parks. Large chains have their own contracts. For independent parks and private owners, we are a local company close by.`],
+        [`Guest privacy`, `A camera may only film your own property, and guests must know it is there. A camera doesn't belong inside a rented space. Airbnb doesn't allow that either.`],
+        [`Outages in high season`, `A router that fails on a Saturday costs you a bad review. With remote management, we spot it quickly.`],
+      ],
+      aanpak: [
+        [`Measure`, `Coverage in every property and on the terrace.`],
+        [`Plan and quote`, `A fixed price per property. For a park, in phases.`],
+        [`Install`, `Outside high season, or between two guests.`],
+        [`Manage`, `Remotely, with a notification when something goes offline.`],
+      ],
+      faq: [
+        [`How fast does the internet per chalet need to be?`, `For a few guests streaming and video calling, a normal fibre or cable connection is plenty. The problem is almost always the wifi indoors, not the speed of the subscription.`],
+        [`My chalet has no connection of its own. Is it still possible?`, `Often, yes. With a wireless link from another building, or with a 4G or 5G router if coverage is good. We measure that first.`],
+        [`Can guests reach my own devices?`, `No. The guest network is separate from your own network, your cameras and your smart lock.`],
+        [`May I put a camera at my holiday home?`, `Yes, outside at the entrance, aimed at your own property and with a clear sign. Not inside. We help you set it up properly.`],
+      ],
+      verwant: [`netwerk`, `camera`, `slim`],
     },
 
     // ---------------------------------------------------------------- Email and domains

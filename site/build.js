@@ -41,6 +41,9 @@ const ICOON = {
   web: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/>',
   beheer: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
   reclame: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8M8 14.5l1.6-5 1.6 5M8.5 13h2.2M13.5 9.5v5h1.2a2.5 2.5 0 0 0 0-5z"/>',
+  reserve: '<path d="M12 11v10M8.5 21h7M9.2 7.7a4 4 0 0 1 5.6 0M6.4 4.9a8 8 0 0 1 11.2 0"/><circle cx="12" cy="10.5" r="1"/>',
+  energie: '<path d="M5 4h14l2 9H3zM4 8.5h16M10 4l-.7 9M14 4l.7 9M12 13v4M8 21h8M13.5 15.5l-2 3h2l-2 3"/>',
+  verhuur: '<path d="M12 3L3 20h18zM10 20l2-4 2 4M17.5 6.5a3 3 0 0 1 3 3M17.5 3.5a6 6 0 0 1 6 6"/>',
 };
 const icoon = (key) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICOON[key]}</svg>`;
 

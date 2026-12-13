@@ -60,6 +60,9 @@ module.exports = {
         [`web`, `Website, webshop of app`],
         [`beheer`, `Beheer of abonnement`],
         [`reclame`, `Reclame blokkeren`],
+        [`energie`, `Energiecheck`],
+        [`reserve`, `Reserve-internet`],
+        [`verhuur`, `Wifi voor vakantieverhuur`],
         [`anders`, `Iets anders`],
       ],
       vraag: `Je vraag`,
@@ -267,6 +270,62 @@ module.exports = {
       verwant: [`camera`, `slim`, `beheer`],
     },
 
+    // ---------------------------------------------------------------- Reserve-internet
+    {
+      key: `reserve`,
+      slug: `reserve-internet`,
+      naam: `Reserve-internet`,
+      kort: `Blijf pinnen en werken als je internet uitvalt.`,
+      punten: [`Schakelt bij uitval vanzelf over op 4G of 5G`, `Simkaart van een andere provider dan je vaste lijn`, `Noodstroom voor modem, router en pin`, `Melding als de reserve aanspringt`, `Voor winkel, horeca, praktijk en thuiswerk`],
+      titel: `Reserve-internet via 4G en 5G voor winkel, horeca en thuiswerk`,
+      meta: `Valt je internet uit, dan schakelt je router vanzelf over op 4G of 5G van een andere provider. Met noodstroom voor pin en kassa. In de regio Harderwijk en Utrecht.`,
+      h1: `Je internet valt uit.`,
+      h1span: `Jij blijft gewoon pinnen.`,
+      intro: `Bij een storing liggen pin, kassa, telefoon en mail tegelijk stil. Met een router die vanzelf overschakelt naar 4G of 5G, en een kleine noodstroomvoeding, merk je er bijna niets van. We kiezen een simkaart van een andere provider dan je vaste lijn, zodat de reserve niet aan hetzelfde netwerk hangt.`,
+      kortRijen: [[`Reserve-internet thuiswerkplek`, `vanaf € 149`], [`Reserve-internet zakelijk`, `vanaf € 295`], [`Beheer en bewaking`, `vanaf € 15 p/m`]],
+      kortChecks: [`Reserve via een ander netwerk dan je vaste lijn`, `Getest bij oplevering, met de stekker eruit`, `Je hoort het als de reserve aanspringt`],
+      watH2: `Wat we inrichten`,
+      wat: [
+        [`Een router die vanzelf overschakelt`, `Valt je vaste lijn weg, dan gaat het verkeer via 4G of 5G. Meestal binnen een minuut. Is de lijn terug, dan schakelt de router vanzelf terug.`],
+        [`Een simkaart van een andere provider`, `Hebben je vaste lijn en je reserve dezelfde provider, dan kunnen ze samen uitvallen. In augustus 2026 werkte de reservedienst van Ziggo Zakelijk bij een deel van de klanten ruim een maand niet. Wij kiezen bewust een ander netwerk.`],
+        [`Noodstroom`, `Een kleine noodstroomvoeding houdt glasvezelkastje, modem, router en pinautomaat aan bij een korte stroomstoring of een groep die eruit springt.`],
+        [`Pin en kassa aan de kabel`, `Een pinautomaat via wifi is een bekende bron van storingen. Waar het kan, leggen we een netwerkkabel naar pin en kassa.`],
+        [`Een melding bij overschakelen`, `Je krijgt bericht als de reserve aanspringt, en wij zien het ook. Zo weet je dat er iets met je vaste lijn is, voordat je klanten het merken.`],
+        [`Ook voor thuiswerkers`, `Een lichtere versie voor thuis. Je laptop en je videogesprekken blijven werken als het internet in je wijk uitvalt.`],
+      ],
+      aanbod: [
+        { titel: `Zakelijk`, noot: `Exclusief btw`, items: [
+          [`Reserve-internet voor winkel of kantoor`, `vanaf € 295`, `Inrichten, testen en uitleg. Router, simkaart en noodstroom op offerte.`],
+          [`Noodstroom voor netwerk en pin`, `Op offerte`, `Een noodstroomvoeding die past bij je apparatuur, met een test hoe lang hij het volhoudt.`],
+          [`Beheer en bewaking`, `vanaf € 15 p/m`, `Updates, bewaking van de reservelijn en een melding bij overschakelen. Het abonnement voor de simkaart komt apart.`],
+        ] },
+        { titel: `Thuis`, noot: `Inclusief btw`, items: [
+          [`Reserve-internet voor je thuiswerkplek`, `vanaf € 149`, `Router met 4G of 5G inrichten, koppelen en testen. Apparatuur op offerte.`],
+          [`Noodstroom voor modem en router`, `Op offerte`, `Zodat je wifi en je reserve blijven werken bij een korte stroomstoring.`],
+        ] },
+      ],
+      goedH2: `Wat je moet weten over storingen`,
+      goed: [
+        [`Grote storingen komen voor`, `Op 1 augustus 2025 had Odido een landelijke storing in mobiel en vast internet. Op 10 oktober 2026 lag het netwerk van KPN urenlang plat. In augustus 2026 hadden ongeveer 2.000 zakelijke klanten van Ziggo dagen storing.`],
+        [`Kies een ander netwerk`, `Valt bij één provider zowel vast als mobiel internet uit, dan helpt een reserve van diezelfde provider niet. Een simkaart van een ander netwerk maakt je echt onafhankelijk.`],
+        [`Alles op jouw naam`, `Het abonnement voor de simkaart sluit je zelf af, op je eigen naam. Wij adviseren welk netwerk op jouw plek het beste bereik heeft.`],
+        [`Wat het niet oplost`, `Valt de stroom in de hele straat urenlang uit, dan houdt een kleine noodstroomvoeding het niet vol. En binnen kan 4G zwak zijn. Daarom meten we eerst het bereik.`],
+      ],
+      aanpak: [
+        [`Bereik meten`, `Hoe goed is 4G en 5G van elke provider op jouw plek, ook binnen?`],
+        [`Plan en offerte`, `Router, simkaart en noodstroom die passen bij wat moet blijven werken.`],
+        [`Inrichten en testen`, `We halen de stekker van je vaste lijn eruit en kijken of pin, kassa en telefoon blijven werken.`],
+        [`Bewaken`, `Als je wilt, houden wij de reservelijn in de gaten en testen we hem elk kwartaal.`],
+      ],
+      faq: [
+        [`Wat kost de simkaart?`, `Dat hangt af van de provider en hoeveel data je nodig hebt. Voor alleen pin en kassa is weinig data genoeg. Wij adviseren, jij sluit het abonnement af op je eigen naam.`],
+        [`Werkt mijn pinautomaat via de reserve?`, `Meestal wel, als hij via internet werkt en niet via een oude telefoonlijn. Dat controleren we vooraf. Werkt je pinautomaat nog via een analoge lijn, dan adviseren we je eerst over vervangen.`],
+        [`Hoe snel schakelt de router over?`, `Meestal binnen een minuut. Een lopend videogesprek kan even haperen, maar pinnen, mail en bellen via internet gaan daarna gewoon door.`],
+        [`Heb ik dit thuis ook nodig?`, `Als je vaak thuiswerkt, of thuis een alarm of camera's hebt die altijd online moeten zijn, kan het de moeite waard zijn. Voor alleen streamen en surfen is je telefoon als hotspot vaak genoeg.`],
+      ],
+      verwant: [`netwerk`, `beheer`, `camera`],
+    },
+
     // ---------------------------------------------------------------- Camera's en deurbellen
     {
       key: `camera`,
@@ -381,6 +440,63 @@ module.exports = {
         [`Kan ik geld verdienen met mijn laadpaal?`, `Sinds 2026 kan dat via zogeheten ERE-certificaten, als je laadpaal een ingebouwde kWh-meter heeft. De Rijksoverheid rekent bij 3.000 kWh per jaar met ongeveer € 300 bruto. We adviseren je een laadpaal die dat kan.`],
       ],
       verwant: [`netwerk`, `camera`, `pc`],
+    },
+
+    // ---------------------------------------------------------------- Energiecheck
+    {
+      key: `energie`,
+      slug: `energiecheck`,
+      naam: `Energiecheck`,
+      kort: `Zonnepanelen, laadpaal en batterij weer online.`,
+      punten: [`Omvormer, slimme meter en laadpaal weer online`, `Kabel of buiten-wifi naar zolder, garage of oprit`, `Eerlijk advies over een thuisbatterij-offerte`, `Klaar voor het einde van salderen`, `Elektra en wifi door één partij`],
+      titel: `Energiecheck: omvormer, laadpaal en thuisbatterij online in Harderwijk en Utrecht`,
+      meta: `Omvormer offline na een nieuwe router of glasvezel? Wij zetten zonnepanelen, slimme meter, laadpaal en batterij weer online en geven eerlijk advies over een thuisbatterij. Regio Harderwijk en Utrecht.`,
+      h1: `Je zonnepanelen weer online.`,
+      h1span: `En eerlijk advies over een batterij.`,
+      intro: `Na een nieuwe router of de overstap naar glasvezel staat de omvormer vaak offline. Dan zie je niet meer wat je panelen opbrengen, en werken slim laden en energiesturing niet. Wij zetten alles weer online, zorgen voor een stabiele verbinding tot op zolder of in de garage, en kijken met je naar die batterij-offerte.`,
+      kortRijen: [[`Energiecheck aan huis`, `vanaf € 129`], [`Kabel naar zolder of garage`, `vanaf € 149`], [`Tweede mening over een batterij-offerte`, `Inbegrepen`]],
+      kortChecks: [`Elektricien en IT in één bezoek`, `Eerlijk advies, ook als het antwoord nee is`, `Ook als een ander je panelen plaatste`],
+      watH2: `Wat we bij de energiecheck doen`,
+      wat: [
+        [`Omvormer weer online`, `Veel omvormers werken alleen op 2,4 GHz en verliezen de verbinding na een nieuwe router, een overstap naar glasvezel of een update. Wij koppelen hem opnieuw en zetten je app weer aan de praat.`],
+        [`Een stabiele verbinding tot op zolder`, `Hangt de omvormer of laadpaal ver van je router? Dan leggen we een netwerkkabel of plaatsen we een access point dat ertegen kan. Een kabel is altijd het stabielst.`],
+        [`Slimme meter en P1-meter`, `Met een P1-meter op je slimme meter zie je wat je verbruikt en teruglevert. Die meting is nodig voor energiesturing en slim laden.`],
+        [`Laadpaal, warmtepomp en batterij`, `We kijken of ze online zijn, de juiste tijden en tarieven gebruiken en met elkaar samenwerken. Een batterij met een dynamisch contract loont vooral als hij vanzelf op goedkope momenten laadt.`],
+        [`Een tweede mening over je batterij-offerte`, `Klopt de capaciteit, past hij bij je groepenkast en je aansluiting, en wat levert hij jou echt op? We rekenen het door met je eigen verbruik. Ook als het antwoord is: nu niet doen.`],
+        [`Groepenkast en veiligheid`, `Als elektricien kijken we meteen of je groepenkast een laadpaal, warmtepomp of batterij aankan.`],
+      ],
+      aanbod: [
+        { titel: `Thuis`, noot: `Inclusief btw`, items: [
+          [`Energiecheck aan huis`, `vanaf € 129`, `Omvormer, slimme meter, laadpaal, warmtepomp en batterij nalopen en weer online zetten, met een kort verslag.`],
+          [`Kabel naar zolder of garage`, `vanaf € 149`, `Een vaste verbinding voor omvormer of laadpaal, inclusief materiaal. Met een access point erbij vanaf € 219. Lange of lastige routes op offerte.`],
+          [`Tweede mening over een batterij-offerte`, `Inbegrepen`, `Hoort bij de energiecheck. We rekenen met je eigen verbruik.`],
+          [`Bewaking`, `vanaf € 9,95 p/m`, `In de vaste helper. Gaat je omvormer offline, dan lossen we het op afstand op als dat kan.`],
+        ] },
+        { titel: `Zakelijk`, noot: `Exclusief btw`, items: [
+          [`Zonnepanelen en laadpunten online houden`, `Op offerte`, `Voor je bedrijfspand en parkeerplaats: een vaste verbinding, een apart netwerk en bewaking.`],
+          [`Laden en batterij binnen je aansluiting`, `Op offerte`, `Pieken afvlakken met slim laden en een batterij, zonder zwaardere aansluiting.`],
+        ] },
+      ],
+      goedH2: `Waarom dit nu speelt`,
+      goed: [
+        [`1 januari 2027: einde salderen`, `Stroom die je teruglevert, wordt dan niet meer verrekend met wat je gebruikt. Zelf verbruiken wordt belangrijker, en dat lukt alleen als je apparaten online zijn en goed samenwerken.`],
+        [`Veel mensen kopen nu een batterij`, `Ruim 4 op de 10 kopers van zonnepanelen nemen er meteen een thuisbatterij bij. Zo'n batterij kost al snel € 4.000 tot € 6.000. Een tweede mening is dan geen overbodige luxe.`],
+        [`Oplichters bellen over energie`, `Meldingen bij de Fraudehelpdesk over thuisbatterijen, zonnepanelen en salderen gingen in de eerste helft van 2026 van 252 naar 1.091. Bijna altijd begon het met een telefoontje. Wij bellen nooit ongevraagd.`],
+        [`De overstap naar glasvezel`, `Bij een overstap krijg je een nieuw modem, vaak met een nieuwe wifi-naam. Alles wat aan de oude wifi hing, moet opnieuw worden gekoppeld. De omvormer wordt vaak vergeten.`],
+      ],
+      aanpak: [
+        [`Kort gesprek`, `Welke apparaten heb je, en wat werkt er niet?`],
+        [`Bezoek`, `We lopen meterkast, omvormer, laadpaal en wifi na.`],
+        [`Online zetten`, `Opnieuw koppelen, en waar nodig een kabel of access point.`],
+        [`Verslag`, `Wat we deden, wat goed staat en wat we adviseren. Zonder verkooppraatje.`],
+      ],
+      faq: [
+        [`Mijn omvormer is offline. Lever ik nog wel stroom?`, `Meestal wel. De panelen blijven stroom maken, maar je ziet de opbrengst niet meer en energiesturing werkt niet.`],
+        [`Werken jullie ook aan panelen die een ander heeft geplaatst?`, `Ja, aan de verbinding en de instellingen. Aan de panelen en de omvormer zelf veranderen we niets. Voor de garantie blijft je installateur verantwoordelijk.`],
+        [`Verkopen jullie ook batterijen?`, `Ons advies staat los van een verkoop. Wil je daarna een batterij, dan bespreken we wie hem het beste kan plaatsen.`],
+        [`Wat kost een energiecheck?`, `Vanaf € 129 inclusief btw. Is er een kabel of access point nodig, dan hoor je de prijs vooraf.`],
+      ],
+      verwant: [`slim`, `netwerk`, `beheer`],
     },
 
     // ---------------------------------------------------------------- Pc en werkplek
@@ -499,6 +615,64 @@ module.exports = {
         [`Heb ik een abonnement nodig?`, `Nee. De software is gratis en open source. Wil je dat wij updates en filterlijsten bijhouden, dan kan dat met de vaste helper.`],
       ],
       verwant: [`netwerk`, `pc`, `beheer`],
+    },
+
+    // ---------------------------------------------------------------- Wifi voor vakantieverhuur
+    {
+      key: `verhuur`,
+      slug: `wifi-vakantieverhuur`,
+      naam: `Wifi voor vakantieverhuur`,
+      kort: `Goede wifi voor je gasten, in elk chalet.`,
+      punten: [`Voor chalets, B&B's en kleine vakantieparken`, `Gastennetwerk, los van je eigen netwerk`, `Bereik tot op het terras`, `Beheer op afstand per object`, `Ook slim slot, camera bij de entree en energiemeter`],
+      titel: `Wifi voor chalets, B&B's en vakantieparken in de regio Harderwijk`,
+      meta: `Goede en veilige wifi voor gasten in je chalet, B&B of kleine vakantiepark. Met een apart gastennetwerk en beheer op afstand. Ermelo, Harderwijk, Putten, Nunspeet, Elburg, Zeewolde en Utrecht.`,
+      h1: `Wifi waar je gasten blij van worden.`,
+      h1span: `In elk chalet, tot op het terras.`,
+      intro: `Gasten verwachten wifi die gewoon werkt: om te streamen, te videobellen en even te werken. Een router achter in de kast of een chalet ver van de verbinding levert slechte reviews op. Wij leggen per object een betrouwbaar gastennetwerk aan en houden het op afstand in de gaten.`,
+      kortRijen: [[`Wifi-scan van je object of park`, `vanaf € 99`], [`Wifi per chalet of vakantiewoning`, `vanaf € 249`], [`Beheer op afstand`, `vanaf € 10 p/m per object`]],
+      kortChecks: [`Gastennetwerk los van je eigen netwerk en camera's`, `Meetrapport per object`, `Lokaal, met korte lijnen in de regio Harderwijk`],
+      watH2: `Wat we per object regelen`,
+      wat: [
+        [`Meten waar het bereik stopt`, `We meten in elk chalet, elke kamer en op het terras. Je krijgt een kort rapport met wat er beter kan.`],
+        [`Router of mesh per object`, `Een goede router of mesh-set, op de juiste plek. Waar het kan met een kabel tussen de punten, want dat is het stabielst.`],
+        [`Buiten en tussen gebouwen`, `Een buitenbestendig access point voor terras of tuin, of een draadloze verbinding naar een chalet verderop.`],
+        [`Een apart gastennetwerk`, `Gasten kunnen niet bij jouw apparaten, camera's of kassa, en ook niet bij elkaar. Een nieuw wachtwoord wanneer jij wilt.`],
+        [`Slim slot, camera en energiemeter`, `Een slim slot voor zelf inchecken, een camera bij de entree die alleen je eigen terrein filmt, en een meter die laat zien wat er per verblijf wordt verbruikt.`],
+        [`Beheer op afstand`, `Wij zien het als een router offline gaat, en lossen het meestal op afstand op voordat de volgende gast aankomt.`],
+      ],
+      aanbod: [
+        { titel: `Eigen chalet of B&B`, noot: `Inclusief btw`, items: [
+          [`Wifi-scan`, `vanaf € 99`, `Meten in alle ruimtes en op het terras, met een kort rapport.`],
+          [`Wifi per chalet of vakantiewoning`, `vanaf € 249`, `Router of mesh met een apart gastennetwerk, geplaatst en getest. Inclusief standaard materiaal.`],
+          [`Beheer op afstand`, `vanaf € 10 p/m`, `Per object: bewaking, updates en hulp op afstand voor jou.`],
+          [`Slim slot, camera of energiemeter`, `Op offerte`, `Samen of los, gekoppeld aan dezelfde app.`],
+        ] },
+        { titel: `Park of camping`, noot: `Exclusief btw`, items: [
+          [`Netwerkplan voor je park`, `Op offerte`, `Een meting over het hele terrein en een plan in fasen, zodat je niet alles tegelijk hoeft te doen.`],
+          [`Verbindingen tussen gebouwen en buiten-wifi`, `Op offerte`, `Wifi tussen gebouwen en op het terrein, zonder graafwerk waar het kan.`],
+          [`Beheer per object`, `Op offerte`, `Eén bedrag per maand per chalet of plaats, met bewaking en updates.`],
+        ] },
+      ],
+      goedH2: `Waarom wifi telt bij verhuur`,
+      goed: [
+        [`Gasten kiezen op wifi`, `In onderzoek van internetprovider Delta vond 82% van de gasten van bungalowparken goede wifi belangrijk bij het boeken. 33% zei niet terug te komen als de wifi tegenvalt.`],
+        [`Ermelo en omgeving`, `De gemeente Ermelo telt ongeveer tachtig recreatieparken. Grote ketens hebben eigen contracten. Voor zelfstandige parken en particuliere eigenaren zijn wij een lokale partij dichtbij.`],
+        [`Privacy van gasten`, `Een camera mag alleen je eigen terrein filmen, en gasten moeten weten dat hij er hangt. Binnen in een verhuurde ruimte hoort geen camera. Airbnb verbiedt dat ook.`],
+        [`Uitval in het hoogseizoen`, `Een router die op zaterdag uitvalt, kost je een slechte review. Met beheer op afstand zien we het snel.`],
+      ],
+      aanpak: [
+        [`Meten`, `Het bereik in elk object en op het terras.`],
+        [`Plan en offerte`, `Een vaste prijs per object. Voor een park in fasen.`],
+        [`Aanleggen`, `Buiten het hoogseizoen, of tussen twee gasten door.`],
+        [`Beheren`, `Op afstand, met een melding als iets offline gaat.`],
+      ],
+      faq: [
+        [`Hoe snel moet het internet per chalet zijn?`, `Voor een paar gasten die streamen en videobellen is een gewone glasvezel- of kabelaansluiting ruim genoeg. Het probleem zit bijna altijd in de wifi binnen, niet in de snelheid van het abonnement.`],
+        [`Mijn chalet heeft geen eigen aansluiting. Kan het toch?`, `Vaak wel. Met een draadloze verbinding vanaf een ander gebouw, of met een 4G- of 5G-router als het bereik goed is. Dat meten we eerst.`],
+        [`Kunnen gasten bij mijn eigen apparaten?`, `Nee. Het gastennetwerk is gescheiden van je eigen netwerk, je camera's en je slimme slot.`],
+        [`Mag ik een camera bij mijn vakantiehuis hangen?`, `Ja, buiten bij de entree, gericht op je eigen terrein en met een duidelijk bord. Binnen niet. Wij helpen je het goed in te stellen.`],
+      ],
+      verwant: [`netwerk`, `camera`, `slim`],
     },
 
     // ---------------------------------------------------------------- Mail en domeinen
