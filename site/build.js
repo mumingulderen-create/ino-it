@@ -65,9 +65,9 @@ const VLAG = {
   tr: '<svg class="vlag" viewBox="0 0 1200 800" aria-hidden="true"><path fill="#E30A17" d="M0 0h1200v800H0z"/><circle cx="425" cy="400" r="200" fill="#fff"/><circle cx="475" cy="400" r="160" fill="#E30A17"/><path fill="#fff" d="M583.3 400l180.9 58.8-111.8-153.9v190.2l111.8-153.9z"/></svg>',
 };
 
-// Zet het thema vóór de eerste weergave, zodat de pagina niet eerst wit flitst
+// Zet het thema vóór de eerste weergave. Standaard licht; donker alleen als de bezoeker dat zelf koos.
 const THEMA_SCRIPT = "<script>(function(){var t;try{t=localStorage.getItem('ino-thema')}catch(e){}"
-  + "if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';"
+  + "if(t!=='dark')t='light';"
   + "document.documentElement.setAttribute('data-theme',t)})()</script>";
 
 // ---- hulpjes ----

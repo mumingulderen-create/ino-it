@@ -1,9 +1,8 @@
-// Thema: licht of donker. De keuze wordt onthouden; zonder keuze volgt de site het systeem.
+// Thema: standaard licht. Kiest de bezoeker donker, dan wordt die keuze onthouden.
 // (Het eerste zetten gebeurt al in <head>, zodat de pagina niet eerst wit flitst.)
 (function () {
   const html = document.documentElement;
   const knop = document.querySelector('.theme-btn');
-  const gekozen = () => { try { return localStorage.getItem('ino-thema'); } catch (e) { return null; } };
   const zet = (t) => {
     html.setAttribute('data-theme', t);
     if (knop) knop.setAttribute('aria-pressed', String(t === 'dark'));
@@ -14,9 +13,6 @@
     zet(t);
     try { localStorage.setItem('ino-thema', t); } catch (e) { /* opslaan mag mislukken */ }
   });
-  const systeem = window.matchMedia('(prefers-color-scheme: dark)');
-  const volg = (e) => { if (!gekozen()) zet(e.matches ? 'dark' : 'light'); };
-  if (systeem.addEventListener) systeem.addEventListener('change', volg);
 })();
 
 // Menu op mobiel
