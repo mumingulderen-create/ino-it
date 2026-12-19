@@ -83,9 +83,13 @@
         <h2 id="kort-titel">At a glance</h2>
         <div class="fact-row"><span>Windows 10 check</span><b>from €59</b></div><div class="fact-row"><span>New laptop ready to use</span><b>from €75</b></div><div class="fact-row"><span>Home office</span><b>from €219</b></div>
         <ul><li>At your home, in the Harderwijk and Utrecht regions</li><li>Honest advice: repair or replace</li><li>Printer, TV and speakers too</li></ul>
+        <p class="facts-noot">At home: including VAT. Business: guide price excluding VAT.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Power, network and IT in one appointment.</strong> We run the cable, fit the socket and set up the technology. You get it handed over working, from one point of contact.</p></div>
 </section>
 
 <section class="section">
@@ -114,8 +118,8 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>At home</h3>
-        <p>Including VAT</p>
+        <div class="offer-kop"><h3>At home</h3><span class="prijs-badge thuis">Private · incl. VAT</span></div>
+        
         <div class="offer-item"><b>Windows 10 check</b><span class="op">from €59</span><p>Check and upgrade. With SSD and reinstall from €129, SSD included.</p></div>
         <div class="offer-item"><b>New laptop ready to use</b><span class="op">from €75</span><p>Moving data, updates, email, backup and password manager.</p></div>
         <div class="offer-item"><b>Home office</b><span class="op">from €219</span><p>Socket, network point, lighting and cables. Equipment not included.</p></div>
@@ -124,14 +128,15 @@
         <div class="offer-item"><b>Printer on wifi</b><span class="op">from €39</span><p>Installed on all your devices, with ink advice.</p></div>
       </div>
       <div class="offer">
-        <h3>Business</h3>
-        <p>Excluding VAT</p>
+        <div class="offer-kop"><h3>Business</h3><span class="prijs-badge zakelijk">Business · guide price excl. VAT</span></div>
+        
         <div class="offer-item"><b>Setting up workstations</b><span class="op">€85 per hour</span><p>Laptops ready with Windows 11 and Microsoft 365 or Google Workspace.</p></div>
         <div class="offer-item"><b>Old Windows 10 PCs</b><span class="op">from €49 per PC</span><p>A plan per device: upgrade, an SSD or replace.</p></div>
         <div class="offer-item"><b>Home offices for staff</b><span class="op">from €199 per workstation</span><p>Electrical and IT work in one visit, also at your employees' homes.</p></div>
         <div class="offer-item"><b>Scanners and printers that send email</b><span class="op">€85 per hour</span><p>Set up again now that Microsoft has switched off an old sign-in method.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Not included, unless stated:</b> The bracket for TV mounting and the TV wall, and equipment for the home office. An SSD only in the package with SSD. Equipment, materials, brackets and software licences are listed separately on your quote in advance.</p>
   </div>
 </section>
 
@@ -237,7 +242,7 @@
           <select name="klant"><option>My home</option><option>My business</option></select>
         </label>
         <label>What is it about?
-          <select name="onderwerp"><option>Network or wifi</option><option>Cameras or doorbell</option><option>Smart home or energy</option><option selected>PC, laptop or printer</option><option>TV or speakers</option><option>Email or domain</option><option>AI for email and admin</option><option>Website, webshop or app</option><option>IT management or subscription</option><option>Ad blocking</option><option>Energy check</option><option>Backup internet</option><option>Holiday rental wifi</option><option>Something else</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Network or wifi</option><option data-k="camera">Cameras or doorbell</option><option data-k="slim">Smart home or energy</option><option data-k="pc" selected>PC, laptop or printer</option><option data-k="tv">TV or speakers</option><option data-k="mail">Email or domain</option><option data-k="ai">AI for email and admin</option><option data-k="web">Website, webshop or app</option><option data-k="beheer">IT management or subscription</option><option data-k="reclame">Ad blocking</option><option data-k="energie">Energy check</option><option data-k="reserve">Backup internet</option><option data-k="verhuur">Holiday rental wifi</option><option data-k="anders">Something else</option></select>
         </label>
       </div>
       <label>Your question<textarea name="bericht" rows="5" required></textarea></label>

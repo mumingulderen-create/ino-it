@@ -83,9 +83,13 @@
         <h2 id="kort-titel">At a glance</h2>
         <div class="fact-row"><span>Ad blocker with Raspberry Pi</span><b>from €129</b></div><div class="fact-row"><span>On your own device</span><b>from €59</b></div><div class="fact-row"><span>Business DNS filter</span><b>In Management Basic</b></div>
         <ul><li>Works on every device on your wifi</li><li>Open source, no subscription needed</li><li>Honest: YouTube ads stay</li></ul>
+        <p class="facts-noot">At home: including VAT. Business: guide price excluding VAT.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Power, network and IT in one appointment.</strong> We run the cable, fit the socket and set up the technology. You get it handed over working, from one point of contact.</p></div>
 </section>
 
 <section class="section">
@@ -114,20 +118,21 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>Home</h3>
-        <p>Including VAT</p>
+        <div class="offer-kop"><h3>Home</h3><span class="prijs-badge thuis">Private · incl. VAT</span></div>
+        
         <div class="offer-item"><b>Ad blocker for your whole home</b><span class="op">from €129</span><p>Raspberry Pi with case, power supply and memory card, installation, connecting to your router and explanation.</p></div>
         <div class="offer-item"><b>On your own device</b><span class="op">from €59</span><p>Already have a Raspberry Pi, NAS or home server? Then we install the software on it.</p></div>
         <div class="offer-item"><b>Parental filter or VPN on the go</b><span class="op">€55 per hour</span><p>Extra settings per device, or your phone using your own filter when you're out.</p></div>
         <div class="offer-item"><b>Updates and help</b><span class="op">from €9.95/month</span><p>We keep the software and filter lists up to date, as part of the regular helper.</p></div>
       </div>
       <div class="offer">
-        <h3>Business</h3>
-        <p>Excluding VAT</p>
+        <div class="offer-kop"><h3>Business</h3><span class="prijs-badge zakelijk">Business · guide price excl. VAT</span></div>
+        
         <div class="offer-item"><b>DNS filter for your office</b><span class="op">In Management Basic</span><p>Stops phishing, malware and ads on the whole business network, with a guest network that stays separate.</p></div>
         <div class="offer-item"><b>Part of IT management</b><span class="op">from €29/month</span><p>Filter, updates and overview in one management contract, per user.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Not included, unless stated:</b> With 'on your own device' you use your own Raspberry Pi, NAS or home server. A parental filter or VPN is charged per hour. Equipment, materials, brackets and software licences are listed separately on your quote in advance.</p>
   </div>
 </section>
 
@@ -235,7 +240,7 @@
           <select name="klant"><option>My home</option><option>My business</option></select>
         </label>
         <label>What is it about?
-          <select name="onderwerp"><option>Network or wifi</option><option>Cameras or doorbell</option><option>Smart home or energy</option><option>PC, laptop or printer</option><option>TV or speakers</option><option>Email or domain</option><option>AI for email and admin</option><option>Website, webshop or app</option><option>IT management or subscription</option><option selected>Ad blocking</option><option>Energy check</option><option>Backup internet</option><option>Holiday rental wifi</option><option>Something else</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Network or wifi</option><option data-k="camera">Cameras or doorbell</option><option data-k="slim">Smart home or energy</option><option data-k="pc">PC, laptop or printer</option><option data-k="tv">TV or speakers</option><option data-k="mail">Email or domain</option><option data-k="ai">AI for email and admin</option><option data-k="web">Website, webshop or app</option><option data-k="beheer">IT management or subscription</option><option data-k="reclame" selected>Ad blocking</option><option data-k="energie">Energy check</option><option data-k="reserve">Backup internet</option><option data-k="verhuur">Holiday rental wifi</option><option data-k="anders">Something else</option></select>
         </label>
       </div>
       <label>Your question<textarea name="bericht" rows="5" required></textarea></label>

@@ -83,9 +83,13 @@
         <h2 id="kort-titel">In het kort</h2>
         <div class="fact-row"><span>Beheer Basis</span><b>€ 29 p/gebruiker p/m</b></div><div class="fact-row"><span>Beheer Plus</span><b>€ 55 p/gebruiker p/m</b></div><div class="fact-row"><span>Vaste helper thuis</span><b>vanaf € 9,95 p/m</b></div>
         <ul><li>Bewijs voor je verzekeraar</li><li>Vast aantal uren hulp, duidelijk afgesproken</li><li>Lokaal, in de regio Harderwijk en Utrecht</li></ul>
+        <p class="facts-noot">Thuis: inclusief btw. Zakelijk: richtprijs exclusief btw.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Elektra, netwerk en IT in één afspraak.</strong> Wij trekken de kabel, plaatsen het stopcontact en richten de techniek in. Je krijgt het werkend opgeleverd, van één aanspreekpunt.</p></div>
 </section>
 
 <section class="section">
@@ -114,22 +118,23 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>Zakelijk</h3>
-        <p>Exclusief btw, per gebruiker per maand</p>
+        <div class="offer-kop"><h3>Zakelijk</h3><span class="prijs-badge zakelijk">Zakelijk · richtprijs excl. btw</span></div>
+        <p>Per gebruiker per maand</p>
         <div class="offer-item"><b>Beheer Basis</b><span class="op">€ 29</span><p>Updates, virusbescherming, DNS-filter, back-up van je mail en monitoring.</p></div>
         <div class="offer-item"><b>Beheer Plus</b><span class="op">€ 55</span><p>Basis plus servicedesk en een vast aantal uren hulp per maand.</p></div>
         <div class="offer-item"><b>Beheer Zorgeloos</b><span class="op">€ 89</span><p>Plus Microsoft 365 Business Premium, geteste back-ups en een bewijsdossier.</p></div>
         <div class="offer-item"><b>Werk buiten het pakket</b><span class="op">€ 75 per uur</span><p>Nieuwe projecten en hulp boven de vaste uren. Altijd vooraf gemeld. Zonder beheercontract € 85 per uur.</p></div>
       </div>
       <div class="offer">
-        <h3>Thuis</h3>
-        <p>Inclusief btw</p>
+        <div class="offer-kop"><h3>Thuis</h3><span class="prijs-badge thuis">Particulier · incl. btw</span></div>
+        
         <div class="offer-item"><b>Vaste helper</b><span class="op">vanaf € 9,95 p/m</span><p>Hulp op afstand, één huisbezoek per jaar, een jaarlijkse veiligheidscheck en updates van je pc en slimme apparaten.</p></div>
         <div class="offer-item"><b>Veiligheidscheck</b><span class="op">vanaf € 65</span><p>Los te boeken. In de vaste helper zit hij elk jaar.</p></div>
         <div class="offer-item"><b>Losse hulp aan huis</b><span class="op">€ 55 per uur</span><p>Per kwartier, minimaal een uur. In de regio Harderwijk en Utrecht.</p></div>
         <div class="offer-item"><b>Hulp op afstand</b><span class="op">€ 13,75 per kwartier</span><p>Zonder vaste helper. Via een beveiligde verbinding die jij zelf start.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Niet inbegrepen, tenzij het erbij staat:</b> Microsoft 365-licenties (behalve in Zorgeloos) en hardware. Werk buiten het pakket: € 75 per uur. Apparatuur, materiaal, beugels en softwarelicenties staan apart en vooraf op je offerte.</p>
   </div>
 </section>
 
@@ -235,7 +240,7 @@
           <select name="klant"><option>Thuis</option><option>Mijn bedrijf</option></select>
         </label>
         <label>Waar gaat het over?
-          <select name="onderwerp"><option>Netwerk of wifi</option><option>Camera's of deurbel</option><option>Slim wonen of energie</option><option>Pc, laptop of printer</option><option>Tv of speakers</option><option>Mail of domein</option><option>AI voor mail en administratie</option><option>Website, webshop of app</option><option selected>Beheer of abonnement</option><option>Reclame blokkeren</option><option>Energiecheck</option><option>Reserve-internet</option><option>Wifi voor vakantieverhuur</option><option>Iets anders</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Netwerk of wifi</option><option data-k="camera">Camera's of deurbel</option><option data-k="slim">Slim wonen of energie</option><option data-k="pc">Pc, laptop of printer</option><option data-k="tv">Tv of speakers</option><option data-k="mail">Mail of domein</option><option data-k="ai">AI voor mail en administratie</option><option data-k="web">Website, webshop of app</option><option data-k="beheer" selected>Beheer of abonnement</option><option data-k="reclame">Reclame blokkeren</option><option data-k="energie">Energiecheck</option><option data-k="reserve">Reserve-internet</option><option data-k="verhuur">Wifi voor vakantieverhuur</option><option data-k="anders">Iets anders</option></select>
         </label>
       </div>
       <label>Je vraag<textarea name="bericht" rows="5" required></textarea></label>

@@ -81,11 +81,15 @@
       </div>
       <aside class="facts-card" aria-labelledby="kort-titel">
         <h2 id="kort-titel">At a glance</h2>
-        <div class="fact-row"><span>Wifi survey of your property or park</span><b>from €99</b></div><div class="fact-row"><span>Wifi per chalet or holiday home</span><b>from €249</b></div><div class="fact-row"><span>Remote management</span><b>from €10/month per property</b></div>
+        <div class="fact-row"><span>Wifi survey of your property or park</span><b>On quote</b></div><div class="fact-row"><span>Wifi per chalet or holiday home</span><b>On quote</b></div><div class="fact-row"><span>Remote management</span><b>On quote</b></div>
         <ul><li>Guest network separate from your own network and cameras</li><li>Measurement report per property</li><li>Local, with short lines in the Harderwijk region</li></ul>
+        <p class="facts-noot">At home: including VAT. Business: guide price excluding VAT.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Power, network and IT in one appointment.</strong> We run the cable, fit the socket and set up the technology. You get it handed over working, from one point of contact.</p></div>
 </section>
 
 <section class="section">
@@ -114,21 +118,22 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>Your own chalet or B&B</h3>
-        <p>Including VAT</p>
-        <div class="offer-item"><b>Wifi survey</b><span class="op">from €99</span><p>Measuring in all rooms and on the terrace, with a short report.</p></div>
-        <div class="offer-item"><b>Wifi per chalet or holiday home</b><span class="op">from €249</span><p>Router or mesh with a separate guest network, installed and tested. Standard materials included.</p></div>
-        <div class="offer-item"><b>Remote management</b><span class="op">from €10/month</span><p>Per property: monitoring, updates and remote help for you.</p></div>
+        <div class="offer-kop"><h3>Your own chalet or B&B</h3><span class="prijs-badge thuis">Private · incl. VAT</span></div>
+        
+        <div class="offer-item"><b>Wifi survey</b><span class="op">On quote</span><p>Measuring in all rooms and on the terrace, with a short report.</p></div>
+        <div class="offer-item"><b>Wifi per chalet or holiday home</b><span class="op">On quote</span><p>Router or mesh with a separate guest network, installed and tested. Standard materials included.</p></div>
+        <div class="offer-item"><b>Remote management</b><span class="op">On quote</span><p>Per property: monitoring, updates and remote help for you.</p></div>
         <div class="offer-item"><b>Smart lock, camera or energy meter</b><span class="op">On quote</span><p>Together or separately, linked to the same app.</p></div>
       </div>
       <div class="offer">
-        <h3>Park or campsite</h3>
-        <p>Excluding VAT</p>
+        <div class="offer-kop"><h3>Park or campsite</h3><span class="prijs-badge zakelijk">Business · guide price excl. VAT</span></div>
+        
         <div class="offer-item"><b>Network plan for your park</b><span class="op">On quote</span><p>A survey of the whole site and a plan in phases, so you don't have to do everything at once.</p></div>
         <div class="offer-item"><b>Links between buildings and outdoor wifi</b><span class="op">On quote</span><p>Wifi between buildings and across the site, without digging where possible.</p></div>
         <div class="offer-item"><b>Management per property</b><span class="op">On quote</span><p>One monthly amount per chalet or pitch, with monitoring and updates.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Not included, unless stated:</b> Smart lock, camera and energy meter: separate on the quote. Equipment, materials, brackets and software licences are listed separately on your quote in advance.</p>
   </div>
 </section>
 
@@ -139,7 +144,7 @@
       <h2>Why wifi matters for rentals</h2>
     </div>
     <div class="fact-list">
-      <div class="fact"><b>Guests choose on wifi</b><p>In research by internet provider Delta, 82% of guests at holiday parks found good wifi important when booking. 33% said they would not come back if the wifi was disappointing.</p></div>
+      <div class="fact"><b>Guests choose on wifi</b><p>In research by internet provider Delta, 82% of guests at holiday parks found good wifi important when booking. Of all holidaymakers, 33% would not come back if the wifi was disappointing.</p></div>
       <div class="fact"><b>Ermelo and surroundings</b><p>The municipality of Ermelo has about eighty holiday parks. Large chains have their own contracts. For independent parks and private owners, we are a local company close by.</p></div>
       <div class="fact"><b>Guest privacy</b><p>A camera may only film your own property, and guests must know it is there. A camera doesn't belong inside a rented space. Airbnb doesn't allow that either.</p></div>
       <div class="fact"><b>Outages in high season</b><p>A router that fails on a Saturday costs you a bad review. With remote management, we spot it quickly.</p></div>
@@ -234,7 +239,7 @@
           <select name="klant"><option>My home</option><option>My business</option></select>
         </label>
         <label>What is it about?
-          <select name="onderwerp"><option>Network or wifi</option><option>Cameras or doorbell</option><option>Smart home or energy</option><option>PC, laptop or printer</option><option>TV or speakers</option><option>Email or domain</option><option>AI for email and admin</option><option>Website, webshop or app</option><option>IT management or subscription</option><option>Ad blocking</option><option>Energy check</option><option>Backup internet</option><option selected>Holiday rental wifi</option><option>Something else</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Network or wifi</option><option data-k="camera">Cameras or doorbell</option><option data-k="slim">Smart home or energy</option><option data-k="pc">PC, laptop or printer</option><option data-k="tv">TV or speakers</option><option data-k="mail">Email or domain</option><option data-k="ai">AI for email and admin</option><option data-k="web">Website, webshop or app</option><option data-k="beheer">IT management or subscription</option><option data-k="reclame">Ad blocking</option><option data-k="energie">Energy check</option><option data-k="reserve">Backup internet</option><option data-k="verhuur" selected>Holiday rental wifi</option><option data-k="anders">Something else</option></select>
         </label>
       </div>
       <label>Your question<textarea name="bericht" rows="5" required></textarea></label>

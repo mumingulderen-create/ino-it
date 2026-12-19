@@ -83,9 +83,13 @@
         <h2 id="kort-titel">At a glance</h2>
         <div class="fact-row"><span>Wifi check at home</span><b>from €59</b></div><div class="fact-row"><span>With cable and access point</span><b>from €219</b></div><div class="fact-row"><span>Business network</span><b>from €125 per point</b></div>
         <ul><li>Electrician and network in one</li><li>Also in extensions, attics and garden rooms</li><li>Separate network for guests and smart devices</li></ul>
+        <p class="facts-noot">At home: including VAT. Business: guide price excluding VAT.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Power, network and IT in one appointment.</strong> We run the cable, fit the socket and set up the technology. You get it handed over working, from one point of contact.</p></div>
 </section>
 
 <section class="section">
@@ -114,8 +118,8 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>At home</h3>
-        <p>Including VAT</p>
+        <div class="offer-kop"><h3>At home</h3><span class="prijs-badge thuis">Private · incl. VAT</span></div>
+        
         <div class="offer-item"><b>Wifi check</b><span class="op">from €59</span><p>Measuring, placing the router well, a guest network and a separate network for smart devices.</p></div>
         <div class="offer-item"><b>Mesh wifi installed</b><span class="op">from €129</span><p>Placing, connecting and measuring in every room. Equipment separate.</p></div>
         <div class="offer-item"><b>Wifi with cable and access point</b><span class="op">from €219</span><p>One network cable and an access point, materials included. Ideal for an extension or attic.</p></div>
@@ -123,14 +127,15 @@
         <div class="offer-item"><b>Switching to fibre</b><span class="op">€55 per hour</span><p>Reconnecting and testing your modem, wifi, phone and TV.</p></div>
       </div>
       <div class="offer">
-        <h3>Business</h3>
-        <p>Excluding VAT</p>
+        <div class="offer-kop"><h3>Business</h3><span class="prijs-badge zakelijk">Business · guide price excl. VAT</span></div>
+        
         <div class="offer-item"><b>Network and wifi for your building</b><span class="op">from €125 per network point</span><p>Cables, network cabinet, switch and access points. Per network point including cable and wall socket. Larger projects on quote.</p></div>
         <div class="offer-item"><b>Managed wifi</b><span class="op">from €15/month</span><p>Per access point. We maintain them and solve faults.</p></div>
         <div class="offer-item"><b>Line check</b><span class="op">from €149</span><p>An overview of everything still running on copper or 2G, with a plan to switch. Up to two hours of work included.</p></div>
         <div class="offer-item"><b>Guest wifi for hospitality and shops</b><span class="op">from €195</span><p>Kept separate from your till, payment terminal and cameras. On your existing access points.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Not included, unless stated:</b> Mesh sets and access points, except where 'materials included' is stated. If the wall needs to be opened, you'll hear in advance. Equipment, materials, brackets and software licences are listed separately on your quote in advance.</p>
   </div>
 </section>
 
@@ -236,7 +241,7 @@
           <select name="klant"><option>My home</option><option>My business</option></select>
         </label>
         <label>What is it about?
-          <select name="onderwerp"><option selected>Network or wifi</option><option>Cameras or doorbell</option><option>Smart home or energy</option><option>PC, laptop or printer</option><option>TV or speakers</option><option>Email or domain</option><option>AI for email and admin</option><option>Website, webshop or app</option><option>IT management or subscription</option><option>Ad blocking</option><option>Energy check</option><option>Backup internet</option><option>Holiday rental wifi</option><option>Something else</option></select>
+          <select name="onderwerp"><option data-k="netwerk" selected>Network or wifi</option><option data-k="camera">Cameras or doorbell</option><option data-k="slim">Smart home or energy</option><option data-k="pc">PC, laptop or printer</option><option data-k="tv">TV or speakers</option><option data-k="mail">Email or domain</option><option data-k="ai">AI for email and admin</option><option data-k="web">Website, webshop or app</option><option data-k="beheer">IT management or subscription</option><option data-k="reclame">Ad blocking</option><option data-k="energie">Energy check</option><option data-k="reserve">Backup internet</option><option data-k="verhuur">Holiday rental wifi</option><option data-k="anders">Something else</option></select>
         </label>
       </div>
       <label>Your question<textarea name="bericht" rows="5" required></textarea></label>

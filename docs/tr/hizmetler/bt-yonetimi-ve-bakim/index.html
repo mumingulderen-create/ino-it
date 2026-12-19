@@ -83,9 +83,13 @@
         <h2 id="kort-titel">Kısaca</h2>
         <div class="fact-row"><span>Yönetim Temel</span><b>Kullanıcı başına aylık €29</b></div><div class="fact-row"><span>Yönetim Plus</span><b>Kullanıcı başına aylık €55</b></div><div class="fact-row"><span>Evde düzenli destek</span><b>Aylık €9,95'ten itibaren</b></div>
         <ul><li>Sigortacınız için kanıt</li><li>Net olarak kararlaştırılmış sabit destek saatleri</li><li>Yerel, Harderwijk ve Utrecht bölgesinde</li></ul>
+        <p class="facts-noot">Ev: KDV dahil. Kurumsal: tahmini fiyat, KDV hariç.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Elektrik, ağ ve BT tek randevuda.</strong> Kabloyu çekiyor, prizi takıyor ve teknolojiyi kuruyoruz. Her şeyi çalışır durumda, tek bir muhatapla teslim alırsınız.</p></div>
 </section>
 
 <section class="section">
@@ -114,22 +118,23 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>Kurumsal</h3>
-        <p>KDV hariç, kullanıcı başına aylık</p>
+        <div class="offer-kop"><h3>Kurumsal</h3><span class="prijs-badge zakelijk">Kurumsal · tahmini fiyat, KDV hariç</span></div>
+        <p>Kullanıcı başına aylık</p>
         <div class="offer-item"><b>Yönetim Temel</b><span class="op">€29</span><p>Güncellemeler, virüs koruması, DNS filtresi, e-posta yedeği ve izleme.</p></div>
         <div class="offer-item"><b>Yönetim Plus</b><span class="op">€55</span><p>Temel paket artı yardım masası ve ayda sabit sayıda destek saati.</p></div>
         <div class="offer-item"><b>Yönetim Kaygısız</b><span class="op">€89</span><p>Artı Microsoft 365 Business Premium, test edilmiş yedekler ve kanıt dosyası.</p></div>
         <div class="offer-item"><b>Paket dışındaki işler</b><span class="op">Saatlik €75</span><p>Yeni projeler ve sabit saatlerin üzerindeki yardım. Her zaman önceden bildirilir. Yönetim sözleşmesi olmadan saatlik €85.</p></div>
       </div>
       <div class="offer">
-        <h3>Ev</h3>
-        <p>KDV dahil</p>
+        <div class="offer-kop"><h3>Ev</h3><span class="prijs-badge thuis">Bireysel · KDV dahil</span></div>
+        
         <div class="offer-item"><b>Düzenli destek</b><span class="op">Aylık €9,95'ten itibaren</span><p>Uzaktan yardım, yılda bir ev ziyareti, yıllık güvenlik kontrolü ve bilgisayarınız ile akıllı cihazlarınız için güncellemeler.</p></div>
         <div class="offer-item"><b>Güvenlik kontrolü</b><span class="op">€65'ten itibaren</span><p>Ayrıca da alınabilir. Düzenli destekte her yıl dahildir.</p></div>
         <div class="offer-item"><b>Evde tek seferlik yardım</b><span class="op">Saatlik €55</span><p>Çeyrek saat üzerinden, en az bir saat. Harderwijk ve Utrecht bölgesinde.</p></div>
         <div class="offer-item"><b>Uzaktan yardım</b><span class="op">Çeyrek saat başına €13,75</span><p>Düzenli destek aboneliği olmadan. Kendiniz başlattığınız güvenli bir bağlantıyla.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Belirtilmedikçe dahil değildir:</b> Microsoft 365 lisansları (Kaygısız paketi hariç) ve donanım. Paket dışındaki işler: saatlik €75. Cihazlar, malzeme, askı aparatları ve yazılım lisansları teklifinizde önceden ve ayrıca belirtilir.</p>
   </div>
 </section>
 
@@ -235,7 +240,7 @@
           <select name="klant"><option>Evim için</option><option>İşletmem için</option></select>
         </label>
         <label>Konu nedir?
-          <select name="onderwerp"><option>Ağ veya wifi</option><option>Kamera veya kapı zili</option><option>Akıllı ev veya enerji</option><option>Bilgisayar, laptop veya yazıcı</option><option>Televizyon veya hoparlör</option><option>E-posta veya alan adı</option><option>E-posta ve muhasebe için yapay zeka</option><option>Web sitesi, e-ticaret veya uygulama</option><option selected>BT yönetimi veya abonelik</option><option>Reklam engelleme</option><option>Enerji kontrolü</option><option>Yedek internet</option><option>Tatil kiralamaları için wifi</option><option>Başka bir konu</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Ağ veya wifi</option><option data-k="camera">Kamera veya kapı zili</option><option data-k="slim">Akıllı ev veya enerji</option><option data-k="pc">Bilgisayar, laptop veya yazıcı</option><option data-k="tv">Televizyon veya hoparlör</option><option data-k="mail">E-posta veya alan adı</option><option data-k="ai">E-posta ve muhasebe için yapay zeka</option><option data-k="web">Web sitesi, e-ticaret veya uygulama</option><option data-k="beheer" selected>BT yönetimi veya abonelik</option><option data-k="reclame">Reklam engelleme</option><option data-k="energie">Enerji kontrolü</option><option data-k="reserve">Yedek internet</option><option data-k="verhuur">Tatil kiralamaları için wifi</option><option data-k="anders">Başka bir konu</option></select>
         </label>
       </div>
       <label>Sorunuz<textarea name="bericht" rows="5" required></textarea></label>

@@ -83,9 +83,13 @@
         <h2 id="kort-titel">In het kort</h2>
         <div class="fact-row"><span>Mail en domein inrichten</span><b>vanaf € 295</b></div><div class="fact-row"><span>Licentie, bijv. Microsoft 365</span><b>vanaf € 6,07 p/m</b></div><div class="fact-row"><span>Domein en mail</span><b>Op jouw naam</b></div>
         <ul><li>SPF, DKIM en DMARC standaard</li><li>Tweestapsverificatie voor iedereen</li><li>Overstappen zonder mail kwijt te raken</li></ul>
+        <p class="facts-noot">Thuis: inclusief btw. Zakelijk: richtprijs exclusief btw.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Elektra, netwerk en IT in één afspraak.</strong> Wij trekken de kabel, plaatsen het stopcontact en richten de techniek in. Je krijgt het werkend opgeleverd, van één aanspreekpunt.</p></div>
 </section>
 
 <section class="section">
@@ -114,21 +118,22 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>Zakelijk</h3>
-        <p>Exclusief btw</p>
+        <div class="offer-kop"><h3>Zakelijk</h3><span class="prijs-badge zakelijk">Zakelijk · richtprijs excl. btw</span></div>
+        
         <div class="offer-item"><b>Mail en domein inrichten</b><span class="op">vanaf € 295</span><p>Met tweestapsverificatie, DMARC en de overstap van je oude mail. Inclusief drie mailboxen; elke extra mailbox € 25.</p></div>
         <div class="offer-item"><b>Licenties</b><span class="op">Apart</span><p>Microsoft 365 Business Basic vanaf € 6,07, Google Workspace vanaf € 6,80 per gebruiker per maand.</p></div>
         <div class="offer-item"><b>Mail-check</b><span class="op">Gratis</span><p>We testen je domein met de gratis test van Internet.nl en laten vóór en na zien wat er beter is.</p></div>
         <div class="offer-item"><b>Back-up van je mailboxen</b><span class="op">In Beheer Basis</span><p>Onderdeel van elk beheerpakket.</p></div>
       </div>
       <div class="offer">
-        <h3>Thuis</h3>
-        <p>Inclusief btw</p>
+        <div class="offer-kop"><h3>Thuis</h3><span class="prijs-badge thuis">Particulier · incl. btw</span></div>
+        
         <div class="offer-item"><b>Veiligheidscheck voor je mail</b><span class="op">vanaf € 65</span><p>Tweestapsverificatie, een wachtwoordmanager en een back-up.</p></div>
         <div class="offer-item"><b>Mail op al je apparaten</b><span class="op">€ 55 per uur</span><p>Telefoon, tablet en laptop goed ingesteld.</p></div>
         <div class="offer-item"><b>Eigen domein voor je gezin</b><span class="op">€ 55 per uur</span><p>Bijvoorbeeld naam@jouwachternaam.nl. Plus de kosten van het domein.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Niet inbegrepen, tenzij het erbij staat:</b> Licenties: Microsoft 365 vanaf € 6,07 of Google Workspace vanaf € 6,80 per gebruiker per maand. Domeinkosten. Apparatuur, materiaal, beugels en softwarelicenties staan apart en vooraf op je offerte.</p>
   </div>
 </section>
 
@@ -234,7 +239,7 @@
           <select name="klant"><option>Thuis</option><option>Mijn bedrijf</option></select>
         </label>
         <label>Waar gaat het over?
-          <select name="onderwerp"><option>Netwerk of wifi</option><option>Camera's of deurbel</option><option>Slim wonen of energie</option><option>Pc, laptop of printer</option><option>Tv of speakers</option><option selected>Mail of domein</option><option>AI voor mail en administratie</option><option>Website, webshop of app</option><option>Beheer of abonnement</option><option>Reclame blokkeren</option><option>Energiecheck</option><option>Reserve-internet</option><option>Wifi voor vakantieverhuur</option><option>Iets anders</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Netwerk of wifi</option><option data-k="camera">Camera's of deurbel</option><option data-k="slim">Slim wonen of energie</option><option data-k="pc">Pc, laptop of printer</option><option data-k="tv">Tv of speakers</option><option data-k="mail" selected>Mail of domein</option><option data-k="ai">AI voor mail en administratie</option><option data-k="web">Website, webshop of app</option><option data-k="beheer">Beheer of abonnement</option><option data-k="reclame">Reclame blokkeren</option><option data-k="energie">Energiecheck</option><option data-k="reserve">Reserve-internet</option><option data-k="verhuur">Wifi voor vakantieverhuur</option><option data-k="anders">Iets anders</option></select>
         </label>
       </div>
       <label>Je vraag<textarea name="bericht" rows="5" required></textarea></label>

@@ -160,6 +160,50 @@ h3{margin:8px 0;font-size:19px;line-height:1.3}
 .usp strong{color:#fff}
 [data-theme="dark"] .usp,[data-theme="dark"] .dark-section{border-block:1px solid var(--line)}
 
+/* USP groot (home): elektra + netwerk + IT + AI onder één dak */
+.usp-groot{padding:64px 0}
+.usp-intro{max-width:780px}
+.usp-intro .eyebrow{color:var(--green)}
+.usp-intro h2{color:#fff}
+.usp-groot .usp-intro p:not(.eyebrow){font-size:17px;margin:0;color:#c3ccd6}
+.usp-kolommen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px 0 26px}
+.usp-kolom{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px 24px}
+.usp-kolom h3{color:#fff;margin:0 0 10px;font-size:17px}
+.usp-kolom ul{list-style:none;display:grid;gap:8px;font-size:15px}
+.usp-kolom li{padding-left:24px;position:relative}
+.usp-kolom li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:800}
+.usp-slot{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
+.usp-groot .usp-slot p{font-size:17px;color:#fff;font-weight:700;max-width:640px}
+
+/* Prijssoort: particulier (incl. btw) of zakelijk (excl. btw) */
+.prijs-badge{display:inline-block;font-size:12px;font-weight:800;line-height:1.3;padding:4px 10px;border-radius:99px;margin:2px 0 8px}
+.prijs-badge.thuis{background:var(--green-soft);color:var(--green-dark)}
+.prijs-badge.zakelijk{background:var(--blue-soft);color:var(--blue)}
+.offer-kop{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 12px;flex-wrap:wrap}
+.offer-kop .prijs-badge{margin:2px 0 0}
+.niet-in{margin:18px 0 0;font-size:14px;color:var(--muted);border-left:3px solid var(--blue);padding:4px 0 4px 14px;max-width:860px}
+.niet-in b{color:var(--ink)}
+.facts-noot{margin:14px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* Pakketten met wat wel en niet inbegrepen is */
+.deal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.deal{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;align-items:flex-start}
+.deal.highlight{border:2px solid var(--green)}
+.deal h3{font-size:18px;margin:0 0 4px}
+.deal h3 a:hover{color:var(--blue)}
+.deal-voor{color:var(--muted);font-size:14px;margin:0}
+.deal-prijs{font-size:22px;font-weight:900;margin:8px 0 6px}
+.deal-prijs{line-height:1.25}
+.deal-prijs small{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:2px}
+.deal-kop{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:10px 0 6px}
+.deal ul{list-style:none;display:grid;gap:6px;font-size:14px;width:100%}
+.deal li{padding-left:22px;position:relative}
+.deal-wel li::before{content:"✓";position:absolute;left:2px;color:var(--green-dark);font-weight:800}
+.deal-niet li{color:var(--muted)}
+.deal-niet li::before{content:"–";position:absolute;left:4px}
+.deal-knoppen{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:18px;width:100%}
+.deal-knoppen .btn{flex:1 1 auto;padding:11px 14px;font-size:14px}
+
 /* Secties */
 .section{padding:88px 0}
 .soft{background:var(--soft)}
@@ -327,7 +371,7 @@ textarea{resize:vertical}
 @media (max-width:980px){
   .hero-grid,.page-hero-grid,.form-layout{grid-template-columns:minmax(0,1fr);gap:40px}
   .hero-visual{max-width:420px}
-  .steps,.price-grid,.package-grid,.block-grid,.related-grid{grid-template-columns:repeat(2,1fr)}
+  .steps,.price-grid,.package-grid,.block-grid,.related-grid,.deal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .project-grid,.project-grid.twee,.promise-grid,.offer-grid{grid-template-columns:minmax(0,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
@@ -342,10 +386,12 @@ textarea{resize:vertical}
   h1{letter-spacing:-1.5px}
   .section{padding:64px 0}
   .dark-section{padding:64px 0}
-  .service-grid,.steps,.price-grid,.package-grid,.block-grid,.related-grid,.fact-list,.two-col,.footer-grid{grid-template-columns:minmax(0,1fr)}
+  .service-grid,.steps,.price-grid,.package-grid,.block-grid,.related-grid,.deal-grid,.fact-list,.two-col,.footer-grid{grid-template-columns:minmax(0,1fr)}
   .helper-banner{flex-direction:column;align-items:flex-start;padding:24px}
   .helper-price{text-align:left}
   .usp p{font-size:16px}
+  .usp-kolommen{grid-template-columns:minmax(0,1fr)}
+  .usp-groot{padding:52px 0}
   body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
   .mobile-bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--dark);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
   .mobile-bar a{color:#fff;text-align:center;padding:16px 4px;font-weight:800;font-size:14px;border-right:1px solid rgba(255,255,255,.12)}

@@ -83,9 +83,13 @@
         <h2 id="kort-titel">At a glance</h2>
         <div class="fact-row"><span>Video doorbell at home</span><b>from €109</b></div><div class="fact-row"><span>4 cameras for business</span><b>from €1,200</b></div><div class="fact-row"><span>Maintenance</span><b>€10–25/month</b></div>
         <ul><li>Stored locally, not with the manufacturer</li><li>No open ports to the internet</li><li>Privacy settings under the GDPR</li></ul>
+        <p class="facts-noot">At home: including VAT. Business: guide price excluding VAT.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Power, network and IT in one appointment.</strong> We run the cable, fit the socket and set up the technology. You get it handed over working, from one point of contact.</p></div>
 </section>
 
 <section class="section">
@@ -114,21 +118,22 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>At home</h3>
-        <p>Including VAT</p>
+        <div class="offer-kop"><h3>At home</h3><span class="prijs-badge thuis">Private · incl. VAT</span></div>
+        
         <div class="offer-item"><b>Video doorbell, privacy-proof</b><span class="op">from €109</span><p>Checking the bell transformer, mounting, motion zones, privacy masks and a short retention time.</p></div>
         <div class="offer-item"><b>2 cameras around the house</b><span class="op">from €799</span><p>Wired, with a recorder at home and viewing on your phone.</p></div>
         <div class="offer-item"><b>Securing existing cameras</b><span class="op">€55 per hour</span><p>New passwords, updates and a separate network.</p></div>
       </div>
       <div class="offer">
-        <h3>Business</h3>
-        <p>Excluding VAT, installation included</p>
+        <div class="offer-kop"><h3>Business</h3><span class="prijs-badge zakelijk">Business · guide price excl. VAT</span></div>
+        <p>Installation included</p>
         <div class="offer-item"><b>4 cameras with recorder</b><span class="op">from €1,200</span><p>Including a separate network, remote access via VPN and privacy settings.</p></div>
         <div class="offer-item"><b>8 cameras with recorder</b><span class="op">from €2,500</span><p>For larger buildings, sites and car parks.</p></div>
         <div class="offer-item"><b>Maintenance and updates</b><span class="op">€10–25/month</span><p>Updates, recording checks and clean lenses.</p></div>
         <div class="offer-item"><b>Sign and camera policy</b><span class="op">included</span><p>What you film, why, and how long you keep the footage.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Not included, unless stated:</b> Maintenance and updates are a separate subscription (€10–25/month). Equipment, materials, brackets and software licences are listed separately on your quote in advance.</p>
   </div>
 </section>
 
@@ -234,7 +239,7 @@
           <select name="klant"><option>My home</option><option>My business</option></select>
         </label>
         <label>What is it about?
-          <select name="onderwerp"><option>Network or wifi</option><option selected>Cameras or doorbell</option><option>Smart home or energy</option><option>PC, laptop or printer</option><option>TV or speakers</option><option>Email or domain</option><option>AI for email and admin</option><option>Website, webshop or app</option><option>IT management or subscription</option><option>Ad blocking</option><option>Energy check</option><option>Backup internet</option><option>Holiday rental wifi</option><option>Something else</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Network or wifi</option><option data-k="camera" selected>Cameras or doorbell</option><option data-k="slim">Smart home or energy</option><option data-k="pc">PC, laptop or printer</option><option data-k="tv">TV or speakers</option><option data-k="mail">Email or domain</option><option data-k="ai">AI for email and admin</option><option data-k="web">Website, webshop or app</option><option data-k="beheer">IT management or subscription</option><option data-k="reclame">Ad blocking</option><option data-k="energie">Energy check</option><option data-k="reserve">Backup internet</option><option data-k="verhuur">Holiday rental wifi</option><option data-k="anders">Something else</option></select>
         </label>
       </div>
       <label>Your question<textarea name="bericht" rows="5" required></textarea></label>

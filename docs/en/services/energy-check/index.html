@@ -81,11 +81,15 @@
       </div>
       <aside class="facts-card" aria-labelledby="kort-titel">
         <h2 id="kort-titel">At a glance</h2>
-        <div class="fact-row"><span>Energy check at home</span><b>from €129</b></div><div class="fact-row"><span>Cable to attic or garage</span><b>from €149</b></div><div class="fact-row"><span>Second opinion on a battery quote</span><b>Included</b></div>
+        <div class="fact-row"><span>Energy check at home</span><b>On quote</b></div><div class="fact-row"><span>Cable to attic or garage</span><b>On quote</b></div><div class="fact-row"><span>Second opinion on a battery quote</span><b>Included</b></div>
         <ul><li>Electrician and IT in one visit</li><li>Honest advice, even if the answer is no</li><li>Also if someone else installed your panels</li></ul>
+        <p class="facts-noot">At home: including VAT. Business: guide price excluding VAT.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Power, network and IT in one appointment.</strong> We run the cable, fit the socket and set up the technology. You get it handed over working, from one point of contact.</p></div>
 </section>
 
 <section class="section">
@@ -114,20 +118,21 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>Home</h3>
-        <p>Including VAT</p>
-        <div class="offer-item"><b>Energy check at home</b><span class="op">from €129</span><p>Checking inverter, smart meter, charger, heat pump and battery and getting them back online, with a short report.</p></div>
-        <div class="offer-item"><b>Cable to attic or garage</b><span class="op">from €149</span><p>A wired connection for inverter or charger, including materials. With an access point from €219. Long or difficult routes on quote.</p></div>
+        <div class="offer-kop"><h3>Home</h3><span class="prijs-badge thuis">Private · incl. VAT</span></div>
+        
+        <div class="offer-item"><b>Energy check at home</b><span class="op">On quote</span><p>Checking inverter, smart meter, charger, heat pump and battery and getting them back online, with a short report.</p></div>
+        <div class="offer-item"><b>Cable to attic or garage</b><span class="op">On quote</span><p>A wired connection for inverter or charger, including materials. With an access point if needed.</p></div>
         <div class="offer-item"><b>Second opinion on a battery quote</b><span class="op">Included</span><p>Part of the energy check. We calculate with your own usage.</p></div>
         <div class="offer-item"><b>Monitoring</b><span class="op">from €9.95/month</span><p>In the regular helper plan. If your inverter goes offline, we fix it remotely where possible.</p></div>
       </div>
       <div class="offer">
-        <h3>Business</h3>
-        <p>Excluding VAT</p>
+        <div class="offer-kop"><h3>Business</h3><span class="prijs-badge zakelijk">Business · guide price excl. VAT</span></div>
+        
         <div class="offer-item"><b>Keeping solar panels and charge points online</b><span class="op">On quote</span><p>For your premises and car park: a wired connection, a separate network and monitoring.</p></div>
         <div class="offer-item"><b>Charging and battery within your connection</b><span class="op">On quote</span><p>Flattening peaks with smart charging and a battery, without a heavier grid connection.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Not included, unless stated:</b> New equipment, such as an inverter or battery. Equipment, materials, brackets and software licences are listed separately on your quote in advance.</p>
   </div>
 </section>
 
@@ -139,7 +144,7 @@
     </div>
     <div class="fact-list">
       <div class="fact"><b>1 January 2027: end of net metering</b><p>Electricity you feed back will no longer be offset against what you use. Using it yourself becomes more important, and that only works if your devices are online and work together.</p></div>
-      <div class="fact"><b>Many people are buying a battery now</b><p>More than 4 in 10 buyers of solar panels add a home battery straight away. Such a battery easily costs €4,000 to €6,000. A second opinion is no luxury.</p></div>
+      <div class="fact"><b>Many people are buying a battery now</b><p>At supplier Zonneplan, more than 4 in 10 buyers of solar panels add a home battery straight away. Such a battery easily costs €4,000 to €6,000. A second opinion is no luxury.</p></div>
       <div class="fact"><b>Scammers call about energy</b><p>Reports to the Fraudehelpdesk about home batteries, solar panels and net metering rose from 252 to 1,091 in the first half of 2026. Almost always it started with a phone call. We never call unsolicited.</p></div>
       <div class="fact"><b>Switching to fibre</b><p>When you switch, you get a new modem, often with a new wifi name. Everything connected to the old wifi has to be reconnected. The inverter is often forgotten.</p></div>
     </div>
@@ -170,7 +175,7 @@
       <button class="faq-q" type="button" aria-expanded="false">Do you also sell batteries?<span aria-hidden="true">+</span></button>
       <div class="faq-a"><p>Our advice is separate from any sale. If you want a battery afterwards, we discuss who is best placed to install it.</p></div>
       <button class="faq-q" type="button" aria-expanded="false">What does an energy check cost?<span aria-hidden="true">+</span></button>
-      <div class="faq-a"><p>From €129 including VAT. If a cable or access point is needed, you hear the price beforehand.</p></div>
+      <div class="faq-a"><p>You get a fixed price beforehand in your quote. It depends on which devices we check and whether a cable or access point is needed.</p></div>
     </div>
   </div>
 </section>
@@ -233,7 +238,7 @@
           <select name="klant"><option>My home</option><option>My business</option></select>
         </label>
         <label>What is it about?
-          <select name="onderwerp"><option>Network or wifi</option><option>Cameras or doorbell</option><option>Smart home or energy</option><option>PC, laptop or printer</option><option>TV or speakers</option><option>Email or domain</option><option>AI for email and admin</option><option>Website, webshop or app</option><option>IT management or subscription</option><option>Ad blocking</option><option selected>Energy check</option><option>Backup internet</option><option>Holiday rental wifi</option><option>Something else</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Network or wifi</option><option data-k="camera">Cameras or doorbell</option><option data-k="slim">Smart home or energy</option><option data-k="pc">PC, laptop or printer</option><option data-k="tv">TV or speakers</option><option data-k="mail">Email or domain</option><option data-k="ai">AI for email and admin</option><option data-k="web">Website, webshop or app</option><option data-k="beheer">IT management or subscription</option><option data-k="reclame">Ad blocking</option><option data-k="energie" selected>Energy check</option><option data-k="reserve">Backup internet</option><option data-k="verhuur">Holiday rental wifi</option><option data-k="anders">Something else</option></select>
         </label>
       </div>
       <label>Your question<textarea name="bericht" rows="5" required></textarea></label>

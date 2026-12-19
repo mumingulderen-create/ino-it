@@ -83,9 +83,13 @@
         <h2 id="kort-titel">At a glance</h2>
         <div class="fact-row"><span>Email and domain setup</span><b>from €295</b></div><div class="fact-row"><span>Licence, e.g. Microsoft 365</span><b>from €6.07/month</b></div><div class="fact-row"><span>Domain and email</span><b>In your name</b></div>
         <ul><li>SPF, DKIM and DMARC as standard</li><li>Two-step verification for everyone</li><li>Switch without losing email</li></ul>
+        <p class="facts-noot">At home: including VAT. Business: guide price excluding VAT.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Power, network and IT in one appointment.</strong> We run the cable, fit the socket and set up the technology. You get it handed over working, from one point of contact.</p></div>
 </section>
 
 <section class="section">
@@ -114,21 +118,22 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>Business</h3>
-        <p>Excluding VAT</p>
+        <div class="offer-kop"><h3>Business</h3><span class="prijs-badge zakelijk">Business · guide price excl. VAT</span></div>
+        
         <div class="offer-item"><b>Email and domain setup</b><span class="op">from €295</span><p>With two-step verification, DMARC and moving your old email. Three mailboxes included; each extra mailbox €25.</p></div>
         <div class="offer-item"><b>Licences</b><span class="op">Separate</span><p>Microsoft 365 Business Basic from €6.07, Google Workspace from €6.80 per user per month.</p></div>
         <div class="offer-item"><b>Email check</b><span class="op">Free</span><p>We test your domain with the free Internet.nl test and show you the before and after.</p></div>
         <div class="offer-item"><b>Mailbox backup</b><span class="op">In Management Basic</span><p>Part of every management plan.</p></div>
       </div>
       <div class="offer">
-        <h3>At home</h3>
-        <p>Including VAT</p>
+        <div class="offer-kop"><h3>At home</h3><span class="prijs-badge thuis">Private · incl. VAT</span></div>
+        
         <div class="offer-item"><b>Security check for your email</b><span class="op">from €65</span><p>Two-step verification, a password manager and a backup.</p></div>
         <div class="offer-item"><b>Email on all your devices</b><span class="op">€55 per hour</span><p>Phone, tablet and laptop set up properly.</p></div>
         <div class="offer-item"><b>Your own family domain</b><span class="op">€55 per hour</span><p>For example name@yourfamilyname.nl. Plus the cost of the domain.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Not included, unless stated:</b> Licences: Microsoft 365 from €6.07 or Google Workspace from €6.80 per user per month. Domain costs. Equipment, materials, brackets and software licences are listed separately on your quote in advance.</p>
   </div>
 </section>
 
@@ -234,7 +239,7 @@
           <select name="klant"><option>My home</option><option>My business</option></select>
         </label>
         <label>What is it about?
-          <select name="onderwerp"><option>Network or wifi</option><option>Cameras or doorbell</option><option>Smart home or energy</option><option>PC, laptop or printer</option><option>TV or speakers</option><option selected>Email or domain</option><option>AI for email and admin</option><option>Website, webshop or app</option><option>IT management or subscription</option><option>Ad blocking</option><option>Energy check</option><option>Backup internet</option><option>Holiday rental wifi</option><option>Something else</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Network or wifi</option><option data-k="camera">Cameras or doorbell</option><option data-k="slim">Smart home or energy</option><option data-k="pc">PC, laptop or printer</option><option data-k="tv">TV or speakers</option><option data-k="mail" selected>Email or domain</option><option data-k="ai">AI for email and admin</option><option data-k="web">Website, webshop or app</option><option data-k="beheer">IT management or subscription</option><option data-k="reclame">Ad blocking</option><option data-k="energie">Energy check</option><option data-k="reserve">Backup internet</option><option data-k="verhuur">Holiday rental wifi</option><option data-k="anders">Something else</option></select>
         </label>
       </div>
       <label>Your question<textarea name="bericht" rows="5" required></textarea></label>

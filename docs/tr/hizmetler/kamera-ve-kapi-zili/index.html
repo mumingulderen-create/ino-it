@@ -83,9 +83,13 @@
         <h2 id="kort-titel">Kısaca</h2>
         <div class="fact-row"><span>Evde görüntülü kapı zili</span><b>€109'dan itibaren</b></div><div class="fact-row"><span>İşletme için 4 kamera</span><b>€1.200'den itibaren</b></div><div class="fact-row"><span>Bakım</span><b>Aylık €10–25</b></div>
         <ul><li>Kayıtlar üreticide değil, sizde</li><li>İnternete açık port yok</li><li>GDPR'a (AVG) uygun gizlilik ayarları</li></ul>
+        <p class="facts-noot">Ev: KDV dahil. Kurumsal: tahmini fiyat, KDV hariç.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Elektrik, ağ ve BT tek randevuda.</strong> Kabloyu çekiyor, prizi takıyor ve teknolojiyi kuruyoruz. Her şeyi çalışır durumda, tek bir muhatapla teslim alırsınız.</p></div>
 </section>
 
 <section class="section">
@@ -114,21 +118,22 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>Ev</h3>
-        <p>KDV dahil</p>
+        <div class="offer-kop"><h3>Ev</h3><span class="prijs-badge thuis">Bireysel · KDV dahil</span></div>
+        
         <div class="offer-item"><b>Görüntülü kapı zili, gizliliğe uygun</b><span class="op">€109'dan itibaren</span><p>Zil trafosunun kontrolü, montaj, hareket alanları, gizlilik maskeleri ve kısa saklama süresi.</p></div>
         <div class="offer-item"><b>Evin çevresine 2 kamera</b><span class="op">€799'dan itibaren</span><p>Kablolu; evde kayıt cihazı ve telefondan izleme ile.</p></div>
         <div class="offer-item"><b>Mevcut kameraları güvenli hale getirme</b><span class="op">Saatlik €55</span><p>Yeni şifreler, güncellemeler ve ayrı bir ağ.</p></div>
       </div>
       <div class="offer">
-        <h3>Kurumsal</h3>
-        <p>KDV hariç, kurulum dahil</p>
+        <div class="offer-kop"><h3>Kurumsal</h3><span class="prijs-badge zakelijk">Kurumsal · tahmini fiyat, KDV hariç</span></div>
+        <p>Kurulum dahil</p>
         <div class="offer-item"><b>Kayıt cihazıyla 4 kamera</b><span class="op">€1.200'den itibaren</span><p>Ayrı ağ, VPN ile uzaktan erişim ve gizlilik ayarları dahil.</p></div>
         <div class="offer-item"><b>Kayıt cihazıyla 8 kamera</b><span class="op">€2.500'den itibaren</span><p>Daha büyük binalar, araziler ve otoparklar için.</p></div>
         <div class="offer-item"><b>Bakım ve güncellemeler</b><span class="op">Aylık €10–25</span><p>Güncellemeler, kayıt kontrolü ve temiz lensler.</p></div>
         <div class="offer-item"><b>Tabela ve kamera politikası</b><span class="op">Dahil</span><p>Neyi, neden çektiğiniz ve görüntüleri ne kadar sakladığınız.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Belirtilmedikçe dahil değildir:</b> Bakım ve güncellemeler ayrı bir aboneliktir (aylık €10–25). Cihazlar, malzeme, askı aparatları ve yazılım lisansları teklifinizde önceden ve ayrıca belirtilir.</p>
   </div>
 </section>
 
@@ -234,7 +239,7 @@
           <select name="klant"><option>Evim için</option><option>İşletmem için</option></select>
         </label>
         <label>Konu nedir?
-          <select name="onderwerp"><option>Ağ veya wifi</option><option selected>Kamera veya kapı zili</option><option>Akıllı ev veya enerji</option><option>Bilgisayar, laptop veya yazıcı</option><option>Televizyon veya hoparlör</option><option>E-posta veya alan adı</option><option>E-posta ve muhasebe için yapay zeka</option><option>Web sitesi, e-ticaret veya uygulama</option><option>BT yönetimi veya abonelik</option><option>Reklam engelleme</option><option>Enerji kontrolü</option><option>Yedek internet</option><option>Tatil kiralamaları için wifi</option><option>Başka bir konu</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Ağ veya wifi</option><option data-k="camera" selected>Kamera veya kapı zili</option><option data-k="slim">Akıllı ev veya enerji</option><option data-k="pc">Bilgisayar, laptop veya yazıcı</option><option data-k="tv">Televizyon veya hoparlör</option><option data-k="mail">E-posta veya alan adı</option><option data-k="ai">E-posta ve muhasebe için yapay zeka</option><option data-k="web">Web sitesi, e-ticaret veya uygulama</option><option data-k="beheer">BT yönetimi veya abonelik</option><option data-k="reclame">Reklam engelleme</option><option data-k="energie">Enerji kontrolü</option><option data-k="reserve">Yedek internet</option><option data-k="verhuur">Tatil kiralamaları için wifi</option><option data-k="anders">Başka bir konu</option></select>
         </label>
       </div>
       <label>Sorunuz<textarea name="bericht" rows="5" required></textarea></label>

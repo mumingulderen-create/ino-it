@@ -83,9 +83,13 @@
         <h2 id="kort-titel">In het kort</h2>
         <div class="fact-row"><span>Videodeurbel thuis</span><b>vanaf € 109</b></div><div class="fact-row"><span>4 camera's zakelijk</span><b>vanaf € 1.200</b></div><div class="fact-row"><span>Onderhoud</span><b>€ 10–25 p/m</b></div>
         <ul><li>Opslag in huis, niet bij de fabrikant</li><li>Geen open poorten naar internet</li><li>Privacy-instellingen volgens de AVG</li></ul>
+        <p class="facts-noot">Thuis: inclusief btw. Zakelijk: richtprijs exclusief btw.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Elektra, netwerk en IT in één afspraak.</strong> Wij trekken de kabel, plaatsen het stopcontact en richten de techniek in. Je krijgt het werkend opgeleverd, van één aanspreekpunt.</p></div>
 </section>
 
 <section class="section">
@@ -114,21 +118,22 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>Thuis</h3>
-        <p>Inclusief btw</p>
+        <div class="offer-kop"><h3>Thuis</h3><span class="prijs-badge thuis">Particulier · incl. btw</span></div>
+        
         <div class="offer-item"><b>Videodeurbel, privacy-proof</b><span class="op">vanaf € 109</span><p>Beltrafo controleren, ophangen, detectiezones, privacymaskers en een korte bewaartijd.</p></div>
         <div class="offer-item"><b>2 camera's rond het huis</b><span class="op">vanaf € 799</span><p>Bedraad, met een recorder in huis en meekijken op je telefoon.</p></div>
         <div class="offer-item"><b>Bestaande camera's veilig maken</b><span class="op">€ 55 per uur</span><p>Nieuwe wachtwoorden, updates en een apart netwerk.</p></div>
       </div>
       <div class="offer">
-        <h3>Zakelijk</h3>
-        <p>Exclusief btw, inclusief installatie</p>
+        <div class="offer-kop"><h3>Zakelijk</h3><span class="prijs-badge zakelijk">Zakelijk · richtprijs excl. btw</span></div>
+        <p>Inclusief installatie</p>
         <div class="offer-item"><b>4 camera's met recorder</b><span class="op">vanaf € 1.200</span><p>Inclusief apart netwerk, toegang op afstand via VPN en privacy-instellingen.</p></div>
         <div class="offer-item"><b>8 camera's met recorder</b><span class="op">vanaf € 2.500</span><p>Voor grotere panden, terreinen en parkeerplaatsen.</p></div>
         <div class="offer-item"><b>Onderhoud en updates</b><span class="op">€ 10–25 p/m</span><p>Updates, controle van opnames en schone lenzen.</p></div>
         <div class="offer-item"><b>Bord en cameraprotocol</b><span class="op">inbegrepen</span><p>Wat je filmt, waarom, en hoe lang je de beelden bewaart.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Niet inbegrepen, tenzij het erbij staat:</b> Onderhoud en updates zijn een apart abonnement (€ 10–25 p/m). Apparatuur, materiaal, beugels en softwarelicenties staan apart en vooraf op je offerte.</p>
   </div>
 </section>
 
@@ -234,7 +239,7 @@
           <select name="klant"><option>Thuis</option><option>Mijn bedrijf</option></select>
         </label>
         <label>Waar gaat het over?
-          <select name="onderwerp"><option>Netwerk of wifi</option><option selected>Camera's of deurbel</option><option>Slim wonen of energie</option><option>Pc, laptop of printer</option><option>Tv of speakers</option><option>Mail of domein</option><option>AI voor mail en administratie</option><option>Website, webshop of app</option><option>Beheer of abonnement</option><option>Reclame blokkeren</option><option>Energiecheck</option><option>Reserve-internet</option><option>Wifi voor vakantieverhuur</option><option>Iets anders</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Netwerk of wifi</option><option data-k="camera" selected>Camera's of deurbel</option><option data-k="slim">Slim wonen of energie</option><option data-k="pc">Pc, laptop of printer</option><option data-k="tv">Tv of speakers</option><option data-k="mail">Mail of domein</option><option data-k="ai">AI voor mail en administratie</option><option data-k="web">Website, webshop of app</option><option data-k="beheer">Beheer of abonnement</option><option data-k="reclame">Reclame blokkeren</option><option data-k="energie">Energiecheck</option><option data-k="reserve">Reserve-internet</option><option data-k="verhuur">Wifi voor vakantieverhuur</option><option data-k="anders">Iets anders</option></select>
         </label>
       </div>
       <label>Je vraag<textarea name="bericht" rows="5" required></textarea></label>

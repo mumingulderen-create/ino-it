@@ -83,9 +83,13 @@
         <h2 id="kort-titel">In het kort</h2>
         <div class="fact-row"><span>Windows 10-check</span><b>vanaf € 59</b></div><div class="fact-row"><span>Nieuwe laptop startklaar</span><b>vanaf € 75</b></div><div class="fact-row"><span>Thuiswerkplek</span><b>vanaf € 219</b></div>
         <ul><li>Aan huis, in de regio Harderwijk en Utrecht</li><li>Eerlijk advies: repareren of vervangen</li><li>Ook printer, tv en speakers</li></ul>
+        <p class="facts-noot">Thuis: inclusief btw. Zakelijk: richtprijs exclusief btw.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Elektra, netwerk en IT in één afspraak.</strong> Wij trekken de kabel, plaatsen het stopcontact en richten de techniek in. Je krijgt het werkend opgeleverd, van één aanspreekpunt.</p></div>
 </section>
 
 <section class="section">
@@ -114,8 +118,8 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>Thuis</h3>
-        <p>Inclusief btw</p>
+        <div class="offer-kop"><h3>Thuis</h3><span class="prijs-badge thuis">Particulier · incl. btw</span></div>
+        
         <div class="offer-item"><b>Windows 10-check</b><span class="op">vanaf € 59</span><p>Check en upgrade. Met SSD en herinstallatie vanaf € 129, inclusief SSD.</p></div>
         <div class="offer-item"><b>Nieuwe laptop startklaar</b><span class="op">vanaf € 75</span><p>Overzetten, updates, mail, back-up en wachtwoordmanager.</p></div>
         <div class="offer-item"><b>Thuiswerkplek</b><span class="op">vanaf € 219</span><p>Stopcontact, netwerkpunt, licht en kabels. Zonder apparatuur.</p></div>
@@ -124,14 +128,15 @@
         <div class="offer-item"><b>Printer op wifi</b><span class="op">vanaf € 39</span><p>Installeren op al je apparaten, met inktadvies.</p></div>
       </div>
       <div class="offer">
-        <h3>Zakelijk</h3>
-        <p>Exclusief btw</p>
+        <div class="offer-kop"><h3>Zakelijk</h3><span class="prijs-badge zakelijk">Zakelijk · richtprijs excl. btw</span></div>
+        
         <div class="offer-item"><b>Werkplekken inrichten</b><span class="op">€ 85 per uur</span><p>Laptops klaarzetten met Windows 11 en Microsoft 365 of Google Workspace.</p></div>
         <div class="offer-item"><b>Oude Windows 10-pc's</b><span class="op">vanaf € 49 per pc</span><p>Per apparaat een plan: upgraden, een SSD of vervangen.</p></div>
         <div class="offer-item"><b>Thuiswerkplekken voor personeel</b><span class="op">vanaf € 199 per werkplek</span><p>Elektra en IT in één bezoek, ook bij je mensen thuis.</p></div>
         <div class="offer-item"><b>Scanners en printers die mailen</b><span class="op">€ 85 per uur</span><p>Opnieuw instellen nu Microsoft een oude inlogmethode heeft uitgezet.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Niet inbegrepen, tenzij het erbij staat:</b> De beugel bij tv ophangen en de tv-wand, en apparatuur bij de thuiswerkplek. Een SSD alleen in het pakket met SSD. Apparatuur, materiaal, beugels en softwarelicenties staan apart en vooraf op je offerte.</p>
   </div>
 </section>
 
@@ -237,7 +242,7 @@
           <select name="klant"><option>Thuis</option><option>Mijn bedrijf</option></select>
         </label>
         <label>Waar gaat het over?
-          <select name="onderwerp"><option>Netwerk of wifi</option><option>Camera's of deurbel</option><option>Slim wonen of energie</option><option selected>Pc, laptop of printer</option><option>Tv of speakers</option><option>Mail of domein</option><option>AI voor mail en administratie</option><option>Website, webshop of app</option><option>Beheer of abonnement</option><option>Reclame blokkeren</option><option>Energiecheck</option><option>Reserve-internet</option><option>Wifi voor vakantieverhuur</option><option>Iets anders</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Netwerk of wifi</option><option data-k="camera">Camera's of deurbel</option><option data-k="slim">Slim wonen of energie</option><option data-k="pc" selected>Pc, laptop of printer</option><option data-k="tv">Tv of speakers</option><option data-k="mail">Mail of domein</option><option data-k="ai">AI voor mail en administratie</option><option data-k="web">Website, webshop of app</option><option data-k="beheer">Beheer of abonnement</option><option data-k="reclame">Reclame blokkeren</option><option data-k="energie">Energiecheck</option><option data-k="reserve">Reserve-internet</option><option data-k="verhuur">Wifi voor vakantieverhuur</option><option data-k="anders">Iets anders</option></select>
         </label>
       </div>
       <label>Je vraag<textarea name="bericht" rows="5" required></textarea></label>

@@ -83,9 +83,13 @@
         <h2 id="kort-titel">Kısaca</h2>
         <div class="fact-row"><span>Raspberry Pi ile reklam engelleyici</span><b>€129'dan itibaren</b></div><div class="fact-row"><span>Kendi cihazınızda</span><b>€59'dan itibaren</b></div><div class="fact-row"><span>Kurumsal DNS filtresi</span><b>Yönetim Temel'de</b></div>
         <ul><li>Wifi ağınızdaki her cihazda çalışır</li><li>Açık kaynak, abonelik gerekmez</li><li>Dürüstçe: YouTube reklamları kalır</li></ul>
+        <p class="facts-noot">Ev: KDV dahil. Kurumsal: tahmini fiyat, KDV hariç.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Elektrik, ağ ve BT tek randevuda.</strong> Kabloyu çekiyor, prizi takıyor ve teknolojiyi kuruyoruz. Her şeyi çalışır durumda, tek bir muhatapla teslim alırsınız.</p></div>
 </section>
 
 <section class="section">
@@ -114,20 +118,21 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>Ev</h3>
-        <p>KDV dahil</p>
+        <div class="offer-kop"><h3>Ev</h3><span class="prijs-badge thuis">Bireysel · KDV dahil</span></div>
+        
         <div class="offer-item"><b>Bütün ev için reklam engelleyici</b><span class="op">€129'dan itibaren</span><p>Kutu, adaptör ve hafıza kartıyla Raspberry Pi, kurulum, modeminize bağlama ve açıklama.</p></div>
         <div class="offer-item"><b>Kendi cihazınızda</b><span class="op">€59'dan itibaren</span><p>Zaten bir Raspberry Pi, NAS veya ev sunucunuz var mı? O zaman yazılımı onun üzerine kuruyoruz.</p></div>
         <div class="offer-item"><b>Çocuk filtresi veya dışarıda VPN</b><span class="op">Saatlik €55</span><p>Cihaz bazında ek ayarlar veya telefonunuzun dışarıdayken de kendi filtrenizi kullanması.</p></div>
         <div class="offer-item"><b>Güncellemeler ve yardım</b><span class="op">aylık €9,95'ten itibaren</span><p>Yazılımı ve filtre listelerini düzenli destek aboneliğinin bir parçası olarak güncel tutuyoruz.</p></div>
       </div>
       <div class="offer">
-        <h3>Kurumsal</h3>
-        <p>KDV hariç</p>
+        <div class="offer-kop"><h3>Kurumsal</h3><span class="prijs-badge zakelijk">Kurumsal · tahmini fiyat, KDV hariç</span></div>
+        
         <div class="offer-item"><b>Ofisiniz için DNS filtresi</b><span class="op">Yönetim Temel'de</span><p>Tüm şirket ağında oltalama, kötü amaçlı yazılım ve reklamları engeller; misafir ağı ayrı kalır.</p></div>
         <div class="offer-item"><b>BT yönetiminin bir parçası</b><span class="op">Aylık €29'dan itibaren</span><p>Filtre, güncellemeler ve genel bakış tek bir yönetim sözleşmesinde, kullanıcı başına.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Belirtilmedikçe dahil değildir:</b> 'Kendi cihazınızda' seçeneğinde kendi Raspberry Pi, NAS veya ev sunucunuzu kullanırsınız. Çocuk filtresi veya VPN saatlik ücretlendirilir. Cihazlar, malzeme, askı aparatları ve yazılım lisansları teklifinizde önceden ve ayrıca belirtilir.</p>
   </div>
 </section>
 
@@ -235,7 +240,7 @@
           <select name="klant"><option>Evim için</option><option>İşletmem için</option></select>
         </label>
         <label>Konu nedir?
-          <select name="onderwerp"><option>Ağ veya wifi</option><option>Kamera veya kapı zili</option><option>Akıllı ev veya enerji</option><option>Bilgisayar, laptop veya yazıcı</option><option>Televizyon veya hoparlör</option><option>E-posta veya alan adı</option><option>E-posta ve muhasebe için yapay zeka</option><option>Web sitesi, e-ticaret veya uygulama</option><option>BT yönetimi veya abonelik</option><option selected>Reklam engelleme</option><option>Enerji kontrolü</option><option>Yedek internet</option><option>Tatil kiralamaları için wifi</option><option>Başka bir konu</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Ağ veya wifi</option><option data-k="camera">Kamera veya kapı zili</option><option data-k="slim">Akıllı ev veya enerji</option><option data-k="pc">Bilgisayar, laptop veya yazıcı</option><option data-k="tv">Televizyon veya hoparlör</option><option data-k="mail">E-posta veya alan adı</option><option data-k="ai">E-posta ve muhasebe için yapay zeka</option><option data-k="web">Web sitesi, e-ticaret veya uygulama</option><option data-k="beheer">BT yönetimi veya abonelik</option><option data-k="reclame" selected>Reklam engelleme</option><option data-k="energie">Enerji kontrolü</option><option data-k="reserve">Yedek internet</option><option data-k="verhuur">Tatil kiralamaları için wifi</option><option data-k="anders">Başka bir konu</option></select>
         </label>
       </div>
       <label>Sorunuz<textarea name="bericht" rows="5" required></textarea></label>

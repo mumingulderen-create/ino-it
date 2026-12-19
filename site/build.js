@@ -90,6 +90,23 @@ const dienst = (lang, key) => {
   return d;
 };
 
+// Prijssoort: thuis = particulier incl. btw, zakelijk = richtprijs excl. btw.
+// Een aanbodblok krijgt zijn soort uit de noot ("Inclusief btw…" of "Exclusief btw…").
+const soortVan = (lang, noot) => {
+  const P = TALEN[lang].ui.prijs;
+  if (noot.startsWith(P.inclPrefix)) return 'thuis';
+  if (noot.startsWith(P.exclPrefix)) return 'zakelijk';
+  return null;
+};
+const badge = (lang, soort) => (soort ? `<span class="prijs-badge ${soort}">${TALEN[lang].ui.prijs[soort]}</span>` : '');
+// Rest van de noot na "Inclusief btw" of "Exclusief btw" (bijv. "per gebruiker per maand"), met hoofdletter
+const restNoot = (lang, noot) => {
+  const P = TALEN[lang].ui.prijs;
+  if (!soortVan(lang, noot)) return noot;
+  const rest = noot.replace(P.inclPrefix, '').replace(P.exclPrefix, '').replace(/^[,\s]+/, '');
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+};
+
 const privacyUrl = (lang) => `${startUrl(lang)}${TALEN[lang].privacy.slug}/`;
 // Pagina's zonder eigen contactblok sturen "Contact" naar het formulier op de homepage
 const contactLink = (lang, key) => (key === 'home' || key.startsWith('dienst:') ? '#contact' : `${startUrl(lang)}#contact`);
@@ -290,7 +307,7 @@ function contact(lang, onderwerp) {
           <select name="klant">${lijst(c.voorOpties, (o) => `<option>${o}</option>`)}</select>
         </label>
         <label>${c.onderwerp}
-          <select name="onderwerp">${lijst(c.onderwerpen, ([k, o]) => `<option${k === onderwerp ? ' selected' : ''}>${o}</option>`)}</select>
+          <select name="onderwerp">${lijst(c.onderwerpen, ([k, o]) => `<option data-k="${k}"${k === onderwerp ? ' selected' : ''}>${o}</option>`)}</select>
         </label>
       </div>
       <label>${c.vraag}<textarea name="bericht" rows="5" required></textarea></label>
@@ -314,6 +331,43 @@ function dienstKaart(lang, key, metPunten) {
       </a>`;
 }
 
+// Pakketkaart: prijs, voor wie, wat erin zit en wat niet, met knoppen om direct te plannen of te appen.
+// Gebruikt op de homepage (Snel geregeld) en op dienstpagina's met pakketten.
+function pakketKaart(lang, p) {
+  const P = TALEN[lang].ui.prijs;
+  const wa = `${WA}?text=${encodeURIComponent(P.waTekst.replace('{pakket}', kaal(p.naam)))}`;
+  const naam = p.dienst ? `<a href="${dienstUrl(lang, dienst(lang, p.dienst))}">${p.naam}</a>` : p.naam;
+  return `
+      <article class="deal${p.uitgelicht ? ' highlight' : ''}">
+        ${badge(lang, p.soort)}
+        <h3>${naam}</h3>
+        ${p.voor ? `<p class="deal-voor">${p.voor}</p>` : ''}
+        <p class="deal-prijs">${p.prijs}${p.per ? ` <small>${p.per}</small>` : ''}</p>
+        <p class="deal-kop">${P.wel}</p>
+        <ul class="deal-wel">${lijst(p.wel, (w) => `<li>${w}</li>`)}</ul>
+        ${p.niet && p.niet.length ? `<p class="deal-kop">${P.niet}</p>
+        <ul class="deal-niet">${lijst(p.niet, (w) => `<li>${w}</li>`)}</ul>` : ''}
+        <div class="deal-knoppen">
+          <a class="btn btn-primary" href="#contact" data-onderwerp="${p.onderwerp || ''}" data-vraag="${attr(P.vraagTekst.replace('{pakket}', kaal(p.naam)))}">${P.plan}</a>
+          <a class="btn btn-ghost" href="${wa}">${P.app}</a>
+        </div>
+      </article>`;
+}
+function pakkettenSectie(lang, s, extraKlasse) {
+  return `
+<section class="section${extraKlasse}" id="${s.id || 'pakketten'}">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">${s.eyebrow}</p>
+      <h2>${s.h2}</h2>
+      <p>${s.p}</p>
+    </div>
+    <div class="deal-grid">${lijst(s.items, (p) => pakketKaart(lang, p))}
+    </div>${s.noot ? `
+    <p class="niet-in">${s.noot}</p>` : ''}
+  </div>
+</section>`;
+}
 function pagina(lang, key, url, titel, meta, body) {
   const alternatief = key === '404' ? '' : `
 <link rel="canonical" href="${DOMEIN}${url}">
@@ -414,9 +468,20 @@ function homePagina(lang) {
   </div>
 </section>
 
-<section class="usp">
-  <div class="container usp-grid"><p>${H.usp}</p></div>
+<section class="usp usp-groot" id="waarom">
+  <div class="container">
+    <div class="usp-intro">
+      <p class="eyebrow">${H.usp.eyebrow}</p>
+      <h2>${H.usp.h2}</h2>
+      <p>${H.usp.p}</p>
+    </div>
+    <div class="usp-kolommen">${lijst(H.usp.kolommen, ([titel, items]) => `
+      <div class="usp-kolom"><h3>${titel}</h3><ul>${lijst(items, (i) => `<li>${i}</li>`)}</ul></div>`)}
+    </div>
+    <div class="usp-slot"><p>${H.usp.slot}</p><a class="btn btn-primary" href="#contact">${H.usp.knop}</a></div>
+  </div>
 </section>
+${pakkettenSectie(lang, { ...H.snel, id: 'snel' }, ' soft')}
 
 <section class="section" id="diensten">
   <div class="container">
@@ -435,6 +500,7 @@ function homePagina(lang) {
     <div class="section-heading">
       <p class="eyebrow">${H.thuis.eyebrow}</p>
       <h2>${H.thuis.h2}</h2>
+      ${badge(lang, 'thuis')}
       <p>${H.thuis.p}</p>
     </div>
     <div class="package-grid">${lijst(H.thuis.pakketten, pakket)}</div>
@@ -457,6 +523,7 @@ function homePagina(lang) {
     <div class="section-heading">
       <p class="eyebrow">${H.zakelijk.eyebrow}</p>
       <h2>${H.zakelijk.h2}</h2>
+      ${badge(lang, 'zakelijk')}
       <p>${H.zakelijk.p}</p>
     </div>
     <div class="price-grid">${lijst(H.zakelijk.kaarten, prijskaart)}
@@ -534,11 +601,15 @@ function dienstPagina(lang, d) {
         <h2 id="kort-titel">${D.kort}</h2>
         ${lijst(d.kortRijen, ([l, p]) => `<div class="fact-row"><span>${l}</span><b>${p}</b></div>`)}
         <ul>${lijst(d.kortChecks, (c) => `<li>${c}</li>`)}</ul>
+        <p class="facts-noot">${u.prijs.kortNoot}</p>
       </aside>
     </div>
   </div>
 </section>
-
+<section class="usp">
+  <div class="container usp-grid"><p>${D.usp}</p></div>
+</section>
+${d.pakketten ? pakkettenSectie(lang, d.pakketten, ' soft') : ''}
 <section class="section">
   <div class="container">
     <div class="section-heading">
@@ -560,11 +631,12 @@ function dienstPagina(lang, d) {
     </div>
     <div class="offer-grid">${lijst(d.aanbod, (k) => `
       <div class="offer">
-        <h3>${k.titel}</h3>
-        <p>${k.noot}</p>${lijst(k.items, ([n, pr, t]) => `
+        <div class="offer-kop"><h3>${k.titel}</h3>${badge(lang, soortVan(lang, k.noot))}</div>
+        ${restNoot(lang, k.noot) ? `<p>${restNoot(lang, k.noot)}</p>` : ''}${lijst(k.items, ([n, pr, t]) => `
         <div class="offer-item"><b>${n}</b><span class="op">${pr}</span><p>${t}</p></div>`)}
       </div>`)}
     </div>
+    <p class="niet-in"><b>${u.prijs.nietInKop}</b> ${d.nietIn ? `${d.nietIn} ` : ''}${u.prijs.nietInAlgemeen}</p>
   </div>
 </section>
 

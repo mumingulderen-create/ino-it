@@ -83,9 +83,13 @@
         <h2 id="kort-titel">At a glance</h2>
         <div class="fact-row"><span>Smart thermostat</span><b>from €99</b></div><div class="fact-row"><span>Energy control</span><b>from €129</b></div><div class="fact-row"><span>Smart lighting</span><b>from €149 per room</b></div>
         <ul><li>Meter cupboard and settings by one company</li><li>Matter and local control where possible</li><li>Honest about payback time</li></ul>
+        <p class="facts-noot">At home: including VAT. Business: guide price excluding VAT.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Power, network and IT in one appointment.</strong> We run the cable, fit the socket and set up the technology. You get it handed over working, from one point of contact.</p></div>
 </section>
 
 <section class="section">
@@ -114,21 +118,22 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>At home</h3>
-        <p>Including VAT</p>
+        <div class="offer-kop"><h3>At home</h3><span class="prijs-badge thuis">Private · incl. VAT</span></div>
+        
         <div class="offer-item"><b>Smart thermostat</b><span class="op">from €99</span><p>Fitted, connected to your boiler or heat pump and set up.</p></div>
         <div class="offer-item"><b>Smart lighting</b><span class="op">from €149 per room</span><p>Built-in switches, dimmers and scenes. Materials separate.</p></div>
         <div class="offer-item"><b>Energy control</b><span class="op">from €129</span><p>Setting up control for charger, battery and appliances. Equipment quoted separately.</p></div>
-        <div class="offer-item"><b>EV charger at home</b><span class="op">from €1,595</span><p>Charger and single-phase installation, up to 10 metres of cable. Load balancing + €175. Via INO Techniek en Installatie.</p></div>
+        <div class="offer-item"><b>EV charger at home</b><span class="op">On quote</span><p>Through INO Techniek en Installatie, with smart charging and load balancing.</p></div>
       </div>
       <div class="offer">
-        <h3>Business</h3>
-        <p>Excluding VAT</p>
+        <div class="offer-kop"><h3>Business</h3><span class="prijs-badge zakelijk">Business · guide price excl. VAT</span></div>
+        
         <div class="offer-item"><b>Charging points for your car park</b><span class="op">On quote</span><p>Ready for the 2027 charging obligation, with the right distribution over your connection.</p></div>
         <div class="offer-item"><b>Charging within your connection</b><span class="op">On quote</span><p>Spreading charging points smartly and flattening peaks, without a heavier connection.</p></div>
         <div class="offer-item"><b>Smart lighting and sensors</b><span class="op">On quote</span><p>For office and workshop: lights that switch off when nobody is there.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Not included, unless stated:</b> Materials for smart lighting and equipment for energy control. Equipment, materials, brackets and software licences are listed separately on your quote in advance.</p>
   </div>
 </section>
 
@@ -234,7 +239,7 @@
           <select name="klant"><option>My home</option><option>My business</option></select>
         </label>
         <label>What is it about?
-          <select name="onderwerp"><option>Network or wifi</option><option>Cameras or doorbell</option><option selected>Smart home or energy</option><option>PC, laptop or printer</option><option>TV or speakers</option><option>Email or domain</option><option>AI for email and admin</option><option>Website, webshop or app</option><option>IT management or subscription</option><option>Ad blocking</option><option>Energy check</option><option>Backup internet</option><option>Holiday rental wifi</option><option>Something else</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Network or wifi</option><option data-k="camera">Cameras or doorbell</option><option data-k="slim" selected>Smart home or energy</option><option data-k="pc">PC, laptop or printer</option><option data-k="tv">TV or speakers</option><option data-k="mail">Email or domain</option><option data-k="ai">AI for email and admin</option><option data-k="web">Website, webshop or app</option><option data-k="beheer">IT management or subscription</option><option data-k="reclame">Ad blocking</option><option data-k="energie">Energy check</option><option data-k="reserve">Backup internet</option><option data-k="verhuur">Holiday rental wifi</option><option data-k="anders">Something else</option></select>
         </label>
       </div>
       <label>Your question<textarea name="bericht" rows="5" required></textarea></label>

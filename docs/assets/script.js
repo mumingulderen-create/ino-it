@@ -76,5 +76,19 @@ if (form && form.dataset.ajax) form.addEventListener('submit', async (e) => {
   }
 });
 
+// Knop "Plan dit" bij een pakket: onderwerp kiezen en de vraag alvast invullen.
+// Bij een ander pakket wisselt alleen de standaardzin; wat de bezoeker zelf typte, blijft staan.
+const planKnoppen = [...document.querySelectorAll('[data-vraag]')];
+planKnoppen.forEach((a) => a.addEventListener('click', () => {
+  if (!form) return;
+  const optie = a.dataset.onderwerp && form.querySelector(`option[data-k="${a.dataset.onderwerp}"]`);
+  if (optie) optie.selected = true;
+  const vak = form.querySelector('textarea');
+  if (!vak) return;
+  const vorige = planKnoppen.map((k) => k.dataset.vraag).find((v) => vak.value.startsWith(v));
+  if (vorige) vak.value = a.dataset.vraag + vak.value.slice(vorige.length);
+  else if (!vak.value.trim()) vak.value = a.dataset.vraag;
+}));
+
 const jaar = document.getElementById('jaar');
 if (jaar) jaar.textContent = new Date().getFullYear();

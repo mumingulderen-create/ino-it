@@ -81,11 +81,15 @@
       </div>
       <aside class="facts-card" aria-labelledby="kort-titel">
         <h2 id="kort-titel">In het kort</h2>
-        <div class="fact-row"><span>Reserve-internet thuiswerkplek</span><b>vanaf € 149</b></div><div class="fact-row"><span>Reserve-internet zakelijk</span><b>vanaf € 295</b></div><div class="fact-row"><span>Beheer en bewaking</span><b>vanaf € 15 p/m</b></div>
+        <div class="fact-row"><span>Reserve-internet thuiswerkplek</span><b>Op offerte</b></div><div class="fact-row"><span>Reserve-internet zakelijk</span><b>Op offerte</b></div><div class="fact-row"><span>Beheer en bewaking</span><b>Op offerte</b></div>
         <ul><li>Reserve via een ander netwerk dan je vaste lijn</li><li>Getest bij oplevering, met de stekker eruit</li><li>Je hoort het als de reserve aanspringt</li></ul>
+        <p class="facts-noot">Thuis: inclusief btw. Zakelijk: richtprijs exclusief btw.</p>
       </aside>
     </div>
   </div>
+</section>
+<section class="usp">
+  <div class="container usp-grid"><p><strong>Elektra, netwerk en IT in één afspraak.</strong> Wij trekken de kabel, plaatsen het stopcontact en richten de techniek in. Je krijgt het werkend opgeleverd, van één aanspreekpunt.</p></div>
 </section>
 
 <section class="section">
@@ -114,19 +118,20 @@
     </div>
     <div class="offer-grid">
       <div class="offer">
-        <h3>Zakelijk</h3>
-        <p>Exclusief btw</p>
-        <div class="offer-item"><b>Reserve-internet voor winkel of kantoor</b><span class="op">vanaf € 295</span><p>Inrichten, testen en uitleg. Router, simkaart en noodstroom op offerte.</p></div>
+        <div class="offer-kop"><h3>Zakelijk</h3><span class="prijs-badge zakelijk">Zakelijk · richtprijs excl. btw</span></div>
+        
+        <div class="offer-item"><b>Reserve-internet voor winkel of kantoor</b><span class="op">Op offerte</span><p>Inrichten, testen en uitleg. Router, simkaart en noodstroom op offerte.</p></div>
         <div class="offer-item"><b>Noodstroom voor netwerk en pin</b><span class="op">Op offerte</span><p>Een noodstroomvoeding die past bij je apparatuur, met een test hoe lang hij het volhoudt.</p></div>
-        <div class="offer-item"><b>Beheer en bewaking</b><span class="op">vanaf € 15 p/m</span><p>Updates, bewaking van de reservelijn en een melding bij overschakelen. Het abonnement voor de simkaart komt apart.</p></div>
+        <div class="offer-item"><b>Beheer en bewaking</b><span class="op">Op offerte</span><p>Updates, bewaking van de reservelijn en een melding bij overschakelen. Het abonnement voor de simkaart komt apart.</p></div>
       </div>
       <div class="offer">
-        <h3>Thuis</h3>
-        <p>Inclusief btw</p>
-        <div class="offer-item"><b>Reserve-internet voor je thuiswerkplek</b><span class="op">vanaf € 149</span><p>Router met 4G of 5G inrichten, koppelen en testen. Apparatuur op offerte.</p></div>
+        <div class="offer-kop"><h3>Thuis</h3><span class="prijs-badge thuis">Particulier · incl. btw</span></div>
+        
+        <div class="offer-item"><b>Reserve-internet voor je thuiswerkplek</b><span class="op">Op offerte</span><p>Router met 4G of 5G inrichten, koppelen en testen. Apparatuur op offerte.</p></div>
         <div class="offer-item"><b>Noodstroom voor modem en router</b><span class="op">Op offerte</span><p>Zodat je wifi en je reserve blijven werken bij een korte stroomstoring.</p></div>
       </div>
     </div>
+    <p class="niet-in"><b>Niet inbegrepen, tenzij het erbij staat:</b> Router, simkaart en noodstroomvoeding: die staan op de offerte. Het abonnement voor de simkaart sluit je zelf af. Apparatuur, materiaal, beugels en softwarelicenties staan apart en vooraf op je offerte.</p>
   </div>
 </section>
 
@@ -232,7 +237,7 @@
           <select name="klant"><option>Thuis</option><option>Mijn bedrijf</option></select>
         </label>
         <label>Waar gaat het over?
-          <select name="onderwerp"><option>Netwerk of wifi</option><option>Camera's of deurbel</option><option>Slim wonen of energie</option><option>Pc, laptop of printer</option><option>Tv of speakers</option><option>Mail of domein</option><option>AI voor mail en administratie</option><option>Website, webshop of app</option><option>Beheer of abonnement</option><option>Reclame blokkeren</option><option>Energiecheck</option><option selected>Reserve-internet</option><option>Wifi voor vakantieverhuur</option><option>Iets anders</option></select>
+          <select name="onderwerp"><option data-k="netwerk">Netwerk of wifi</option><option data-k="camera">Camera's of deurbel</option><option data-k="slim">Slim wonen of energie</option><option data-k="pc">Pc, laptop of printer</option><option data-k="tv">Tv of speakers</option><option data-k="mail">Mail of domein</option><option data-k="ai">AI voor mail en administratie</option><option data-k="web">Website, webshop of app</option><option data-k="beheer">Beheer of abonnement</option><option data-k="reclame">Reclame blokkeren</option><option data-k="energie">Energiecheck</option><option data-k="reserve" selected>Reserve-internet</option><option data-k="verhuur">Wifi voor vakantieverhuur</option><option data-k="anders">Iets anders</option></select>
         </label>
       </div>
       <label>Je vraag<textarea name="bericht" rows="5" required></textarea></label>
