@@ -23,8 +23,8 @@ const MAIL = 'info@ino-it.nl';
 const KVK = '86669346';
 const BTW = 'NL004290158B83';
 const ADRES = 'Kaap Hoorndreef 12 B, 3563 AS Utrecht';
-// Werkgebied voor Google (gestructureerde gegevens): eerst regio Harderwijk, dan Utrecht
-const WERKGEBIED = ['Harderwijk', 'Ermelo', 'Putten', 'Nunspeet', 'Elburg', 'Zeewolde', 'Utrecht'];
+// Werkgebied voor Google (gestructureerde gegevens): eerst Utrecht, dan regio Harderwijk
+const WERKGEBIED = ['Utrecht', 'Harderwijk', 'Ermelo', 'Putten', 'Nunspeet', 'Elburg', 'Zeewolde'];
 // IndexNow (Bing, Yandex, Seznam, Naver): sleutel staat als <sleutel>.txt in de root; melden met node site/indexnow.js
 const INDEXNOW_KEY = '6b760e997372f568d89e0f4067afd837';
 // Google Analytics: metings-ID (begint met G-, mag openbaar zijn). Laadt pas na toestemming in de cookiemelding.
