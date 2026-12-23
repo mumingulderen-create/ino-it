@@ -27,6 +27,8 @@ const ADRES = 'Kaap Hoorndreef 12 B, 3563 AS Utrecht';
 const WERKGEBIED = ['Harderwijk', 'Ermelo', 'Putten', 'Nunspeet', 'Elburg', 'Zeewolde', 'Utrecht'];
 // IndexNow (Bing, Yandex, Seznam, Naver): sleutel staat als <sleutel>.txt in de root; melden met node site/indexnow.js
 const INDEXNOW_KEY = '6b760e997372f568d89e0f4067afd837';
+// Google Analytics: metings-ID (begint met G-, mag openbaar zijn). Laadt pas na toestemming in de cookiemelding.
+const GA_ID = 'G-HP8SN1RK2P';
 // Taalcode voor Facebook, WhatsApp en LinkedIn (og:locale)
 const OG_LOCALE = { nl: 'nl_NL', en: 'en_GB', tr: 'tr_TR' };
 
@@ -262,13 +264,35 @@ function footer(lang, key) {
       <p>Kaap Hoorndreef 12 B<br>3563 AS ${f.plaats}<br>${MAIL}<br>${f.kvk} ${KVK}<br>${f.btw} ${BTW}</p>
     </div>
   </div>
-  <p class="copyright">© <span id="jaar">2026</span> INO Techniek en Installatie · <a href="${privacyUrl(lang)}">${f.privacy}</a></p>
+  <p class="copyright">© <span id="jaar">2026</span> INO Techniek en Installatie · <a href="${privacyUrl(lang)}">${f.privacy}</a> · ${cookieKnop(lang)}</p>
 </footer>
 <nav class="mobile-bar" aria-label="${u.mobiel.aria}">
   <a href="tel:${TEL}">${u.mobiel.bel}</a>
   <a href="${WA}">${u.mobiel.whatsapp}</a>
   <a href="${contactLink(lang, key)}">${u.mobiel.contact}</a>
-</nav>`;
+</nav>
+${cookiemelding(lang)}`;
+}
+
+// Cookiemelding. Accepteren en weigeren staan naast elkaar en zien er gelijk uit, en het vinkje staat
+// standaard uit: dat eist de Autoriteit Persoonsgegevens. Gedrag en opslag: zie assets/script.js.
+const cookieKnop = (lang) => `<button class="cookie-open" type="button" aria-controls="cookiemelding">${TALEN[lang].ui.cookies.instellingen}</button>`;
+function cookiemelding(lang) {
+  const c = TALEN[lang].ui.cookies;
+  return `<section class="cookie" id="cookiemelding" aria-labelledby="cookie-titel" data-ga="${GA_ID}" hidden>
+  <h2 id="cookie-titel" tabindex="-1">${c.titel}</h2>
+  <p>${c.tekst} <a href="${privacyUrl(lang)}">${c.meer}</a></p>
+  <div class="cookie-keuzes" id="cookie-keuzes" hidden>
+    <label class="cookie-keuze"><input type="checkbox" checked disabled><span><b>${c.nodigTitel}</b>${c.nodigTekst}</span></label>
+    <label class="cookie-keuze"><input type="checkbox" name="statistieken"><span><b>${c.statTitel}</b>${c.statTekst}</span></label>
+    <button class="btn btn-ghost full" type="button" data-cookie="opslaan">${c.opslaan}</button>
+  </div>
+  <div class="cookie-knoppen">
+    <button class="btn btn-primary" type="button" data-cookie="alles">${c.alles}</button>
+    <button class="btn btn-primary" type="button" data-cookie="nodig">${c.nodig}</button>
+  </div>
+  <button class="cookie-zelf" type="button" aria-expanded="false" aria-controls="cookie-keuzes">${c.zelf}</button>
+</section>`;
 }
 
 function faq(vragen) {
@@ -711,6 +735,7 @@ function privacyPagina(lang) {
   const vul = (s) => s
     .replace(/\{mail\}/g, `<a href="mailto:${MAIL}">${MAIL}</a>`)
     .replace(/\{tel\}/g, `<a href="tel:${TEL}">${TEL_TEKST}</a>`)
+    .replace(/\{cookieknop\}/g, cookieKnop(lang))
     .replace(/\{adres\}/g, ADRES).replace(/\{kvk\}/g, KVK).replace(/\{btw\}/g, BTW);
   const body = `
 <section class="page-hero">
@@ -739,6 +764,8 @@ function schrijf(url, html) {
   fs.writeFileSync(bestand, html);
 }
 
+// De privacyverklaring noemt Google Analytics, dus zonder metings-ID klopt de site niet
+if (LIVE && !CONCEPT && !/^G-[A-Z0-9]+$/.test(GA_ID)) throw new Error('Vul GA_ID in (metings-ID van Google Analytics, begint met G-). Bekijken kan met --concept.');
 if (path.basename(out) !== 'docs') throw new Error(`Onverwachte uitvoermap: ${out}`);
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });

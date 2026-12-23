@@ -101,6 +101,20 @@ module.exports = {
       btw: `VAT`,
       privacy: `Privacy statement`,
     },
+    cookies: {
+      titel: `May we measure how you use this site?`,
+      tekst: `Google Analytics shows us which pages are visited, so we can improve the site. We only do this if you agree. You can change your choice at any time, at the bottom of every page.`,
+      meer: `More about cookies`,
+      alles: `Accept all`,
+      nodig: `Necessary only`,
+      zelf: `Choose myself`,
+      nodigTitel: `Necessary (always on)`,
+      nodigTekst: `Remembers your theme and your cookie choice, only on your own device.`,
+      statTitel: `Statistics`,
+      statTekst: `Google Analytics cookies, 6 months at most. Not for advertising.`,
+      opslaan: `Save my choice`,
+      instellingen: `Cookie settings`,
+    },
     mobiel: { aria: `Quick contact`, bel: `Call`, whatsapp: `WhatsApp`, contact: `Contact` },
     nietGevonden: {
       titel: `Page not found | INO IT`,
@@ -1012,7 +1026,7 @@ module.exports = {
     meta: `How INO IT handles your data when you contact us, and the data on your devices and accounts when we work for you.`,
     h1: `Privacy statement`,
     intro: `Short and clear: which data we use, what for, who we share it with and how long we keep it.`,
-    bijgewerkt: `Last updated: 12 December 2026`,
+    bijgewerkt: `Last updated: 23 December 2026`,
     secties: [
       [`Who are we?`, `<p>INO IT is part of INO Techniek en Installatie, {adres}. Chamber of Commerce (KvK) {kvk}, VAT {btw}. We are responsible for the data you give us. Questions about privacy? Email {mail} or call {tel}.</p>`],
       [`Which data do we use, and what for?`, `<ul>
@@ -1033,6 +1047,7 @@ module.exports = {
         <li><strong>FormSubmit:</strong> forwards the contact form to our mailbox.</li>
         <li><strong>GitHub (GitHub Pages):</strong> hosts this website. Like any web server, GitHub sees your IP address to show the page, and keeps it briefly for security.</li>
         <li><strong>WhatsApp (Meta):</strong> only if you contact us through WhatsApp yourself.</li>
+        <li><strong>Google (Google Analytics):</strong> only if you consent to statistics. See Cookies.</li>
         <li><strong>Our accounting software:</strong> for quotes and invoices.</li>
       </ul>
       <p>Some of these services may also process data outside the European Union, for example in the United States. That is only allowed with the safeguards the GDPR requires. We share nothing else, unless the law requires us to.</p>`],
@@ -1041,9 +1056,14 @@ module.exports = {
         <li><strong>Data for IT management and maintenance:</strong> as long as the contract runs. After that you get your data and access back, and we delete our copy within 3 months. Sooner if you ask.</li>
         <li><strong>Invoices</strong> and related records: 7 years, because Dutch law requires it.</li>
       </ul>`],
-      [`Cookies`, `<p>This website uses no cookies and no statistics or advertising services. The font comes from your own device, not from Google.</p>
-      <p>If you choose a light or dark theme, your browser remembers that choice on your own device (<code>ino-thema</code>). It is not sent to us. You can remove it by clearing this website's data in your browser.</p>`],
-      [`Why are we allowed to do this?`, `<p>We use your data because it is needed for your question or for the job, because the law requires it (such as keeping invoices), or because we have a legitimate interest, such as keeping the website secure.</p>`],
+      [`Cookies`, `<p>On your first visit you choose: accept all, or only what is necessary. We don't use advertising cookies.</p>
+      <ul>
+        <li><strong>Necessary (always on):</strong> your browser remembers your cookie choice (<code>ino-cookies</code>) and, if you pick one, a light or dark theme (<code>ino-thema</code>). This stays on your own device and is not sent to us.</li>
+        <li><strong>Statistics (only with your consent):</strong> Google Analytics sets the cookies <code>_ga</code> and <code>_ga_…</code>, for 6 months at most. They show us which pages are visited, whether someone clicks through (for example to WhatsApp), on what kind of device and from roughly which region. Google Analytics doesn't store your IP address and we can't see who you are. Google keeps the data per visitor for 2 months; general totals are kept longer.</li>
+      </ul>
+      <p>If you don't consent, nothing is loaded from Google and the site simply works. Your choice is valid for 6 months, then we ask again. You can change or withdraw it sooner at any time: {cookieknop}</p>
+      <p>The font comes from your own device, not from Google.</p>`],
+      [`Why are we allowed to do this?`, `<p>We use your data because it is needed for your question or for the job, because the law requires it (such as keeping invoices), or because we have a legitimate interest, such as keeping the website secure. For statistics we ask your consent first, and you can always withdraw it.</p>`],
       [`Security`, `<p>We protect our own accounts with two-step verification and strong, unique passwords. If something does go wrong with your data, we will tell you and, where required, the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>`],
       [`Your rights`, `<p>You can always ask which data we hold about you, and have it corrected, transferred or deleted. You can also object to how we use it. Email {mail} and we will sort it out within a month. Not happy with something? You can file a complaint with the <a href="https://autoriteitpersoonsgegevens.nl/en">Autoriteit Persoonsgegevens</a>.</p>`],
       [`Changes`, `<p>If anything changes in how we handle data, we update this statement. The date at the top shows when that last happened.</p>`],

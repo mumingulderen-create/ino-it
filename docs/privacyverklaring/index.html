@@ -69,7 +69,7 @@
     </nav>
     <h1>Privacyverklaring</h1>
     <p class="lead">Kort en duidelijk: welke gegevens we gebruiken, waarvoor, met wie we ze delen en hoe lang we ze bewaren.</p>
-    <p class="updated">Laatst bijgewerkt: 12 december 2026</p>
+    <p class="updated">Laatst bijgewerkt: 23 december 2026</p>
   </div>
 </section>
 <section class="section">
@@ -97,6 +97,7 @@
         <li><strong>FormSubmit:</strong> stuurt het contactformulier door naar onze mailbox.</li>
         <li><strong>GitHub (GitHub Pages):</strong> daar staat deze website. Zoals elke webserver ziet GitHub je IP-adres om de pagina te kunnen tonen, en bewaart het dat kort voor de beveiliging.</li>
         <li><strong>WhatsApp (Meta):</strong> alleen als je ons zelf via WhatsApp benadert.</li>
+        <li><strong>Google (Google Analytics):</strong> alleen als je toestemming geeft voor statistieken. Zie Cookies.</li>
         <li><strong>Ons boekhoudprogramma:</strong> voor offertes en facturen.</li>
       </ul>
       <p>Sommige van deze diensten kunnen gegevens ook buiten de Europese Unie verwerken, bijvoorbeeld in de Verenigde Staten. Dat mag alleen met de waarborgen die de AVG vraagt. Verder delen we niets, tenzij de wet ons verplicht.</p>
@@ -107,10 +108,15 @@
         <li><strong>Facturen</strong> en wat erbij hoort: 7 jaar, omdat de wet dat verplicht.</li>
       </ul>
     <h2>Cookies</h2>
-    <p>Deze website gebruikt geen cookies en geen diensten voor statistieken of advertenties. Het lettertype komt van je eigen apparaat, niet van Google.</p>
-      <p>Kies je zelf een licht of donker thema, dan onthoudt je browser die keuze op je eigen apparaat (<code>ino-thema</code>). Die keuze wordt niet naar ons gestuurd. Je wist hem door de websitegegevens in je browser te verwijderen.</p>
+    <p>Bij je eerste bezoek kies je zelf: alles accepteren of alleen wat noodzakelijk is. We gebruiken geen cookies voor advertenties.</p>
+      <ul>
+        <li><strong>Noodzakelijk (altijd aan):</strong> je browser onthoudt je cookiekeuze (<code>ino-cookies</code>) en, als je dat kiest, een licht of donker thema (<code>ino-thema</code>). Dit blijft op je eigen apparaat en wordt niet naar ons gestuurd.</li>
+        <li><strong>Statistieken (alleen met jouw toestemming):</strong> Google Analytics plaatst de cookies <code>_ga</code> en <code>_ga_…</code>, voor maximaal 6 maanden. Zo zien we welke pagina's worden bezocht, of iemand doorklikt (bijvoorbeeld naar WhatsApp), met wat voor apparaat en ongeveer uit welke regio. Google Analytics bewaart je IP-adres niet en wij kunnen niet zien wie je bent. Google bewaart de gegevens per bezoeker 2 maanden; algemene tellingen blijven langer staan.</li>
+      </ul>
+      <p>Geef je geen toestemming, dan wordt er niets van Google geladen en werkt de site gewoon. Je keuze geldt 6 maanden, daarna vragen we het opnieuw. Eerder wijzigen of intrekken kan altijd: <button class="cookie-open" type="button" aria-controls="cookiemelding">Cookie-instellingen</button></p>
+      <p>Het lettertype komt van je eigen apparaat, niet van Google.</p>
     <h2>Waarom mogen we dit?</h2>
-    <p>We gebruiken je gegevens omdat het nodig is voor je vraag of voor de opdracht, omdat de wet het verplicht (zoals de bewaarplicht voor facturen), of omdat we er een gerechtvaardigd belang bij hebben, zoals het veilig houden van de website.</p>
+    <p>We gebruiken je gegevens omdat het nodig is voor je vraag of voor de opdracht, omdat de wet het verplicht (zoals de bewaarplicht voor facturen), of omdat we er een gerechtvaardigd belang bij hebben, zoals het veilig houden van de website. Voor statistieken vragen we eerst je toestemming; die kun je altijd weer intrekken.</p>
     <h2>Beveiliging</h2>
     <p>We beveiligen onze eigen accounts met tweestapsverificatie en sterke, unieke wachtwoorden. Gaat er toch iets mis met je gegevens, dan melden we dat aan jou en, als dat moet, aan de Autoriteit Persoonsgegevens.</p>
     <h2>Jouw rechten</h2>
@@ -143,13 +149,27 @@
       <p>Kaap Hoorndreef 12 B<br>3563 AS Utrecht<br>info@ino-it.nl<br>KvK 86669346<br>Btw NL004290158B83</p>
     </div>
   </div>
-  <p class="copyright">© <span id="jaar">2026</span> INO Techniek en Installatie · <a href="/privacyverklaring/">Privacyverklaring</a></p>
+  <p class="copyright">© <span id="jaar">2026</span> INO Techniek en Installatie · <a href="/privacyverklaring/">Privacyverklaring</a> · <button class="cookie-open" type="button" aria-controls="cookiemelding">Cookie-instellingen</button></p>
 </footer>
 <nav class="mobile-bar" aria-label="Snel contact">
   <a href="tel:+31684465638">Bel</a>
   <a href="https://wa.me/31684465638">WhatsApp</a>
   <a href="/#contact">Contact</a>
 </nav>
+<section class="cookie" id="cookiemelding" aria-labelledby="cookie-titel" data-ga="G-HP8SN1RK2P" hidden>
+  <h2 id="cookie-titel" tabindex="-1">Mogen we meten hoe je de site gebruikt?</h2>
+  <p>Met Google Analytics zien we welke pagina's worden bezocht, zodat we de site kunnen verbeteren. Dat gebeurt alleen als jij het goed vindt. Je kunt je keuze altijd wijzigen, onderaan elke pagina. <a href="/privacyverklaring/">Meer over cookies</a></p>
+  <div class="cookie-keuzes" id="cookie-keuzes" hidden>
+    <label class="cookie-keuze"><input type="checkbox" checked disabled><span><b>Noodzakelijk (altijd aan)</b>Onthoudt je thema en je cookiekeuze, alleen op je eigen apparaat.</span></label>
+    <label class="cookie-keuze"><input type="checkbox" name="statistieken"><span><b>Statistieken</b>Cookies van Google Analytics, maximaal 6 maanden. Niet voor advertenties.</span></label>
+    <button class="btn btn-ghost full" type="button" data-cookie="opslaan">Mijn keuze opslaan</button>
+  </div>
+  <div class="cookie-knoppen">
+    <button class="btn btn-primary" type="button" data-cookie="alles">Alles accepteren</button>
+    <button class="btn btn-primary" type="button" data-cookie="nodig">Alleen noodzakelijk</button>
+  </div>
+  <button class="cookie-zelf" type="button" aria-expanded="false" aria-controls="cookie-keuzes">Zelf kiezen</button>
+</section>
 <script src="/assets/script.js"></script>
 </body>
 </html>

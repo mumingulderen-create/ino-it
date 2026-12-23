@@ -101,6 +101,20 @@ module.exports = {
       btw: `Btw`,
       privacy: `Privacyverklaring`,
     },
+    cookies: {
+      titel: `Mogen we meten hoe je de site gebruikt?`,
+      tekst: `Met Google Analytics zien we welke pagina's worden bezocht, zodat we de site kunnen verbeteren. Dat gebeurt alleen als jij het goed vindt. Je kunt je keuze altijd wijzigen, onderaan elke pagina.`,
+      meer: `Meer over cookies`,
+      alles: `Alles accepteren`,
+      nodig: `Alleen noodzakelijk`,
+      zelf: `Zelf kiezen`,
+      nodigTitel: `Noodzakelijk (altijd aan)`,
+      nodigTekst: `Onthoudt je thema en je cookiekeuze, alleen op je eigen apparaat.`,
+      statTitel: `Statistieken`,
+      statTekst: `Cookies van Google Analytics, maximaal 6 maanden. Niet voor advertenties.`,
+      opslaan: `Mijn keuze opslaan`,
+      instellingen: `Cookie-instellingen`,
+    },
     mobiel: { aria: `Snel contact`, bel: `Bel`, whatsapp: `WhatsApp`, contact: `Contact` },
     nietGevonden: {
       titel: `Pagina niet gevonden | INO IT`,
@@ -1012,7 +1026,7 @@ module.exports = {
     meta: `Hoe INO IT omgaat met je gegevens als je contact opneemt, en met de gegevens op je apparaten en accounts als we voor je werken.`,
     h1: `Privacyverklaring`,
     intro: `Kort en duidelijk: welke gegevens we gebruiken, waarvoor, met wie we ze delen en hoe lang we ze bewaren.`,
-    bijgewerkt: `Laatst bijgewerkt: 12 december 2026`,
+    bijgewerkt: `Laatst bijgewerkt: 23 december 2026`,
     secties: [
       [`Wie zijn wij?`, `<p>INO IT is onderdeel van INO Techniek en Installatie, {adres}. KvK {kvk}, btw {btw}. Wij zijn verantwoordelijk voor de gegevens die je ons geeft. Vragen over privacy? Mail naar {mail} of bel {tel}.</p>`],
       [`Welke gegevens gebruiken we, en waarvoor?`, `<ul>
@@ -1033,6 +1047,7 @@ module.exports = {
         <li><strong>FormSubmit:</strong> stuurt het contactformulier door naar onze mailbox.</li>
         <li><strong>GitHub (GitHub Pages):</strong> daar staat deze website. Zoals elke webserver ziet GitHub je IP-adres om de pagina te kunnen tonen, en bewaart het dat kort voor de beveiliging.</li>
         <li><strong>WhatsApp (Meta):</strong> alleen als je ons zelf via WhatsApp benadert.</li>
+        <li><strong>Google (Google Analytics):</strong> alleen als je toestemming geeft voor statistieken. Zie Cookies.</li>
         <li><strong>Ons boekhoudprogramma:</strong> voor offertes en facturen.</li>
       </ul>
       <p>Sommige van deze diensten kunnen gegevens ook buiten de Europese Unie verwerken, bijvoorbeeld in de Verenigde Staten. Dat mag alleen met de waarborgen die de AVG vraagt. Verder delen we niets, tenzij de wet ons verplicht.</p>`],
@@ -1041,9 +1056,14 @@ module.exports = {
         <li><strong>Gegevens voor beheer en onderhoud:</strong> zolang het contract loopt. Daarna krijg je je gegevens en toegang terug, en verwijderen we onze kopie binnen 3 maanden. Eerder kan ook, als je dat vraagt.</li>
         <li><strong>Facturen</strong> en wat erbij hoort: 7 jaar, omdat de wet dat verplicht.</li>
       </ul>`],
-      [`Cookies`, `<p>Deze website gebruikt geen cookies en geen diensten voor statistieken of advertenties. Het lettertype komt van je eigen apparaat, niet van Google.</p>
-      <p>Kies je zelf een licht of donker thema, dan onthoudt je browser die keuze op je eigen apparaat (<code>ino-thema</code>). Die keuze wordt niet naar ons gestuurd. Je wist hem door de websitegegevens in je browser te verwijderen.</p>`],
-      [`Waarom mogen we dit?`, `<p>We gebruiken je gegevens omdat het nodig is voor je vraag of voor de opdracht, omdat de wet het verplicht (zoals de bewaarplicht voor facturen), of omdat we er een gerechtvaardigd belang bij hebben, zoals het veilig houden van de website.</p>`],
+      [`Cookies`, `<p>Bij je eerste bezoek kies je zelf: alles accepteren of alleen wat noodzakelijk is. We gebruiken geen cookies voor advertenties.</p>
+      <ul>
+        <li><strong>Noodzakelijk (altijd aan):</strong> je browser onthoudt je cookiekeuze (<code>ino-cookies</code>) en, als je dat kiest, een licht of donker thema (<code>ino-thema</code>). Dit blijft op je eigen apparaat en wordt niet naar ons gestuurd.</li>
+        <li><strong>Statistieken (alleen met jouw toestemming):</strong> Google Analytics plaatst de cookies <code>_ga</code> en <code>_ga_…</code>, voor maximaal 6 maanden. Zo zien we welke pagina's worden bezocht, of iemand doorklikt (bijvoorbeeld naar WhatsApp), met wat voor apparaat en ongeveer uit welke regio. Google Analytics bewaart je IP-adres niet en wij kunnen niet zien wie je bent. Google bewaart de gegevens per bezoeker 2 maanden; algemene tellingen blijven langer staan.</li>
+      </ul>
+      <p>Geef je geen toestemming, dan wordt er niets van Google geladen en werkt de site gewoon. Je keuze geldt 6 maanden, daarna vragen we het opnieuw. Eerder wijzigen of intrekken kan altijd: {cookieknop}</p>
+      <p>Het lettertype komt van je eigen apparaat, niet van Google.</p>`],
+      [`Waarom mogen we dit?`, `<p>We gebruiken je gegevens omdat het nodig is voor je vraag of voor de opdracht, omdat de wet het verplicht (zoals de bewaarplicht voor facturen), of omdat we er een gerechtvaardigd belang bij hebben, zoals het veilig houden van de website. Voor statistieken vragen we eerst je toestemming; die kun je altijd weer intrekken.</p>`],
       [`Beveiliging`, `<p>We beveiligen onze eigen accounts met tweestapsverificatie en sterke, unieke wachtwoorden. Gaat er toch iets mis met je gegevens, dan melden we dat aan jou en, als dat moet, aan de Autoriteit Persoonsgegevens.</p>`],
       [`Jouw rechten`, `<p>Je mag altijd vragen welke gegevens we van je hebben, en die laten aanpassen, overdragen of verwijderen. Je mag ook bezwaar maken tegen het gebruik ervan. Mail naar {mail}, dan regelen we het binnen een maand. Ben je het ergens niet mee eens? Dan kun je een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl">Autoriteit Persoonsgegevens</a>.</p>`],
       [`Wijzigingen`, `<p>Verandert er iets in hoe we met gegevens omgaan, dan passen we deze verklaring aan. Bovenaan staat wanneer dat voor het laatst gebeurde.</p>`],

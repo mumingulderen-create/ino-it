@@ -102,6 +102,20 @@ module.exports = {
       btw: `KDV no.`,
       privacy: `Gizlilik bildirimi`,
     },
+    cookies: {
+      titel: `Siteyi nasıl kullandığınızı ölçebilir miyiz?`,
+      tekst: `Google Analytics ile hangi sayfaların ziyaret edildiğini görür ve siteyi geliştiririz. Bunu yalnızca siz kabul ederseniz yaparız. Seçiminizi her sayfanın altından istediğiniz zaman değiştirebilirsiniz.`,
+      meer: `Çerezler hakkında`,
+      alles: `Tümünü kabul et`,
+      nodig: `Yalnızca gerekli`,
+      zelf: `Kendim seçeyim`,
+      nodigTitel: `Gerekli (her zaman açık)`,
+      nodigTekst: `Temanızı ve çerez seçiminizi yalnızca kendi cihazınızda hatırlar.`,
+      statTitel: `İstatistikler`,
+      statTekst: `Google Analytics çerezleri, en fazla 6 ay. Reklam için değil.`,
+      opslaan: `Seçimimi kaydet`,
+      instellingen: `Çerez ayarları`,
+    },
     mobiel: { aria: `Hızlı iletişim`, bel: `Arayın`, whatsapp: `WhatsApp`, contact: `İletişim` },
     nietGevonden: {
       titel: `Sayfa bulunamadı | INO IT`,
@@ -1013,7 +1027,7 @@ module.exports = {
     meta: `INO IT, bizimle iletişime geçtiğinizde verilerinizi ve sizin için çalışırken cihazlarınızdaki ve hesaplarınızdaki verileri nasıl ele alıyor.`,
     h1: `Gizlilik bildirimi`,
     intro: `Kısa ve net: hangi verileri, ne için kullanıyoruz, kimlerle paylaşıyoruz ve ne kadar saklıyoruz.`,
-    bijgewerkt: `Son güncelleme: 12 Aralık 2026`,
+    bijgewerkt: `Son güncelleme: 23 Aralık 2026`,
     secties: [
       [`Biz kimiz?`, `<p>INO IT, INO Techniek en Installatie'nin bir parçasıdır, {adres}. KvK (Ticaret Odası) {kvk}, KDV no. {btw}. Bize verdiğiniz verilerden biz sorumluyuz. Gizlilikle ilgili sorularınız mı var? {mail} adresine e-posta gönderin veya {tel} numarasını arayın.</p>`],
       [`Hangi verileri, ne için kullanıyoruz?`, `<ul>
@@ -1034,6 +1048,7 @@ module.exports = {
         <li><strong>FormSubmit:</strong> iletişim formunu e-posta kutumuza iletir.</li>
         <li><strong>GitHub (GitHub Pages):</strong> bu web sitesini barındırır. Her web sunucusu gibi GitHub da sayfayı göstermek için IP adresinizi görür ve güvenlik için kısa süre saklar.</li>
         <li><strong>WhatsApp (Meta):</strong> yalnızca bizimle kendiniz WhatsApp üzerinden iletişime geçerseniz.</li>
+        <li><strong>Google (Google Analytics):</strong> yalnızca istatistiklere izin verirseniz. Çerezler bölümüne bakın.</li>
         <li><strong>Muhasebe programımız:</strong> teklifler ve faturalar için.</li>
       </ul>
       <p>Bu hizmetlerin bazıları verileri Avrupa Birliği dışında, örneğin Amerika Birleşik Devletleri'nde de işleyebilir. Bu yalnızca GDPR'ın (AVG) gerektirdiği güvencelerle mümkündür. Yasa gerektirmedikçe başka hiçbir şey paylaşmayız.</p>`],
@@ -1042,9 +1057,14 @@ module.exports = {
         <li><strong>BT yönetimi ve bakım verileri:</strong> sözleşme sürdüğü müddetçe. Sonrasında verilerinizi ve erişiminizi geri alırsınız; biz kopyamızı 3 ay içinde sileriz. İsterseniz daha erken.</li>
         <li><strong>Faturalar</strong> ve ilgili kayıtlar: 7 yıl, çünkü Hollanda yasası bunu zorunlu kılıyor.</li>
       </ul>`],
-      [`Çerezler`, `<p>Bu web sitesi çerez, istatistik veya reklam hizmeti kullanmaz. Yazı tipi Google'dan değil, kendi cihazınızdan gelir.</p>
-      <p>Açık veya koyu tema seçerseniz tarayıcınız bu seçimi kendi cihazınızda hatırlar (<code>ino-thema</code>). Bu bize gönderilmez. Tarayıcınızda bu sitenin verilerini silerek kaldırabilirsiniz.</p>`],
-      [`Bunu neden yapabiliyoruz?`, `<p>Verilerinizi, sorunuz veya iş için gerekli olduğundan, yasa bunu zorunlu kıldığından (faturaların saklanması gibi) ya da web sitesini güvenli tutmak gibi meşru bir menfaatimiz olduğundan kullanıyoruz.</p>`],
+      [`Çerezler`, `<p>İlk ziyaretinizde seçimi siz yaparsınız: tümünü kabul etmek veya yalnızca gerekli olanlar. Reklam çerezi kullanmıyoruz.</p>
+      <ul>
+        <li><strong>Gerekli (her zaman açık):</strong> tarayıcınız çerez seçiminizi (<code>ino-cookies</code>) ve seçerseniz açık veya koyu temayı (<code>ino-thema</code>) hatırlar. Bunlar kendi cihazınızda kalır ve bize gönderilmez.</li>
+        <li><strong>İstatistikler (yalnızca izninizle):</strong> Google Analytics, <code>_ga</code> ve <code>_ga_…</code> çerezlerini en fazla 6 ay için yerleştirir. Böylece hangi sayfaların, ne tür bir cihazla ve yaklaşık hangi bölgeden ziyaret edildiğini ve bağlantılara (örneğin WhatsApp) tıklanıp tıklanmadığını görürüz. Google Analytics IP adresinizi saklamaz ve biz kim olduğunuzu göremeyiz. Google, ziyaretçi başına verileri 2 ay saklar; genel toplamlar daha uzun süre kalır.</li>
+      </ul>
+      <p>İzin vermezseniz Google'dan hiçbir şey yüklenmez ve site normal şekilde çalışır. Seçiminiz 6 ay geçerlidir, sonra yeniden sorarız. Daha önce değiştirmek veya geri almak her zaman mümkündür: {cookieknop}</p>
+      <p>Yazı tipi Google'dan değil, kendi cihazınızdan gelir.</p>`],
+      [`Bunu neden yapabiliyoruz?`, `<p>Verilerinizi, sorunuz veya iş için gerekli olduğundan, yasa bunu zorunlu kıldığından (faturaların saklanması gibi) ya da web sitesini güvenli tutmak gibi meşru bir menfaatimiz olduğundan kullanıyoruz. İstatistikler için önce izninizi isteriz; bu izni her zaman geri alabilirsiniz.</p>`],
       [`Güvenlik`, `<p>Kendi hesaplarımızı iki adımlı doğrulama ve güçlü, benzersiz şifrelerle koruyoruz. Verilerinizle ilgili yine de bir sorun olursa size ve gerektiğinde Hollanda Veri Koruma Kurumu'na (Autoriteit Persoonsgegevens) bildiririz.</p>`],
       [`Haklarınız`, `<p>Hakkınızda hangi verileri tuttuğumuzu her zaman sorabilir, bunları düzelttirebilir, aktartabilir veya sildirebilirsiniz. Verilerinizi nasıl kullandığımıza itiraz da edebilirsiniz. {mail} adresine e-posta gönderin, bir ay içinde hallederiz. Bir konudan memnun değil misiniz? <a href="https://autoriteitpersoonsgegevens.nl/en">Autoriteit Persoonsgegevens</a>'e şikayette bulunabilirsiniz.</p>`],
       [`Değişiklikler`, `<p>Verileri ele alış şeklimizde bir değişiklik olursa bu bildirimi güncelleriz. En üstteki tarih bunun en son ne zaman olduğunu gösterir.</p>

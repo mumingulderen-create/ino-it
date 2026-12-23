@@ -15,6 +15,91 @@
   });
 })();
 
+// Cookiemelding en Google Analytics.
+// Zonder toestemming laadt er niets van Google. De keuze staat in localStorage (ino-cookies) en geldt
+// 6 maanden; daarna vragen we het opnieuw. Advertentiefuncties van Google staan altijd uit.
+(function () {
+  const melding = document.getElementById('cookiemelding');
+  if (!melding) return;
+  const SLEUTEL = 'ino-cookies';
+  const GELDIG = 180 * 24 * 60 * 60; // in seconden
+  const id = melding.dataset.ga;
+  const vinkje = melding.querySelector('[name="statistieken"]');
+  const keuzes = melding.querySelector('.cookie-keuzes');
+  const zelf = melding.querySelector('.cookie-zelf');
+  let geladen = false;
+  let opener = null; // knop waarmee de bezoeker de melding zelf opende
+
+  function gtag() { window.dataLayer.push(arguments); }
+
+  const lees = () => {
+    try {
+      const k = JSON.parse(localStorage.getItem(SLEUTEL));
+      if (k && typeof k.statistieken === 'boolean' && Date.now() - k.tijd < GELDIG * 1000) return k;
+    } catch (e) { /* geen of een onleesbare keuze: opnieuw vragen */ }
+    return null;
+  };
+
+  const metenAan = () => {
+    if (!id) return;
+    window[`ga-disable-${id}`] = false;
+    if (geladen) { gtag('consent', 'update', { analytics_storage: 'granted' }); return; }
+    geladen = true;
+    // De _ga-cookies lopen tegelijk af met de toestemming, ook als iemand vaker terugkomt
+    const k = lees();
+    const rest = k ? GELDIG - Math.floor((Date.now() - k.tijd) / 1000) : GELDIG;
+    window.dataLayer = window.dataLayer || [];
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: rest });
+    if (!/(^|\.)ino-it\.nl$/.test(location.hostname)) return; // testen op je eigen computer telt niet mee
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+    document.head.append(s);
+  };
+
+  const metenUit = () => {
+    if (id) window[`ga-disable-${id}`] = true;
+    if (geladen) gtag('consent', 'update', { analytics_storage: 'denied' });
+    document.cookie.split('; ').map((c) => c.split('=')[0]).filter((n) => /^_ga(_|$)/.test(n)).forEach((n) => {
+      ['', '; domain=.ino-it.nl', `; domain=${location.hostname}`].forEach((d) => { document.cookie = `${n}=; Max-Age=0; path=/${d}`; });
+    });
+  };
+
+  const toonKeuzes = (open) => {
+    keuzes.hidden = !open;
+    zelf.setAttribute('aria-expanded', String(open));
+  };
+
+  const kies = (statistieken) => {
+    try { localStorage.setItem(SLEUTEL, JSON.stringify({ statistieken, tijd: Date.now() })); } catch (e) { /* opslaan mag mislukken */ }
+    if (statistieken) metenAan(); else metenUit();
+    melding.hidden = true;
+    if (opener) opener.focus();
+    opener = null;
+  };
+
+  melding.addEventListener('click', (e) => {
+    const knop = e.target.closest('[data-cookie]');
+    if (knop) kies(knop.dataset.cookie === 'alles' || (knop.dataset.cookie === 'opslaan' && vinkje.checked));
+  });
+  zelf.addEventListener('click', () => toonKeuzes(keuzes.hidden));
+  document.querySelectorAll('.cookie-open').forEach((knop) => knop.addEventListener('click', () => {
+    const k = lees();
+    opener = knop;
+    vinkje.checked = Boolean(k && k.statistieken);
+    toonKeuzes(true);
+    melding.hidden = false;
+    document.getElementById('cookie-titel').focus();
+  }));
+
+  const keuze = lees();
+  if (keuze && keuze.statistieken) metenAan(); else metenUit();
+  melding.hidden = Boolean(keuze);
+})();
+
 // Menu op mobiel
 const menuBtn = document.querySelector('.menu-btn');
 const menu = document.getElementById('menu');

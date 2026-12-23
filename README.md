@@ -19,4 +19,6 @@ Het script meldt kapotte links. Tekst tussen `[[ ]]` wordt een geel vak: nog in 
 
 Het contactformulier gaat via FormSubmit naar info@ino-it.nl.
 
+Google Analytics laadt alleen na toestemming in de cookiemelding. Het metings-ID staat als `GA_ID` in `site/build.js`, het gedrag in `site/assets/script.js`. Komt er een cookie of meetdienst bij, pas dan ook de melding (`ui.cookies`) en de privacyverklaring aan, in alle drie de talen.
+
 Deze repository is openbaar. Zet er nooit wachtwoorden, sleutels of klantgegevens in.

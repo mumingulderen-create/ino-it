@@ -69,7 +69,7 @@
     </nav>
     <h1>Privacy statement</h1>
     <p class="lead">Short and clear: which data we use, what for, who we share it with and how long we keep it.</p>
-    <p class="updated">Last updated: 12 December 2026</p>
+    <p class="updated">Last updated: 23 December 2026</p>
   </div>
 </section>
 <section class="section">
@@ -97,6 +97,7 @@
         <li><strong>FormSubmit:</strong> forwards the contact form to our mailbox.</li>
         <li><strong>GitHub (GitHub Pages):</strong> hosts this website. Like any web server, GitHub sees your IP address to show the page, and keeps it briefly for security.</li>
         <li><strong>WhatsApp (Meta):</strong> only if you contact us through WhatsApp yourself.</li>
+        <li><strong>Google (Google Analytics):</strong> only if you consent to statistics. See Cookies.</li>
         <li><strong>Our accounting software:</strong> for quotes and invoices.</li>
       </ul>
       <p>Some of these services may also process data outside the European Union, for example in the United States. That is only allowed with the safeguards the GDPR requires. We share nothing else, unless the law requires us to.</p>
@@ -107,10 +108,15 @@
         <li><strong>Invoices</strong> and related records: 7 years, because Dutch law requires it.</li>
       </ul>
     <h2>Cookies</h2>
-    <p>This website uses no cookies and no statistics or advertising services. The font comes from your own device, not from Google.</p>
-      <p>If you choose a light or dark theme, your browser remembers that choice on your own device (<code>ino-thema</code>). It is not sent to us. You can remove it by clearing this website's data in your browser.</p>
+    <p>On your first visit you choose: accept all, or only what is necessary. We don't use advertising cookies.</p>
+      <ul>
+        <li><strong>Necessary (always on):</strong> your browser remembers your cookie choice (<code>ino-cookies</code>) and, if you pick one, a light or dark theme (<code>ino-thema</code>). This stays on your own device and is not sent to us.</li>
+        <li><strong>Statistics (only with your consent):</strong> Google Analytics sets the cookies <code>_ga</code> and <code>_ga_…</code>, for 6 months at most. They show us which pages are visited, whether someone clicks through (for example to WhatsApp), on what kind of device and from roughly which region. Google Analytics doesn't store your IP address and we can't see who you are. Google keeps the data per visitor for 2 months; general totals are kept longer.</li>
+      </ul>
+      <p>If you don't consent, nothing is loaded from Google and the site simply works. Your choice is valid for 6 months, then we ask again. You can change or withdraw it sooner at any time: <button class="cookie-open" type="button" aria-controls="cookiemelding">Cookie settings</button></p>
+      <p>The font comes from your own device, not from Google.</p>
     <h2>Why are we allowed to do this?</h2>
-    <p>We use your data because it is needed for your question or for the job, because the law requires it (such as keeping invoices), or because we have a legitimate interest, such as keeping the website secure.</p>
+    <p>We use your data because it is needed for your question or for the job, because the law requires it (such as keeping invoices), or because we have a legitimate interest, such as keeping the website secure. For statistics we ask your consent first, and you can always withdraw it.</p>
     <h2>Security</h2>
     <p>We protect our own accounts with two-step verification and strong, unique passwords. If something does go wrong with your data, we will tell you and, where required, the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>
     <h2>Your rights</h2>
@@ -143,13 +149,27 @@
       <p>Kaap Hoorndreef 12 B<br>3563 AS Utrecht, the Netherlands<br>info@ino-it.nl<br>Chamber of Commerce (KvK) 86669346<br>VAT NL004290158B83</p>
     </div>
   </div>
-  <p class="copyright">© <span id="jaar">2026</span> INO Techniek en Installatie · <a href="/en/privacy/">Privacy statement</a></p>
+  <p class="copyright">© <span id="jaar">2026</span> INO Techniek en Installatie · <a href="/en/privacy/">Privacy statement</a> · <button class="cookie-open" type="button" aria-controls="cookiemelding">Cookie settings</button></p>
 </footer>
 <nav class="mobile-bar" aria-label="Quick contact">
   <a href="tel:+31684465638">Call</a>
   <a href="https://wa.me/31684465638">WhatsApp</a>
   <a href="/en/#contact">Contact</a>
 </nav>
+<section class="cookie" id="cookiemelding" aria-labelledby="cookie-titel" data-ga="G-HP8SN1RK2P" hidden>
+  <h2 id="cookie-titel" tabindex="-1">May we measure how you use this site?</h2>
+  <p>Google Analytics shows us which pages are visited, so we can improve the site. We only do this if you agree. You can change your choice at any time, at the bottom of every page. <a href="/en/privacy/">More about cookies</a></p>
+  <div class="cookie-keuzes" id="cookie-keuzes" hidden>
+    <label class="cookie-keuze"><input type="checkbox" checked disabled><span><b>Necessary (always on)</b>Remembers your theme and your cookie choice, only on your own device.</span></label>
+    <label class="cookie-keuze"><input type="checkbox" name="statistieken"><span><b>Statistics</b>Google Analytics cookies, 6 months at most. Not for advertising.</span></label>
+    <button class="btn btn-ghost full" type="button" data-cookie="opslaan">Save my choice</button>
+  </div>
+  <div class="cookie-knoppen">
+    <button class="btn btn-primary" type="button" data-cookie="alles">Accept all</button>
+    <button class="btn btn-primary" type="button" data-cookie="nodig">Necessary only</button>
+  </div>
+  <button class="cookie-zelf" type="button" aria-expanded="false" aria-controls="cookie-keuzes">Choose myself</button>
+</section>
 <script src="/assets/script.js"></script>
 </body>
 </html>
